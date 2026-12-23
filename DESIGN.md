@@ -283,10 +283,10 @@ The pane's own text is 14px on a line height of 1.5, rows are 16px, the commenta
 
 ## Layout
 
-The website is one page: the city, then the front of a building, floor by floor. Floors run the full width of the window and change colour as they go down: lime, ink, lime, the sky with the rules, ink with the ladder, lime. Content starts at `--edge` (`clamp(20px, 3.4vw, 64px)`). Floors have `--floor` (`clamp(56px, 8vw, 120px)`) above and below. There is no centred column.
+The website has two pages. The front page is the city, then the front of a building, floor by floor. Floors run the full width of the window and change colour as they go down: lime, ink, lime, the sky with the rules, lime. The ladder's page is a sky with the title, then ink with the standings, then lime. Content starts at `--edge` (`clamp(20px, 3.4vw, 64px)`). Floors have `--floor` (`clamp(56px, 8vw, 120px)`) above and below. There is no centred column.
 
 - **City:** `min(72svh, 760px)` high and at least 460px, so that the first line and the install command stay in the first screen. While somebody watches, it is 100svh.
-- **Two columns:** 6 to 7 beside the first command and at the end, 5 to 8 for the steps. The explanation and the smaller ladders have equal ones. This week's ladder takes both.
+- **Two columns:** 6 to 7 beside the first command and at the end, 5 to 8 for the steps. The explanation has equal ones.
 - **The street of rules:** it runs past both edges of the window and scrolls sideways.
 - **Phones, up to 760px:** one column, the name in two lines, Copy below its command, and the won, lost and tied columns go. "Watch this fight" comes before the command. The city is `min(50svh, 520px)` high and at least 380px.
 
@@ -351,7 +351,7 @@ The signature of both surfaces. A tower means the same in both:
 
 The website's sky is a CSS gradient behind the canvas. Its lime is at 34%, where the shader has its horizon. Change both or neither. Far towers fade into the green of that horizon.
 
-The website opens with a stored match between two house warriors, and `?watch=` with a ladder match. Back to the street returns to the opening match. Without WebGL 2 there is a still picture, `city.jpg`, and nothing offers to play a match. The pane's menu shows this week's memory before anybody has moved in: empty, at its real size.
+The website opens with a stored match between two house warriors, and `?watch=` with a ladder match. Back to the street returns to the opening match; with `&from=` it is Back to the ladder, and returns to that tab. Without WebGL 2 there is a still picture, `city.jpg`, the front page offers no match, and a link to one says why it cannot be shown. The pane's menu shows this week's memory before anybody has moved in: empty, at its real size.
 
 ### Scroller
 
@@ -396,7 +396,11 @@ In the pane, a list is a stack of full-width buttons: a heavy name at the left, 
 
 ### Tables
 
-Standings are plain tables. Numbers are at the right, the warrior is heavy, rules run across only. On the website, this week's leader is larger, lime and wide, and a warrior's name plays its latest match. That name has a 2px teal underline, which turns pink when the row is hovered or the name has the focus. In the pane the whole row is the button, takes the accent when hovered or focused, and the player's own rows are in the accent.
+Standings are plain tables. Numbers are at the right, the warrior is heavy, rules run across only. On the website, the leader is larger, lime and wide, and a warrior's name plays its latest match. That name has a 2px teal underline, which turns pink when the row is hovered or the name has the focus. In the pane the whole row is the button, takes the accent when hovered or focused, and the player's own rows are in the accent.
+
+### Tabs
+
+The ladders are at `/ladder`, `/ladder/classic` and `/ladder/experimental`. Their tabs are plain links that look like blocks on the horizon: teal, paper letters. The open one is taller, ink with lime letters, and runs into the floor below without a line. On a phone the three share the width.
 
 ### Inputs
 

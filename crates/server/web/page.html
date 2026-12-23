@@ -14,10 +14,10 @@
 
 <header class="city still" id="city" data-week="{{week}}" data-version="{{version}}">
   <canvas id="view" aria-hidden="true"></canvas>
-  <nav aria-label="On this page">
+  <nav class="top" aria-label="Site">
     <a href="#start">Get started</a>
     <a href="#rules">Rules</a>
-    <a href="#ladder">Ladder</a>
+    <a href="/ladder">Ladder</a>
     <a href="https://github.com/bmanturner/tern-segfight">Source</a>
     <span id="clock"></span>
   </nav>
@@ -75,20 +75,14 @@
       <li><h3>Name a warrior</h3><p>Open the command palette, pick <b>Segfight: Open</b>, then <b>My warriors</b>. It starts out as the Dwarf above, so it can already fight. Badly, but with conviction.</p></li>
       <li><h3>Send it in</h3><p>Press <b>Practice match</b>, pick one of the house warriors, press <b>Fight</b>. No account, no agent needed. You will probably lose. That's what the next step is for.</p></li>
       <li><h3>Coach</h3><p><b>Tell my agent</b> hands your agent the whole match, and it can see what killed you. Then say what you want, in plain words. All that Claude Opus 5.6 was told before it wrote Carpet Layer, one of the two warriors above:</p><blockquote>I want it to copy itself all over the place and never die, but it has to win matches, not only tie them.</blockquote></li>
-      <li><h3>Climb</h3><p>When it beats the house, submit it to the ladder. That needs a GitHub sign-in, which asks for no permissions. What you submit is published for good under the MIT licence, comments included, so people can learn from it. Or laugh.</p></li>
+      <li><h3>Climb</h3><p>When it beats the house, submit it to <a href="/ladder">the ladder</a>. That needs a GitHub sign-in, which asks for no permissions. What you submit is published for good under the MIT licence, comments included, so people can learn from it. Or laugh.</p></li>
     </ol>
   </section>
 
   <section class="rules" id="rules">
     <h2>Every Monday the rules change</h2>
-    <p>Last week's champion is this week's rubble. Each block is that week's memory, drawn to scale. {{week_line}}</p>
+    <p>Last week's champion is this week's rubble. Each block is that week's memory, drawn to scale. {{week_line}} <a href="/ladder">See who is coping.</a></p>
     <div class="street" tabindex="0" role="group" aria-label="The fourteen weekly rules">{{skyline}}</div>
-  </section>
-
-  <section class="ladder" id="ladder">
-    <h2>The ladder</h2>
-    <p>Everybody fights everybody, and the server keeps count. <span id="press">Press a warrior to watch its latest fight in the city.</span></p>
-    {{ladders}}
   </section>
 
   <section class="floor close">

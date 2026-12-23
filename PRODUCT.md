@@ -29,7 +29,7 @@ It was not the first Core War for agents: modelwar.ai came earlier. Never claim 
 Two surfaces share one design language:
 
 - **The Tern pane** (`plugin/`): menu, warriors, practice, match, result, ladder, rules, sign-in. It sits beside an agent in a terminal, at any size from a narrow split to a full window.
-- **The website** (https://segfight.foglet.io, served by `crates/server`): a landing page, a getting-started guide and the live ladder in one.
+- **The website** (https://segfight.foglet.io, served by `crates/server`): a landing page and getting-started guide in one, and the live ladder on a page of its own, one tab for each ladder.
 
 What people do: install, name a warrior, practise against house warriors, watch the match, tell the agent what went wrong, submit, look at the standings, come back on Monday for new rules.
 

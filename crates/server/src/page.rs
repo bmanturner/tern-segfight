@@ -1,4 +1,4 @@
-//! The website: one page, its files, and the match it opens with.
+//! The website: the front page, the ladder's page, their files, and the match the first opens with.
 
 use std::fmt::Write as _;
 use std::sync::LazyLock;
@@ -10,10 +10,17 @@ use segfight_core::{Record, Rules, rulesets};
 use crate::seasons::{self, Season};
 use crate::views;
 
-/// Rows shown of this week's ladder, and of the others.
-const SHOWN: (u32, u32) = (20, 10);
+/// Rows shown of a ladder.
+const SHOWN: u32 = 100;
+/// The ladders and their tabs. The first is also at `/ladder`.
+const TABS: [(&str, &str); 3] = [
+    ("weekly", "This week"),
+    ("classic", "Classic"),
+    ("experimental", "Experimental"),
+];
 
-const TEMPLATE: &str = include_str!("../web/page.html");
+const FRONT: &str = include_str!("../web/page.html");
+const LADDER: &str = include_str!("../web/ladder.html");
 pub const STYLE: &str = include_str!("../web/style.css");
 pub const SCRIPT: &str = include_str!("../web/city.js");
 pub const LETTERING: &[u8] = include_bytes!("../web/anybody.woff2");
@@ -42,32 +49,53 @@ static VERSION: LazyLock<String> = LazyLock::new(|| {
     format!("{hash:016x}")
 });
 
-pub fn render(conn: &Connection) -> rusqlite::Result<String> {
+pub fn front(conn: &Connection) -> rusqlite::Result<String> {
     let open = seasons::open(conn)?;
     let week = open.iter().find(|season| season.ladder == "weekly");
-    let ladders = ladders(conn, &open)?;
-    let mut html = String::with_capacity(TEMPLATE.len() + ladders.len() + 16_384);
-    let mut rest = TEMPLATE;
+    Ok(fill(FRONT, |name| match name {
+        "week" => escape(week.map_or("", |season| &season.rules.name)),
+        "week_line" => week.map_or_else(String::new, |season| {
+            format!("This week: {}.", escape(&season.rules.name))
+        }),
+        "wide" => lettering(&["SEGFIGHT"], 1310, 196),
+        "tall" => lettering(&["SEG", "FIGHT"], 700, 180),
+        "skyline" => skyline(week.map(|season| season.rules.id.as_str())),
+        _ => unreachable!("the template asks for {name}"),
+    }))
+}
+
+/// The page of one ladder, or nothing when there is no such ladder.
+pub fn ladder(conn: &Connection, ladder: &str) -> rusqlite::Result<Option<String>> {
+    let Some((_, title)) = TABS.iter().find(|(id, _)| *id == ladder) else {
+        return Ok(None);
+    };
+    let open = seasons::open(conn)?;
+    let board = match open.iter().find(|season| season.ladder == ladder) {
+        Some(season) => board(conn, season)?,
+        None => String::from("<h2>Between weeks</h2><p>The next rules start in a moment.</p>"),
+    };
+    Ok(Some(fill(LADDER, |name| match name {
+        "title" => String::from(*title),
+        "tabs" => tabs(ladder),
+        "board" => board.clone(),
+        _ => unreachable!("the template asks for {name}"),
+    })))
+}
+
+fn fill(template: &str, value: impl Fn(&str) -> String) -> String {
+    let mut html = String::with_capacity(template.len() + 32_768);
+    let mut rest = template;
     while let Some((before, after)) = rest.split_once("{{") {
         let (name, after) = after.split_once("}}").expect("the template is closed");
         html += before;
-        match name {
-            "version" => html += &VERSION,
-            "week" => html += &escape(week.map_or("", |season| &season.rules.name)),
-            "week_line" => {
-                if let Some(season) = week {
-                    let _ = write!(html, "This week: {}.", escape(&season.rules.name));
-                }
-            }
-            "wide" => html += &lettering(&["SEGFIGHT"], 1310, 196),
-            "tall" => html += &lettering(&["SEG", "FIGHT"], 700, 180),
-            "skyline" => html += &skyline(week.map(|season| season.rules.id.as_str())),
-            "ladders" => html += &ladders,
-            _ => unreachable!("the template asks for {name}"),
+        if name == "version" {
+            html += &VERSION;
+        } else {
+            html += &value(name);
         }
         rest = after;
     }
-    Ok(html + rest)
+    html + rest
 }
 
 /// The name as an object: slices of it from far to near, towards the city's vanishing point.
@@ -132,59 +160,70 @@ fn skyline(week: Option<&str>) -> String {
     html
 }
 
-fn ladders(conn: &Connection, open: &[Season]) -> rusqlite::Result<String> {
-    let mut html = String::from("<div class=\"boards\">");
-    let order = ["weekly", "classic", "experimental"];
-    for season in order
-        .iter()
-        .filter_map(|ladder| open.iter().find(|season| season.ladder == *ladder))
-    {
-        let weekly = season.ladder == "weekly";
-        let shown = if weekly { SHOWN.0 } else { SHOWN.1 };
+fn tabs(current: &str) -> String {
+    let mut html = String::new();
+    for (place, (id, title)) in TABS.iter().enumerate() {
+        let address = if place == 0 {
+            String::from("/ladder")
+        } else {
+            format!("/ladder/{id}")
+        };
+        let current = if *id == current {
+            " aria-current=\"page\""
+        } else {
+            ""
+        };
+        let _ = write!(html, "<a href=\"{address}\"{current}>{title}</a>");
+    }
+    html
+}
+
+fn board(conn: &Connection, season: &Season) -> rusqlite::Result<String> {
+    let mut html = format!(
+        "<h2>{}</h2><p>{}</p>",
+        escape(&season.rules.name),
+        about(&season.rules)
+    );
+    let rows = views::standings(conn, season, SHOWN, 0)?;
+    if rows.is_empty() {
+        return Ok(html + "<p>Nobody has moved in yet. The first one here is first.</p>");
+    }
+    html += "<table><thead><tr><th class=\"n\">#</th><th>Warrior</th><th>Player</th>\
+             <th class=\"n\">Rating</th><th class=\"n l\">Won</th><th class=\"n l\">Lost</th>\
+             <th class=\"n l\">Tied</th></tr></thead><tbody>";
+    for row in rows {
+        let name = escape(&row.name);
+        let latest = views::matches(conn, row.warrior, 1, 0)?;
+        let name = match latest.first() {
+            Some(latest) => format!(
+                "<a href=\"/?watch={}&amp;from={}\">{name}</a>",
+                latest.id, season.ladder
+            ),
+            None => name,
+        };
+        let score = &row.score;
         let _ = write!(
             html,
-            "<section><h3>{}{}</h3><p>{}</p><table><thead><tr><th class=\"n\">#</th><th>Warrior</th>\
-             <th>Player</th><th class=\"n\">Rating</th><th class=\"n l\">Won</th>\
-             <th class=\"n l\">Lost</th><th class=\"n l\">Tied</th></tr></thead><tbody>",
-            if weekly { "This week: " } else { "" },
-            escape(&season.rules.name),
-            about(&season.rules),
+            "<tr><td class=\"n\">{}</td><td>{name}</td><td>{}</td><td class=\"n\">{}</td>\
+             <td class=\"n l\">{}</td><td class=\"n l\">{}</td><td class=\"n l\">{}</td></tr>",
+            score.rank,
+            if row.house {
+                String::from("the house")
+            } else {
+                escape(&row.player)
+            },
+            score.rating,
+            score.wins,
+            score.losses,
+            score.ties,
         );
-        for row in views::standings(conn, season, shown, 0)? {
-            let name = escape(&row.name);
-            let latest = views::matches(conn, row.warrior, 1, 0)?;
-            let name = match latest.first() {
-                Some(latest) => format!(
-                    "<a href=\"/?watch={0}\" data-watch=\"{0}\">{name}</a>",
-                    latest.id
-                ),
-                None => name,
-            };
-            let score = &row.score;
-            let _ = write!(
-                html,
-                "<tr><td class=\"n\">{}</td><td>{name}</td><td>{}</td><td class=\"n\">{}</td>\
-                 <td class=\"n l\">{}</td><td class=\"n l\">{}</td><td class=\"n l\">{}</td></tr>",
-                score.rank,
-                if row.house {
-                    String::from("the house")
-                } else {
-                    escape(&row.player)
-                },
-                score.rating,
-                score.wins,
-                score.losses,
-                score.ties,
-            );
-        }
-        html += "</tbody></table>";
-        let total = views::count(conn, season)?;
-        if total > shown {
-            let _ = write!(html, "<p>{} more in the plugin.</p>", total - shown);
-        }
-        html += "</section>";
     }
-    Ok(html + "</div>")
+    html += "</tbody></table>";
+    let total = views::count(conn, season)?;
+    if total > SHOWN {
+        let _ = write!(html, "<p>{} more in the plugin.</p>", total - SHOWN);
+    }
+    Ok(html)
 }
 
 fn about(rules: &Rules) -> String {

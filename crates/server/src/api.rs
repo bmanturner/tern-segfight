@@ -41,6 +41,8 @@ type Answer<T> = Result<Json<T>, Error>;
 pub fn router(app: Arc<App>) -> Router {
     let public = Router::new()
         .route("/", get(front_page))
+        .route("/ladder", get(weekly_page))
+        .route("/ladder/{ladder}", get(ladder_page))
         .route(
             "/style.css",
             get(|| async { file("text/css; charset=utf-8", page::STYLE.as_bytes()) }),
@@ -151,7 +153,20 @@ async fn health(State(app): Shared) -> Answer<serde_json::Value> {
 }
 
 async fn front_page(State(app): Shared) -> Result<Response, Error> {
-    let html = read(app, |tx| Ok(page::render(tx)?)).await?;
+    Ok(website(read(app, |tx| Ok(page::front(tx)?)).await?))
+}
+
+async fn weekly_page(app: Shared) -> Result<Response, Error> {
+    ladder_page(app, Path(String::from("weekly"))).await
+}
+
+async fn ladder_page(State(app): Shared, Path(ladder): Path<String>) -> Result<Response, Error> {
+    let html = read(app, move |tx| Ok(page::ladder(tx, &ladder)?)).await?;
+    let html = html.ok_or_else(|| Error::not_found("There is no such ladder."))?;
+    Ok(website(html))
+}
+
+fn website(html: String) -> Response {
     let headers = [
         (header::CONTENT_TYPE, "text/html; charset=utf-8"),
         (
@@ -160,9 +175,9 @@ async fn front_page(State(app): Shared) -> Result<Response, Error> {
              img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; \
              frame-ancestors 'none'",
         ),
-        (header::REFERRER_POLICY, "no-referrer"),
+        (header::REFERRER_POLICY, "same-origin"),
     ];
-    Ok((headers, html).into_response())
+    (headers, html).into_response()
 }
 
 /// A file of the website. The page asks for a new address when one that matters has changed.

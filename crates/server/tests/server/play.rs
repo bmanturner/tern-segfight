@@ -186,11 +186,11 @@ fn hiding_a_name_and_blocking() {
 }
 
 #[test]
-fn the_front_page_escapes_everything() {
+fn the_website_escapes_everything() {
     let world = world();
     let token = world.test_account("<i>&\"'");
     world.enter(&token, "classic", "<script>alert(1)</script>", LOOP);
-    let page = world.get("/");
+    let page = world.get("/ladder/classic");
     assert_eq!(page.status, 200);
     assert!(page.text.contains("&lt;script&gt;alert(1)&lt;/script&gt;"));
     assert!(page.text.contains("&lt;i&gt;&amp;&quot;&#39;"));
@@ -212,10 +212,31 @@ fn the_front_page_escapes_everything() {
 }
 
 #[test]
+fn every_ladder_has_its_own_tab() {
+    let world = world();
+    let token = world.test_account("kess");
+    world.enter(&token, "classic", "Only Classic", LOOP);
+    for (path, tab, listed) in [
+        ("/ladder", "This week", false),
+        ("/ladder/classic", "Classic", true),
+        ("/ladder/experimental", "Experimental", false),
+    ] {
+        let page = world.get(path);
+        assert_eq!(page.status, 200, "{path}");
+        let open = format!("<a href=\"{path}\" aria-current=\"page\">{tab}</a>");
+        assert!(page.text.contains(&open), "{path}");
+        assert_eq!(page.text.matches("aria-current").count(), 1, "{path}");
+        assert_eq!(page.text.contains("Only Classic"), listed, "{path}");
+    }
+    assert!(!world.get("/").text.contains("Only Classic"));
+}
+
+#[test]
 fn addresses_that_lead_nowhere() {
     let world = world();
     for path in [
         "/v2/ladders",
+        "/ladder/nope",
         "/v1/seasons/week-9/standings",
         "/v1/warriors/999",
         "/v1/warriors/x",

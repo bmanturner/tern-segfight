@@ -288,6 +288,10 @@ const told = (reel) => {
 const FILM_SPEED = 20; // frames a second
 // Where the opening match gets good: one side holds everything, and is about to lose it.
 const OPENING = still.matches ? 840 : 470;
+// A match from the ladder's page, and the tab to go back to.
+const params = new URLSearchParams(location.search);
+const wanted = params.get("watch");
+const from = { weekly: "/ladder", classic: "/ladder/classic", experimental: "/ladder/experimental" }[params.get("from")];
 let view, scroller, reel, watching = false, playing = !still.matches, clock = 0, flown = 0, hold = 0, before = 0, asked = 0, stale = true;
 let fact = 0, notice = "", opener = null, shown = "";
 const say = () => {
@@ -397,6 +401,12 @@ async function watch(match) {
   wake();
 }
 function leave() {
+  if (from) {
+    // Going back keeps the place on the ladder; a shared link has nothing to go back to.
+    if (document.referrer === location.origin + from && history.length > 1) history.back();
+    else location.assign(from);
+    return;
+  }
   watching = false;
   playing = !still.matches;
   document.body.classList.remove("watching");
@@ -433,8 +443,10 @@ for (const button of document.querySelectorAll("[data-copy]")) {
     // The still picture and the rest of the page do without.
     console.warn(error);
     document.querySelector(".big[data-watch]").remove();
-    $("press").remove();
-    for (const link of document.querySelectorAll("a[data-watch]")) link.replaceWith(...link.childNodes);
+    if (wanted) {
+      document.body.classList.add("watching");
+      $("caption").textContent = "This browser cannot draw the city, so it cannot show the fight.";
+    }
     return;
   }
   city.classList.remove("still");
@@ -453,7 +465,6 @@ for (const button of document.querySelectorAll("[data-copy]")) {
     if (!link || event.metaKey || event.ctrlKey) return;
     event.preventDefault();
     opener = link;
-    if (link.dataset.watch !== "opening") history.replaceState(null, "", link.href);
     watch(link.dataset.watch);
   });
   $("leave").addEventListener("click", leave);
@@ -486,6 +497,6 @@ for (const button of document.querySelectorAll("[data-copy]")) {
       held = null;
     });
   }
-  const asked = new URLSearchParams(location.search).get("watch");
-  if (asked) watch(asked);
+  if (from) $("leave").textContent = "Back to the ladder";
+  if (wanted) watch(wanted);
 })();
