@@ -1,12 +1,14 @@
 //! The simulator: memory, processes and turns. Integers only, with no clock and no randomness of its
 //! own, so a match comes out the same on every machine.
 
+use serde::{Deserialize, Serialize};
+
 use crate::asm::Warrior;
 use crate::instr::{Instr, Mode, Modifier, Op};
 use crate::rules::Rules;
 
 /// Where the warriors start and who moves first.
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Setup {
     /// The address of each warrior's first cell.
     pub positions: Vec<u32>,
@@ -36,6 +38,20 @@ impl Setup {
             first: random.below(fighters as u32) as usize,
         }
     }
+
+    /// Whether every warrior lies in memory, no closer to another than the rules allow.
+    pub fn keeps_distance(&self, rules: &Rules) -> bool {
+        let mut sorted = self.positions.clone();
+        sorted.sort_unstable();
+        let Some((&lowest, &highest)) = sorted.first().zip(sorted.last()) else {
+            return true;
+        };
+        highest < rules.core_size
+            && sorted
+                .windows(2)
+                .all(|pair| pair[1] - pair[0] >= rules.min_distance)
+            && (sorted.len() == 1 || lowest + rules.core_size - highest >= rules.min_distance)
+    }
 }
 
 /// SplitMix64.
@@ -58,12 +74,12 @@ impl Random {
 
 /// Sees a match as it happens.
 pub trait Watch {
+    /// `who` is about to run `instr` at `address`.
+    fn execute(&mut self, _turn: u32, _address: u32, _instr: Instr, _who: usize) {}
     /// `who` wrote the cell at `address`.
     fn write(&mut self, turn: u32, address: u32, who: usize);
     /// `who` ran out of processes; the last one stopped at `address`.
     fn death(&mut self, turn: u32, address: u32, who: usize);
-    /// A turn is over.
-    fn turn(&mut self, _now: &Match) {}
 }
 
 /// Watches nothing, at no cost.
@@ -195,6 +211,10 @@ impl Match {
         self.queues[who].iter().map(u32::from).collect()
     }
 
+    pub fn fighters(&self) -> usize {
+        self.queues.len()
+    }
+
     pub fn processes(&self, who: usize) -> u32 {
         self.queues[who].len as u32
     }
@@ -260,13 +280,16 @@ impl Match {
                     break;
                 }
             }
-            watch.turn(self);
         }
     }
 
     fn plus(&self, a: u32, b: u32) -> u32 {
         let sum = a + b;
-        if sum >= self.size { sum - self.size } else { sum }
+        if sum >= self.size {
+            sum - self.size
+        } else {
+            sum
+        }
     }
 
     fn minus(&self, a: u32, b: u32) -> u32 {
@@ -344,6 +367,7 @@ impl Match {
     /// Runs one instruction of `who` and puts what follows it in the queue.
     fn step<const EXT: bool, W: Watch>(&mut self, who: usize, pc: u32, watch: &mut W) {
         let instr = self.core[pc as usize];
+        watch.execute(self.turn, pc, instr, who);
         let (a_at, a) = self.operand::<EXT, W>(who, pc, instr.a_mode, instr.a, watch);
         let (b_at, b) = self.operand::<EXT, W>(who, pc, instr.b_mode, instr.b, watch);
         let next = self.plus(pc, 1);
@@ -371,10 +395,7 @@ impl Match {
                 let (for_a, for_b) = sources(modifier, a);
                 let mut whole = true;
                 let mut changed = false;
-                for (source, old, field) in [
-                    (for_a, b.a, &mut cell.a),
-                    (for_b, b.b, &mut cell.b),
-                ] {
+                for (source, old, field) in [(for_a, b.a, &mut cell.a), (for_b, b.b, &mut cell.b)] {
                     let Some(source) = source else { continue };
                     match self.arithmetic(instr.op, u32::from(old), u32::from(source)) {
                         Some(value) => {
@@ -461,7 +482,11 @@ impl Match {
                 self.queues[who].push(next);
             }
             Op::Jme => {
-                let owner = if EXT { self.owner[b_at as usize] } else { NOBODY };
+                let owner = if EXT {
+                    self.owner[b_at as usize]
+                } else {
+                    NOBODY
+                };
                 let enemy = owner != NOBODY && owner != who as u8 + 1;
                 self.queues[who].push(if enemy { a_at } else { next });
             }

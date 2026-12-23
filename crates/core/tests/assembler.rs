@@ -6,7 +6,11 @@ use segfight_core::{MAX_SOURCE, Rules, assemble};
 fn listing(source: &str) -> Vec<String> {
     let rules = Rules::classic();
     let warrior = assemble(source, &rules).unwrap_or_else(|p| panic!("{source}\n{p:?}"));
-    warrior.code.iter().map(|i| i.signed(rules.core_size)).collect()
+    warrior
+        .code
+        .iter()
+        .map(|i| i.signed(rules.core_size))
+        .collect()
 }
 
 fn problems(source: &str) -> Vec<String> {
@@ -21,6 +25,57 @@ fn problems(source: &str) -> Vec<String> {
 fn equ_replaces_text_not_values() {
     assert_eq!(listing("two equ 1+1\n dat #0, #two*3"), ["DAT.F #0, #4"]);
     assert_eq!(listing("far equ @5\n mov 0, far"), ["MOV.I $0, @5"]);
+}
+
+/// Habits of pMARS that published warriors rely on.
+#[test]
+fn old_habits_work() {
+    assert_eq!(listing("dat 7"), ["DAT.F #0, $7"]);
+    assert_eq!(
+        listing("i for 2\n mov.i i, i\n rof"),
+        ["MOV.I $1, $1", "MOV.I $2, $2"]
+    );
+    assert_eq!(
+        listing("dat (x=5), X\n dat x, q"),
+        ["DAT.F $5, $5", "DAT.F $5, $0"]
+    );
+    assert_eq!(listing("dat 2*r=5+1, -r=5"), ["DAT.F $12, $-5"]);
+    assert_eq!(
+        listing("for 0\n;assert 0\n rof\n org\n jmp 0\n\u{1a}"),
+        ["JMP.B $0, $0"]
+    );
+    assert_eq!(
+        listing("a0 z for 0\n rof\nb0 equ (a0-1)\n dat 0, b0"),
+        ["DAT.F $0, $-1"]
+    );
+    // An index reaches into the EQUs used in its block.
+    let through_equ = "a equ 5 + i*2\nb equ dat a, i\n equ dat 0, i\ni for 2\n b\n rof";
+    assert_eq!(
+        listing(through_equ),
+        [
+            "DAT.F $7, $1",
+            "DAT.F $0, $1",
+            "DAT.F $9, $2",
+            "DAT.F $0, $2"
+        ]
+    );
+    let start = |source| assemble(source, &Rules::classic()).unwrap().start;
+    assert_eq!(start("org 1\n nop\n nop\n end 0"), 1);
+    assert_eq!(start(" nop\n nop\n end 1"), 1);
+    assert_eq!(start("org 0\n nop\n nop\n end 1"), 1);
+    assert_eq!(listing("dat 9>3>1, 3<8<2"), ["DAT.F $0, $1"]);
+}
+
+#[test]
+fn a_name_defined_twice_is_a_mistake() {
+    let found = problems("x mov 0, x\nx mov 0, x\nn equ 1\nn equ 2\n dat n, n");
+    assert_eq!(
+        found,
+        [
+            "line 2: 'x' is already defined",
+            "line 4: 'n' is already defined"
+        ]
+    );
 }
 
 #[test]
@@ -59,7 +114,10 @@ fn comments_name_the_warrior_and_check_the_rules() {
     assert_eq!(warrior.strategy, "sleeps\nstrikes");
 
     let elsewhere = problems(";assert CORESIZE == 800\n jmp 0");
-    assert!(elsewhere[0].contains("made for other rules"), "{elsewhere:?}");
+    assert!(
+        elsewhere[0].contains("made for other rules"),
+        "{elsewhere:?}"
+    );
 }
 
 #[test]
@@ -75,6 +133,7 @@ fn hostile_sources_are_refused_quickly() {
         .map(|i| format!("e{i} equ e{0}+e{0}\n", i - 1))
         .collect();
     let blocks = "for 20000\n".repeat(30) + "dat 0\n" + &"rof\n".repeat(30);
+    let circle = "a equ b+i\nb equ a+i\ni for 9\n dat a, b\n rof".to_owned();
     let growing: String = (1..40)
         .map(|i| format!("g{i} equ g{0}\n equ g{0}\n", i - 1))
         .collect();
@@ -85,6 +144,8 @@ fn hostile_sources_are_refused_quickly() {
         "twice equ twice\n equ twice\ntwice".into(),
         format!("g0 equ dat 0\n{growing}g39"),
         blocks,
+        format!("e0 equ i\n{doubling}i for 9\n dat e59\n rof"),
+        circle,
         format!("dat {}1{}", "(".repeat(30_000), ")".repeat(30_000)),
         format!("dat {}1", "-".repeat(60_000)),
         format!("dat {}1", "a=".repeat(30_000)),

@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "nano",
+  "name": "Nano",
+  "summary": "80 cells and five instructions. Over before you blink.",
+  "core_size": 80,
+  "max_length": 5,
+  "max_turns": 800,
+  "max_processes": 80,
+  "min_distance": 5,
+  "fighters": 2
+}

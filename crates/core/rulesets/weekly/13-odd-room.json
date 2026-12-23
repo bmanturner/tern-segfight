@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "odd-room",
+  "name": "Odd Room",
+  "summary": "7,919 cells, a prime number. The usual step sizes miss.",
+  "core_size": 7919,
+  "max_length": 100,
+  "max_turns": 80000,
+  "max_processes": 8000,
+  "min_distance": 100,
+  "fighters": 2
+}

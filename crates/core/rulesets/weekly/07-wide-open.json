@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "wide-open",
+  "name": "Wide Open",
+  "summary": "24,000 cells. First you have to find each other.",
+  "core_size": 24000,
+  "max_length": 200,
+  "max_turns": 240000,
+  "max_processes": 8000,
+  "min_distance": 200,
+  "fighters": 2
+}

@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "tiny",
+  "name": "Tiny",
+  "summary": "800 cells and 20 instructions. Everybody is close by.",
+  "core_size": 800,
+  "max_length": 20,
+  "max_turns": 8000,
+  "max_processes": 800,
+  "min_distance": 20,
+  "fighters": 2
+}

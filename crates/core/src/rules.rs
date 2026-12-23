@@ -76,7 +76,12 @@ impl Rules {
         within("max_turns", self.max_turns, 1, 1_000_000)?;
         within("max_processes", self.max_processes, 1, 65_535)?;
         within("fighters", self.fighters, 1, MAX_FIGHTERS)?;
-        within("min_distance", self.min_distance, self.max_length, self.core_size)?;
+        within(
+            "min_distance",
+            self.min_distance,
+            self.max_length,
+            self.core_size,
+        )?;
         if self.fighters * self.min_distance > self.core_size {
             return Err(format!(
                 "{} warriors, {} cells apart, do not fit in {} cells",

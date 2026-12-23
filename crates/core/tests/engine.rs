@@ -68,14 +68,22 @@ fn a_guard_stops_one_enemy_write_and_no_write_of_its_owner() {
     let bomber = "mov bomb, -900\n jmp 0\nbomb dat #7, #7";
     // Address 100 is 100 cells after the first warrior and 900 before the second.
     let once = duel("grd 100\n jmp 0", &format!("nop\n{bomber}"), 2);
-    assert_eq!(cell(&once, 101), "DAT.F #7, #7", "only the guarded cell is safe");
+    assert_eq!(
+        cell(&once, 101),
+        "DAT.F #7, #7",
+        "only the guarded cell is safe"
+    );
 
     let guarded = duel("grd 101\n jmp 0", &format!("nop\n{bomber}"), 2);
     assert_eq!(cell(&guarded, 101), "DAT.F $0, $0");
 
     let twice = "nop\n mov bomb, -900\n mov bomb, -901\n jmp 0\nbomb dat #7, #7";
     let spent = duel("grd 101\n jmp 0", twice, 3);
-    assert_eq!(cell(&spent, 101), "DAT.F #7, #7", "the second write gets through");
+    assert_eq!(
+        cell(&spent, 101),
+        "DAT.F #7, #7",
+        "the second write gets through"
+    );
 
     let mine = duel("grd 101\n mov 2, 100\n jmp 0\n dat #1, #1", WAIT, 2);
     assert_eq!(cell(&mine, 101), "DAT.F #1, #1");
@@ -90,7 +98,11 @@ fn a_guard_also_stops_an_enemy_decrement() {
     assert_eq!(cell(&free, 100), "DAT.F #7, #7");
 
     let guarded = duel("grd 101\n jmp 0", bomber, 2);
-    assert_eq!(cell(&guarded, 101), "DAT.F #7, #7", "guard spent, then the bomb");
+    assert_eq!(
+        cell(&guarded, 101),
+        "DAT.F #7, #7",
+        "guard spent, then the bomb"
+    );
 }
 
 #[test]
@@ -139,6 +151,9 @@ fn random_setups_keep_the_warriors_apart() {
         }
         // Everyone gets to go first about equally often.
         let fair = 2000 / fighters;
-        assert!(firsts.iter().all(|n| (fair / 2..fair * 2).contains(n)), "{firsts:?}");
+        assert!(
+            firsts.iter().all(|n| (fair / 2..fair * 2).contains(n)),
+            "{firsts:?}"
+        );
     }
 }

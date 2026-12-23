@@ -35,7 +35,9 @@ pub fn tokens(text: &str) -> Result<Vec<Token>, String> {
     let mut rest = text.trim_start();
     while let Some(c) = rest.chars().next() {
         let length = if c.is_ascii_digit() {
-            let length = rest.find(|c: char| !c.is_ascii_digit()).unwrap_or(rest.len());
+            let length = rest
+                .find(|c: char| !c.is_ascii_digit())
+                .unwrap_or(rest.len());
             let digits = &rest[..length];
             let number = digits
                 .parse()
@@ -111,14 +113,7 @@ impl<'t, N: Names> Parser<'t, N> {
         if self.depth > MAX_DEPTH {
             return Err("this expression nests too deeply".into());
         }
-        let value = if let [Token::Name(name), Token::Sign("="), rest @ ..] = self.tokens {
-            self.tokens = rest;
-            let value = self.expression()?;
-            self.names.assign(name, value)?;
-            value
-        } else {
-            self.binary(0)?
-        };
+        let value = self.binary(0)?;
         self.depth -= 1;
         Ok(value)
     }
@@ -166,6 +161,12 @@ impl<'t, N: Names> Parser<'t, N> {
         self.tokens = rest;
         match token {
             Token::Number(number) => Ok(*number),
+            // An assignment takes everything to its right, wherever it stands: `2*r=5+1` is 12.
+            Token::Name(name) if self.take(&["="]).is_some() => {
+                let value = self.expression()?;
+                self.names.assign(name, value)?;
+                Ok(value)
+            }
             Token::Name(name) => self.names.value(name),
             Token::Sign("(") => {
                 let value = self.expression()?;

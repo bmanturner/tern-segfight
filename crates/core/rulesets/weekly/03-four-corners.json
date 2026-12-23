@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "four-corners",
+  "name": "Four Corners",
+  "summary": "Four warriors share the memory. The last one running wins.",
+  "core_size": 8000,
+  "max_length": 100,
+  "max_turns": 80000,
+  "max_processes": 8000,
+  "min_distance": 100,
+  "fighters": 4
+}

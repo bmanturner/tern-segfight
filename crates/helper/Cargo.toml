@@ -1,0 +1,17 @@
+[package]
+name = "segfight-helper"
+description = "The program behind the Segfight plugin: assembles, fights, films and explains"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "segfight"
+path = "src/main.rs"
+
+[dependencies]
+segfight-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+lexopt = "0.3"

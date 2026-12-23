@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "small-crowd",
+  "name": "Small Crowd",
+  "summary": "Six warriors in 2,400 cells, 30 instructions each.",
+  "core_size": 2400,
+  "max_length": 30,
+  "max_turns": 24000,
+  "max_processes": 800,
+  "min_distance": 100,
+  "fighters": 6
+}

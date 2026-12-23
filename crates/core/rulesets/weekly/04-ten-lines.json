@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "ten-lines",
+  "name": "Ten Lines",
+  "summary": "Ten instructions, and not one more.",
+  "core_size": 8000,
+  "max_length": 10,
+  "max_turns": 80000,
+  "max_processes": 8000,
+  "min_distance": 100,
+  "fighters": 2
+}
