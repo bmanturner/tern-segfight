@@ -9,6 +9,8 @@ local LEADING, DESCENT = 1.3, 0.3
 local SLICES = 16
 -- Tern 1.0.3 reads a path's numbers as hundredths of a pixel. Not documented.
 local PATH_UNIT = 100
+-- Tern 1.0.3 stops a pane whose canvas has more transforms than this. Every letter and every slice is one.
+local TRANSFORMS = 256
 local DEPTH = 0.08 -- how much smaller the farthest slice is
 
 local function measure(text)
@@ -92,14 +94,16 @@ function lettering.draw(text, width, tall, ink, edge, right)
 		-- Every slice is a little nearer than the last; they all make for one point.
 		local far_x, far_y = if right then 0 else width, high * 0.35
 		far_x = if #lines == 1 and measure(text) * scale > width * 0.75 then width / 2 else far_x
-		for slice = 0, SLICES - 1 do
-			local s = 1 - DEPTH * tall / math.max(tall, 60) * (1 - slice / SLICES)
+		local letters = #text:gsub(" ", "")
+		local slices = math.clamp((TRANSFORMS - letters) // (letters + 1), 0, SLICES)
+		for slice = 0, slices - 1 do
+			local s = 1 - DEPTH * tall / math.max(tall, 60) * (1 - slice / slices)
 			-- Short words must not lean over far.
 			local lean = math.min(1, tall * 0.35 / math.max(1, width * (1 - s)))
 			s = 1 - (1 - s) * lean
-			local letters = {}
-			lay(letters, edge)
-			table.insert(items, { "transform", { s, 0, 0, s, far_x * (1 - s), far_y * (1 - s) }, letters })
+			local layer = {}
+			lay(layer, edge)
+			table.insert(items, { "transform", { s, 0, 0, s, far_x * (1 - s), far_y * (1 - s) }, layer })
 		end
 	end
 	lay(items, ink)

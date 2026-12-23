@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+
+- The result of a match no longer shows an error when the winner has a long name, such as Carpet Layer.
+
 ## 0.2.0
 
 - The plugin keeps itself up to date: it looks for a new version every six hours, and installs it when you have left Segfight alone for ten minutes. **Updates** in the menu turns that off.
