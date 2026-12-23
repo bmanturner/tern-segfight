@@ -1,0 +1,781 @@
+# file	category	name	author	link	sha256
+88/Monolith.red	88	Monolith	inversed	https://asdflkj.net/COREWAR/88/HILL32/Monolith.red	17fc96b9cf1b9c5c038f0f00029ab5276455765b12290b04fb5f8cef6b4b5d49
+88/acme.red	88	THE ACME TRAP COMPANY	Campbell Fraser	https://asdflkj.net/COREWAR/88/HILL32/acme.red	0f5f3ab512fac16ae27fdb184cfd8881f113fb1fa9a0d985d955b40cd1338335
+88/alpha.red	88	Alpha	?	https://asdflkj.net/COREWAR/88/HILL32/alpha.red	0142030d0cf07e93b6fdcd0719aa16c5c4776ac7fe849a52ec7f00185e2f9d61
+88/andromeda.red	88	Andromeda Strain v0.5	Sean Gallaty	https://asdflkj.net/COREWAR/88/HILL32/andromeda.red	10a63f000d7259e5d01b6a62894ff34f63fef4b366f4674ddf618ab045e3c9f4
+88/banzai2.red	88	BANZAI TOO	Kenneth D. Miller III	https://asdflkj.net/COREWAR/88/HILL32/banzai2.red	0cf09fe994695361ff922833682788b88e775cfabab5865cf4cfd692cacb40b3
+88/blitzkrieg.red	88	Blitzkrieg	Mike Nonemacher	https://asdflkj.net/COREWAR/88/HILL32/blitzkrieg.red	095c5e2feda28628e0efaced639687aa21888b339263fe38ef78d06f6806c12e
+88/capskey11.red	88	CAPS KEY IS STUCK AGAIN	Steven Morrell	https://asdflkj.net/COREWAR/88/HILL32/capskey11.red	0848340b285e00597607b4daa3e026c41b903cc1f7d07a2a47acf525248a602a
+88/chalk.red	88	Chalk	?	https://asdflkj.net/COREWAR/88/HILL32/chalk.red	05ee4a83462d090b5887a3b704025794a01f1b8a9477b9cbb6c575ba19036db7
+88/charon3.red	88	Charon v3.0 (Echo)	J.Cisek & S.Strack	https://asdflkj.net/COREWAR/88/HILL32/charon3.red	1a15128fe0a8c85fdab6811f767fe8e352f574b9514035e9c21bc39bf63ba81a
+88/coronadis.red	88	Corona Discharger	Christian Schmidt	https://asdflkj.net/COREWAR/88/HILL32/coronadis.red	010ea1ff883bfae301853b26e42f981748b8ff14a239e45586edfe86516bc0f4
+88/cowboy.red	88	Cowboy	Eugene P. Lilitko	https://asdflkj.net/COREWAR/88/HILL32/cowboy.red	167f96a979830776e1094680dd23f7be7a55e0cfd9fb16656adda34eb5eaa476
+88/crazyimp.red	88	Crazy Imp	Adam Caldwell	https://asdflkj.net/COREWAR/88/HILL32/crazyimp.red	141e8123d8c4c7084fa1505b37d81dfb1c13e8708e0beed7e1519a62e1fc7d46
+88/crimson.red	88	Crimson v1.1	J.Cisek	https://asdflkj.net/COREWAR/88/HILL32/crimson.red	00e36af9d9c8ad77e6b2fc34db40ffbfb423a64f20bbe63138b96ddb4c3f1b75
+88/dragonfly88.red	88	Dragonfly '88	S.Fernandes	https://asdflkj.net/COREWAR/88/HILL32/dragonfly88.red	063d709f32c020bf0e0c23db33036ec363ae1c5e329cb61abfece3b7072938cc
+88/dumdum.red	88	Dum-Dum	Pierre Baillargeon	https://asdflkj.net/COREWAR/88/HILL32/dumdum.red	05c4d610090285faa2f05be85d09144ee9f0584a15f2787eb83fc728ad0ed758
+88/dwarf4sa.red	88	Dwarf 4sa	Compudemon	https://asdflkj.net/COREWAR/88/HILL32/dwarf4sa.red	0fb63c1e49bb2a85b2dad71be3e672253132fe6a58ed1d5de28409c62909c6ef
+88/dwarfbomb1.red	88	DwarfBomb	Ben Snitkoff	https://asdflkj.net/COREWAR/88/HILL32/dwarfbomb1.red	14ef78cdfbb6bd7b5f9c417efb85eb32d54cb1a72116b876c73f4173e15c2043
+88/dwarfbooter.red	88	dwarf booter	Rimbecano	https://asdflkj.net/COREWAR/88/HILL32/dwarfbooter.red	0bb9e0195dbf473ffb1bae287aad83ff98351efa60be59d4610d70105775ccc2
+88/dwarfbooter2.red	88	dwarf booter 2.0	Rimbecano	https://asdflkj.net/COREWAR/88/HILL32/dwarfbooter2.red	12cb9a252edb5c2023b72236088f6f8cb10e1d2598a72f461aad3bfe55149150
+88/dwarfgun.red	88	dwarfgun	Choon Piaw	https://asdflkj.net/COREWAR/88/HILL32/dwarfgun.red	19ded0bd099e9dd4776fba9dea03a3e2cdf75a27da03dfe8a00f84c47012a168
+88/dwomp.red	88	DWOMP	MARK A. DURHAM	https://asdflkj.net/COREWAR/88/HILL32/dwomp.red	13960a8925c2022adc14f8343eb210ac27bf4f8253657ec1c56f61b8898df58b
+88/echo.red	88	Echo	Corey Lynn Nelson	https://asdflkj.net/COREWAR/88/HILL32/echo.red	130f2f4611f4e233fe1adff0ccf405f256ff5c8d53cab88033b0e0130a91d2c6
+88/eidolon.red	88	Eidolon	John Metcalf	https://asdflkj.net/COREWAR/88/HILL32/eidolon.red	0099d2e4bc42fbbc72e330941dd1788e2894ce0df0887f9d916c2cf7b40dfba8
+88/engine9.red	88	EngineNumber9	Kline	https://asdflkj.net/COREWAR/88/HILL32/engine9.red	1951919bfc640af94141429c950faba1f6cfb1e7c9eef7a3b68f98bcb85006d6
+88/eru.red	88	Eru (The Chosen)	Rob Shultz	https://asdflkj.net/COREWAR/88/HILL32/eru.red	1785179ca19e605ab2577310d2f2b26aa426ad04d1029d16d905f257b00b8d83
+88/evilspirit2.red	88	Evil Spirit II	John Metcalf	https://asdflkj.net/COREWAR/88/HILL32/evilspirit2.red	0ebaf38204eb51454f13005e31a7c87ee4c11e1781374691f02b7ce5eb93fa58
+88/fastfood.red	88	Fast Food v2.1	Brant D. Thomsen	https://asdflkj.net/COREWAR/88/HILL32/fastfood.red	11b1fa86309e09e645a495538249860c451639804790b928983c05dd259db5a3
+88/fatexpansion.red	88	Fat Expansion (V)	Philip Thorne [RM/JM]	https://asdflkj.net/COREWAR/88/HILL32/fatexpansion.red	11c30e8e8c2bfc6ed96706c2a85e20966bc8f929880af9cfc125543252e24c50
+88/fizzle.red	88	Fizzle	John Metcalf	https://asdflkj.net/COREWAR/88/HILL32/fizzle.red	1b1399660bea69d5cc6870cd6f107703bfb59fe4e38d685ea1a8bcc02ef4751f
+88/griffin.red	88	Griffin 2	Anders Ivner	https://asdflkj.net/COREWAR/88/HILL32/griffin.red	0ecc5ca437d927376d26db1e6c1842a27ba15016b619adb2a5332a78f09c7fe1
+88/hardrock.red	88	Hard-rock v.7	Mark Ratzburg	https://asdflkj.net/COREWAR/88/HILL32/hardrock.red	002c1e8ab96f7ec8601732fee37606413b2b7f097435212b1d176e597c5d1ffd
+88/hexamorph.red	88	Hexamorph	inversed	https://asdflkj.net/COREWAR/88/HILL32/hexamorph.red	09c7be739d1a5bae94854024c56375e9124026c39372299eaf1817526ac75f8b
+88/hidenseek.red	88	Hide 'n' Seek	Warren K.v. Roeschlaub	https://asdflkj.net/COREWAR/88/HILL32/hidenseek.red	0462782d0c3314bae6b67d22c0cb30c223a5df5ea65581b9bc95e264dcda6182
+88/immobilizer.red	88	Immobilizer	Bram Cohen	https://asdflkj.net/COREWAR/88/HILL32/immobilizer.red	0d772275054577d4d0bd33966cd4e0e9645b60b437b01f930c613ec57306d849
+88/imperor3.red	88	Imperor III	?	https://asdflkj.net/COREWAR/88/HILL32/imperor3.red	13e590a149d50da03f6e5f308158d9ce24d20c767fd5bce51a1bb3decc1c6eab
+88/impire.red	88	The IMPire strikes back	Anders Ivner	https://asdflkj.net/COREWAR/88/HILL32/impire.red	04d143cefd4869692aa5cf98377f7a352e409c201aa242d6a5b1ceceb1519fda
+88/impsamf.red	88	ImpsAreMyFriend 1.1	James Layland	https://asdflkj.net/COREWAR/88/HILL32/impsamf.red	0cdeeb7862f39cf34a4db810ac016e3e8eaedd6d0a8c1388dc9f04465b5e400e
+88/impurge.red	88	Impurge	Fredrik Ohrstrom	https://asdflkj.net/COREWAR/88/HILL32/impurge.red	07c389126105f86e2740e4b78c0069612a2a32923d21f9fd85f69b9a341acf37
+88/lateratnight.red	88	LaterAtNight	Robert Macrae	https://asdflkj.net/COREWAR/88/HILL32/lateratnight.red	1625ceb19d84a35b0f9a92afbd4f6bb799370139d8440dcdaf67024c29d5552e
+88/lilshears.red	88	lil' shears	P.Kline	https://asdflkj.net/COREWAR/88/HILL32/lilshears.red	16552f261429cf7c64465e03582d7959c5cb98dee1c10bec89b6dcaf3151e881
+88/middle.red	88	Middle-Earth_1.4	Rob Shultz	https://asdflkj.net/COREWAR/88/HILL32/middle.red	167ba8e6e19156c416d6722134f352e1cc99027e65bc919c8c2d61bb5099fac2
+88/moonwipe.red	88	Moonwipe	Christian Schmidt	https://asdflkj.net/COREWAR/88/HILL32/moonwipe.red	0eab32c60e9507022a03789ab80627d4004d8ba8406ec098b76cfe7b7247086f
+88/mutagen.red	88	Mutagen	Stefan Strack	https://asdflkj.net/COREWAR/88/HILL32/mutagen.red	0bf607cfb9bdcdc564df0efd0ad1b1a6977ea2435b138886b91cc16728711aa1
+88/mutagen21.red	88	Mutagen 2.1	Stefan Strack	https://asdflkj.net/COREWAR/88/HILL32/mutagen21.red	13aa835485f8550505ea302e4403032b13c585779d592b5216eaa6a10fd581a0
+88/myherempaper.red	88	MyHeremPaper	John K W	https://asdflkj.net/COREWAR/88/HILL32/myherempaper.red	0efea75d0c41367e325d072dfcd192fd4a472ea1ea012b10f7984318d056518e
+88/mythos88.red	88	Mythos'88	S.Fernandes	https://asdflkj.net/COREWAR/88/HILL32/mythos88.red	014f714157bb1e246f23c2023345910e53f52a11c5fef2a292528e8acb7f17e1
+88/nemesis.red	88	Nemesis	John Metcalf	https://asdflkj.net/COREWAR/88/HILL32/nemesis.red	09ff217fc14cd866cf779f7a5f1a974bfb38cd821e45ed3f390dbeeede4447a5
+88/nerxa19.red	88	Nerx-A19	Arek Paterek	https://asdflkj.net/COREWAR/88/HILL32/nerxa19.red	0c75e11477c989753b4b0fb00dc8435ba6ce5275e783d4af99fbe7afce409ae0
+88/newscan.red	88	Newscan	P.Kline	https://asdflkj.net/COREWAR/88/HILL32/newscan.red	04dd0f64476179dfa2351a5a0f3e3c5dd4e10603e10c19a0e60eb67d61b6c825
+88/nextstep88.red	88	The Next Step '88	David Houston	https://asdflkj.net/COREWAR/88/HILL32/nextstep88.red	0396ba0efb70c5d28f20f0ea5637f2d56350c4db7acc0f35dd36a4f4bb0cd461
+88/phage.red	88	PHAGE	NORIO SUZUKI	https://asdflkj.net/COREWAR/88/HILL32/phage.red	16a3c2e4c95e76ab5c6c7fbf0e21ad3588a3fd05cf47f5bf613b7f6259281c98
+88/pinchers.red	88	Pinchers	Richard Hendricks	https://asdflkj.net/COREWAR/88/HILL32/pinchers.red	0ac0749ff055c5dba5e94b92b826662ed97fa85555df6e0826519b355e460cb4
+88/quickfreeze15.red	88	QuickFreeze v1.5	P.Kline	https://asdflkj.net/COREWAR/88/HILL32/quickfreeze15.red	1c31e87ee6cbc44ad1aeaae478afa84e02c8eb20f4b240b62604c9cdf7d13a63
+88/quicksilver88.red	88	Quicksilver '88	Michal Janeczek	https://asdflkj.net/COREWAR/88/HILL32/quicksilver88.red	1b8ec0901a4f60c3064b173ef61c72ea59244b4b254cf23c0886d86cdf5050b8
+88/repimp.red	88	repimp	nandor sieben	https://asdflkj.net/COREWAR/88/HILL32/repimp.red	0c34d6dccaa6547bc4d7c762b3087d2ccbd220f82a4235daf9784157b5223960
+88/roadhammer.red	88	Road Hammer 0.3	Simon Hovell	https://asdflkj.net/COREWAR/88/HILL32/roadhammer.red	068bd0614fc252aa847b7c177267d9acac2c06dbcca38c77d859b39aa48484ab
+88/roadrunner.red	88	RoadRunner D	S. Halvorsen	https://asdflkj.net/COREWAR/88/HILL32/roadrunner.red	1206ef01c2cb974547816fa31a6866a78c8bf951a07cd92c02ce3e6e0451c4b0
+88/scanthecan.red	88	Scan the Can	Christian Schmidt	https://asdflkj.net/COREWAR/88/HILL32/scanthecan.red	13906f5a74833712ea770252ee9f02a7e9013852f08efd84983a1f355cc4c371
+88/scissors31.red	88	scissors3.1	Scott Nelson	https://asdflkj.net/COREWAR/88/HILL32/scissors31.red	18bc53495ae05effd7d92def36dd6b2884059ea6db6e4f2d4915d14dbc6a601b
+88/seed.red	88	Seed	?	https://asdflkj.net/COREWAR/88/HILL32/seed.red	1a2e11f9b05bf63367317aa34da3ed8878f5917f02f3c62f3ea91bb5f02d1d4b
+88/silvertalon88.red	88	Silver Talon '88	Ben Ford	https://asdflkj.net/COREWAR/88/HILL32/silvertalon88.red	07e64e1a8fbe945a9e4293a37566a3ba88ce2f6bad3bd4d5332b54f9f564582c
+88/sleepless.red	88	sleepless 1.2	?	https://asdflkj.net/COREWAR/88/HILL32/sleepless.red	1b42a95747a67552d57c973c189703b080ec5f417a28f00928651f81bdba9451
+88/smartbomb.red	88	Smartbomb 4.1	Devin Kilminster	https://asdflkj.net/COREWAR/88/HILL32/smartbomb.red	1a68389f889c8036f6b80640ac59c9545c491afd670bea5fe5b936c873ffd10a
+88/snake3.red	88	Snake3	Wayne Sheppard	https://asdflkj.net/COREWAR/88/HILL32/snake3.red	185f297774bb7aab20d10263807ecbf87288bce33492c9a40b0daa4c0ca089fc
+88/sphinx28.red	88	Sphinx v2.8	W. Mintardjo	https://asdflkj.net/COREWAR/88/HILL32/sphinx28.red	1a63462c22faf9c1f78ff3bb6073d96cd05f35247906c5c2c886334d2873dfa7
+88/sphinx29.red	88	Sphinx v2.9	W. Mintardjo	https://asdflkj.net/COREWAR/88/HILL32/sphinx29.red	0be2b522f2c0d01e73cd5d8e4823340dfc256ec4a4f4f667c27bf1e56226c895
+88/splat.red	88	Splat	R. Paludan	https://asdflkj.net/COREWAR/88/HILL32/splat.red	0c0c58714d4963ca357693195f0a36f0037ac7b3c93985520649ee386711bd0c
+88/spreel.red	88	spreel	Andy Pierce	https://asdflkj.net/COREWAR/88/HILL32/spreel.red	03089e41d7a68795fcc7af4c49d4393445773b7aa1d83fc71d2aaf9d75d80a55
+88/sting2.red	88	Sting2	?	https://asdflkj.net/COREWAR/88/HILL32/sting2.red	1bd0ded27be3380ba0b7f1155a39fa2efcfb04b5476488e7985b10c0035529c1
+88/stone88.red	88	stone88	David Moore	https://asdflkj.net/COREWAR/88/HILL32/stone88.red	182c620311afd957a99507bf36601d5fb77d1058be0cd109f4a5b798769df572
+88/stormbringer.red	88	+0 Stormbringer	D.Nabutovsky, P.Kline	https://asdflkj.net/COREWAR/88/HILL32/stormbringer.red	038e3413a10cfb218c256d0c3650045f9d36a73201792c59df862d6deb9611c0
+88/sucker3.red	88	Sucker 3	Stefan Strack	https://asdflkj.net/COREWAR/88/HILL32/sucker3.red	1d96fd968d5f27e68b02aa3fa182cee4325ac1ebade9bd20a21574afaa815d3a
+88/ttti.red	88	ttti	nandor sieben	https://asdflkj.net/COREWAR/88/HILL32/ttti.red	0aa6f92c1a6ffbac390276607ac471abc99c0707636b69a4faf56bea94c964c0
+88/twilight3.red	88	Twilight Pits 3	W. Mintardjo	https://asdflkj.net/COREWAR/88/HILL32/twilight3.red	03f1adf36201fd0417e8ddc62a83fdbc6b76aad4b13e30de190cf2d0ba8591ca
+88/vendetta.red	88	Vendetta	John Metcalf	https://asdflkj.net/COREWAR/88/HILL32/vendetta.red	158f76db040ed824e76262292c7018432098038a39748331f9f1ce5868a3cb76
+88/virus.red	88	Virus	Scott Adkins	https://asdflkj.net/COREWAR/88/HILL32/virus.red	0fbe2081b63bd1dee7e4ef50efa091a14aef1cf376b3578fd93f7a5c8651daf3
+88/x5v12.red	88	X5 V1.2	Adam Caldwell	https://asdflkj.net/COREWAR/88/HILL32/x5v12.red	101c448f1766773b3f978a792c2e018e5f113e844489a05ccf6959c9da2a0523
+88/x5v13.red	88	X5 V1.3	Adam Caldwell	https://asdflkj.net/COREWAR/88/HILL32/x5v13.red	06401a2fbce4f29d0b5528c7fe0d8ac7d9d5c75d1c8cbc99ef4f13bbddf7dc44
+88/x5v14.red	88	X5 V1.4	Adam Caldwell	https://asdflkj.net/COREWAR/88/HILL32/x5v14.red	0da4aa0ab45f72493beda5861a49eb97b0b7c92914996eee8ee430e7d77d9197
+88/zygote_hv.red	88	Zygote (hill version)	Roy van Rijn	https://asdflkj.net/COREWAR/88/HILL32/zygote_hv.red	10c1e7e05979abec2016a792fde92513fc0eb2401de41bc658a2c4a26c8b0b41
+94/2bornot2b.red	94nop	2b||!2b	Sascha Zapf	https://asdflkj.net/COREWAR/94/HILL32/2bornot2b.red	120423863a9623a46ce6765cc2b1e2d43af8b18a86dea8755203ac8f4c68bc3d
+94/3clear06.red	94nop	3-clear 0.6	Ilmari Karonen	https://asdflkj.net/COREWAR/94/HILL32/3clear06.red	09ec44bbc5c91e165c4f7d0cbebd7d7855ba6948d9850816bd0d6a3d2fc8c581
+94/AmoebaEmission.red	94nop	rdrc: Amoeba Emission	Dave Hillis	https://asdflkj.net/COREWAR/94/HILL32/AmoebaEmission.red	11776777f19e5106933a3cfed82494ad15d4d310deab9fc66f6357900030f5c3
+94/DualScanV3.red	94nop	DualScanV3	Skybuck Flying	https://asdflkj.net/COREWAR/94/HILL32/DualScanV3.red	0f9f807900f833571a1286f3d89dbf359bde2ed72ed3dc0d7582764fdb8cf831
+94/acidrain2.red	94nop	Acid Rain	W.A-Worth & Justin Kao	https://asdflkj.net/COREWAR/94/HILL32/acidrain2.red	19462f7f3c77f0b69f7a8d560cf18f5fe0734d80063125eb3995a0bd7ed8fe6c
+94/aminos.red	94nop	Aminos	F.Z.	https://asdflkj.net/COREWAR/94/HILL32/aminos.red	0e58ea9d15e278b7baac94f9cc13fad0c12663407c3d91a0f5a51881a0587163
+94/antihead.red	94nop	Anti Head	Ian Oversby	https://asdflkj.net/COREWAR/94/HILL32/antihead.red	093d46fd0ff5acac17e6c97c201139871798ac516d28d88862e952b604c52716
+94/antiimpbullet3.red	94nop	AntiImpBulletv3	Nenad Tomasev	https://asdflkj.net/COREWAR/94/HILL32/antiimpbullet3.red	22c8687f03b918deb74d273fc4584be8227fad1aab4d2ec06431844ed4bd4aa0
+94/anything.red	94nop	anything box	schitzo	https://asdflkj.net/COREWAR/94/HILL32/anything.red	11a68ffadf43de68de805af524c738792dece0222b77845d872b1aa22b32077e
+94/artofcorewar.red	94nop	The Art of CoreWar	Fluffy/Sascha Zapf	https://asdflkj.net/COREWAR/94/HILL32/artofcorewar.red	23398be88cd1faa72067bdb0186c7b4aeae9ddc2cb98cf1faf9f835278a99369
+94/ash.red	94nop	Ash	John Metcalf	https://asdflkj.net/COREWAR/94/HILL32/ash.red	00b7af987470215ed31c4ec1a5e3e77ee7ffa47ee7ec91e80e438e6163b164d2
+94/assassin12.red	94nop	Assassin XII	Andy Nevermind	https://asdflkj.net/COREWAR/94/HILL32/assassin12.red	07534d44be59d44f625ba5f759e43acb6ec80d3814b335c94db55771a5c85297
+94/auntie.red	94nop	Auntie v1.0	Ian Oversby	https://asdflkj.net/COREWAR/94/HILL32/auntie.red	1c83e3cb63ed872652c13bc4ae8a1d7eedb8b2df9a61242c6efa94aec7fb38a2
+94/avamppaper.red	94nop	Anti Vamp Paper	?	https://asdflkj.net/COREWAR/94/HILL32/avamppaper.red	2d4b1fa50c349bd95472218e5235317b07dba9f2005db21353080020b798a293
+94/azurewrap-ruqv.red	94nop	Azure wrap ruqv	Steve Gunnell	https://asdflkj.net/COREWAR/94/HILL32/azurewrap-ruqv.red	35472bab2b60abdd1fa1ba0d61bf964cb315e40f3beb2f5663dbd3f9c5d659e6
+94/bayonet.red	94nop	Bayonet	John Metcalf	https://asdflkj.net/COREWAR/94/HILL32/bayonet.red	2c9df0faade6413ae356c36d810b84fe496587b65fa69d5cb5c8a73e2305b68e
+94/blacken.red	94nop	Blacken	Ian Oversby	https://asdflkj.net/COREWAR/94/HILL32/blacken.red	35033e2fececa7448911a9019154bc4e444ec4a299ef724f8ccc004117d6ba84
+94/blitzkrieg2.red	94nop	Der Zweite Blitzkrieg - 94	Mike Nonemacher	https://asdflkj.net/COREWAR/94/HILL32/blitzkrieg2.red	257c75113fe0d6c650edabb1b5fec0808e1a895a3270400dd9b2d2ec09dd8333
+94/bloodlust.red	94nop	Bloodlust	John Metcalf	https://asdflkj.net/COREWAR/94/HILL32/bloodlust.red	2c29ec206750abf334057e51fbbc0c61431980df43560d0414989e1810b99e84
+94/bloodworm.red	94nop	Bloodworm	Christian Schmidt	https://asdflkj.net/COREWAR/94/HILL32/bloodworm.red	14ce19be32819ff0ea17140ab3db9aa2c4e1d1a5544b298b15f9f39717618909
+94/blowrag.red	94nop	Blowrag	Metcalf/Schmidt	https://asdflkj.net/COREWAR/94/HILL32/blowrag.red	074349e657f102605833c68f2af8f153358064a9a95c55c4a9d2ebafb7118ef1
+94/blur2.red	94nop	Blur 2	Anton Marsden	https://asdflkj.net/COREWAR/94/HILL32/blur2.red	1756c0febb181d5ed7745dcced7e69e85d895e3f5a0a3c6b52b0290bc0345e72
+94/borgir.red	94nop	Borgir	Christian Schmidt	https://asdflkj.net/COREWAR/94/HILL32/borgir.red	290ce3f53d98b08aafc7cd3af0535a672ca5cf7cb60802a55fb03caf389ad500
+94/bottomlesspit.red	94nop	Bottomless Pit	Roy/Fizmo	https://asdflkj.net/COREWAR/94/HILL32/bottomlesspit.red	1284bd8542caa6a3a6b6b5ac55705388ad17fa4536276dd2a26c30898538c4b6
+94/btopt-abye.red	94nop	Blowtorch B 151	Steve Gunnell	https://asdflkj.net/COREWAR/94/HILL32/btopt-abye.red	0c734f041b3c94350d630d4307d644b1abe71f68344bb6279a5046061163af62
+94/buildingb.red	94nop	Building Blocks	Randy Graham	https://asdflkj.net/COREWAR/94/HILL32/buildingb.red	2bc510414f255b599c42c6de6b2e6db233c3a68e3f4ac88aac8e5d65c2fb7069
+94/bunker.red	94nop	Bunker t3	P.Kline	https://asdflkj.net/COREWAR/94/HILL32/bunker.red	247133e8af97b8a8465d8c5d3306e3dd403109913033658ced605d1f275e7037
+94/burningwater.red	94nop	Burning Water	Christian Schmidt	https://asdflkj.net/COREWAR/94/HILL32/burningwater.red	1f7ccf9c8ee38ad1d17ee3bea0784fb4c8b98ea09f88ca76dbf06c81e4640b65
+94/c3.red	94nop	C^3	Christian Schmidt	https://asdflkj.net/COREWAR/94/HILL32/c3.red	2dcfb0ee1d5d6fb8fd6bd70c53d71738a4f5add8598a89bda9d92eb6fd3dca2e
+94/carb2opt-abcw.red	94nop	Bicarb Test 60	Steve Gunnell	https://asdflkj.net/COREWAR/94/HILL32/carb2opt-abcw.red	0128e43b5d5a9d762a2aed4c1b76f6841dcc340c9636ccfce50a956a72c0c55c
+94/cascade.red	94nop	Cascade	Roy van Rijn	https://asdflkj.net/COREWAR/94/HILL32/cascade.red	347199bedffe626427e8eb7d0805faa869bd16f55c5e0125f068ac1252037ccb
+94/ccpaper3t.red	94nop	CC Paper 3T	Franz	https://asdflkj.net/COREWAR/94/HILL32/ccpaper3t.red	244253d4c53ee0e4fa58d1306c54fd1399bd32337ad82edfcb00df27bee81d62
+94/choped.red	94nop	Choped	Franz	https://asdflkj.net/COREWAR/94/HILL32/choped.red	1892893e2b079937d05d9f5879653f50f723ac94d62d69a2ff2ee55945f88342
+94/clairvoyance.red	94nop	Clairvoyance	inversed	https://asdflkj.net/COREWAR/94/HILL32/clairvoyance.red	022a466db1998b3067c2ea3380a8dad8b7f4d30fd8e52ae11bc05f9031533337
+94/cleanhouse3.red	94nop	CleanTheHouseV3	Skybuck Flying	https://asdflkj.net/COREWAR/94/HILL32/cleanhouse3.red	0e3a46bd6495d0fb59afe67cef89ce1fa9bc6b1c30d0fd6468645d4ac473238a
+94/cleaver75.red	94nop	Cleaver/75	Wayne Sheppard	https://asdflkj.net/COREWAR/94/HILL32/cleaver75.red	3352f1282d5ffbd674364344f2861faacb9e3a324b07c70076a8539ab20b7bb3
+94/cloudburst.red	94nop	Cloudburst	John Metcalf	https://asdflkj.net/COREWAR/94/HILL32/cloudburst.red	1191f5cdaa0025cff36336bc2986a353ac168e1b4b2186acf3612ec2c11356a7
+94/cmeasures4.red	94nop	CounterMeasures V4	Chris Arguin	https://asdflkj.net/COREWAR/94/HILL32/cmeasures4.red	03ac793ec9b290e7200d4d83980f1eff1390f5527e85551aea1a35423cee8578
+94/combscan.red	94nop	Comb Scan	Steve Gunnell	https://asdflkj.net/COREWAR/94/HILL32/combscan.red	25e246c87e89fd56f060bbe57fda4a5e06a3da505d48b3435521ab2a460a01a2
+94/coreclear.red	94nop	The Core Clear	David van Dam	https://asdflkj.net/COREWAR/94/HILL32/coreclear.red	0abae65cf24d29070aecdd5d6ef07b2523c7b7cf21fa2bc7fc45ccb235d1acd8
+94/cracki.red	94nop	Crackling Ice	Lukasz Grabun	https://asdflkj.net/COREWAR/94/HILL32/cracki.red	1e2e3039e80dff40b77fa900f5902c29f427a562ca0c95d9a17f66f5310a7707
+94/crow.red	94nop	crow	Karl Lewin	https://asdflkj.net/COREWAR/94/HILL32/crow.red	2fb64f2bb80dbe333e19b473863a95395c29021d4648e8b0befcd58d992f6227
+94/crystal03.red	94nop	Crystal v0.3	Ian Oversby	https://asdflkj.net/COREWAR/94/HILL32/crystal03.red	38bcb66fbc9583913aef4ae063966f2541a8a53cb671a50cb7398959dabb35f7
+94/dachunter.red	94nop	D&C hunter	Neo	https://asdflkj.net/COREWAR/94/HILL32/dachunter.red	139c30ef0e668973ce16232089f02bf573624938091a7ad53294381cc24ceace
+94/daisy.red	94nop	Daisy	Christian Schmidt	https://asdflkj.net/COREWAR/94/HILL32/daisy.red	1f98d5a96975b2b26d920c1f6143c0377fef573dd2271196cabcb5d71c02b6a7
+94/damutant.red	94nop	da mutant	Paul-V Khuong	https://asdflkj.net/COREWAR/94/HILL32/damutant.red	207dda472a4c70089673846e0aa094d6ca76292149c61069c145dcf9ffdbe2d6
+94/dandelion2.red	94nop	Dandelion II	Schmidt/Zapf	https://asdflkj.net/COREWAR/94/HILL32/dandelion2.red	167d53e290bf81cce5e3b27ce56523bd53a2956c01148f67ccf017886b5b3dc0
+94/deathwalker.red	94nop	DeathWalker	Scott Manley	https://asdflkj.net/COREWAR/94/HILL32/deathwalker.red	3094258824b2cb5868f13076aee67213fb7ff210589d55c8ad8dafbc13b9ee1e
+94/deepgreen.red	94nop	Deep Green Sea	Pierre Baillargeon	https://asdflkj.net/COREWAR/94/HILL32/deepgreen.red	0ef002d84b803bae128fb49e2584cd62bc4405d3dca199ee30e35b5bcd4d5c07
+94/demented40.red	94nop	Demented 4.0	Robert Macrae	https://asdflkj.net/COREWAR/94/HILL32/demented40.red	2c16a01eadc097b2a0f832c9201d3860e697d6f9059e17efcc1ab0b485e2084f
+94/demolitionman.red	94nop	Demolition Man	Christian Schmidt	https://asdflkj.net/COREWAR/94/HILL32/demolitionman.red	1d78d17c4a798a6a32ea592f16feb2578fb9be72ff8b942f0201a3d3a8a41a9b
+94/demonduck.red	94nop	The Demon Duck of Doom	Christian Schmidt	https://asdflkj.net/COREWAR/94/HILL32/demonduck.red	023c2dea6ba4525f143517a5d4092f275f0c71b00625ee3df72021b45ac49fa0
+94/dev3.red	94nop	Dev3	Roy van Rijn	https://asdflkj.net/COREWAR/94/HILL32/dev3.red	1fa9eda070145ca4f45765d18e45e9e99e15b92b09dc583bc4dd69fca5467b7e
+94/devilish.red	94nop	devilish 2.02	David Houston	https://asdflkj.net/COREWAR/94/HILL32/devilish.red	02406a531ba42b2626425e167edea52e31aa248f694d412cb5a388ed49d4db55
+94/digitalis2.red	94nop	Digitalis 2	Christian Schmidt	https://asdflkj.net/COREWAR/94/HILL32/digitalis2.red	379ec7c59fed0a9d0bf8254ad11b56f432ad707f40b21ea76fed8116f77a979e
+94/direstra.red	94nop	Dire Strait	Marshall	https://asdflkj.net/COREWAR/94/HILL32/direstra.red	30c14e504bc7ff35c1b028cd1328cc50a3f8b91b08486165aefb3c8fad9c6a3e
+94/drowning3.red	94nop	Drowning III	Mike Nonemacher	https://asdflkj.net/COREWAR/94/HILL32/drowning3.red	17651d16d7a89511e55a8b46ad783a1ebd88eae7b52919fdc35ebded5dae22a9
+94/dwarfbomb1a.red	94nop	DwarfBomb (v1a)	Ben Snitkoff	https://asdflkj.net/COREWAR/94/HILL32/dwarfbomb1a.red	18499efff1d0530af8eb4fc6099947f20bc656b76b4967c2407c73862246a4a5
+94/dx42e.red	94nop	dx42e	inversed	https://asdflkj.net/COREWAR/94/HILL32/dx42e.red	0842bbe7ade6a0092aca8289d3daf81e15f6f33d08ccc6f0ca65649b5e305876
+94/enough.red	94nop	Enough is enough!	Ilmari Karonen	https://asdflkj.net/COREWAR/94/HILL32/enough.red	11919d96b4a1230b3688fe13ed76dc058f401442b00af7eade4e91866cbef9e3
+94/ep802.red	94nop	EP 802	Jacob Rohal	https://asdflkj.net/COREWAR/94/HILL32/ep802.red	1c894cd4137bacd160a68bfd21d4aef240521665ed96248d73ff6d53ed28e0f4
+94/everyclear02.red	94nop	Everclear v 0.2	Franz	https://asdflkj.net/COREWAR/94/HILL32/everyclear02.red	3089612fbebdd01ddc518ba2f2d36c543bb97ae7e0dcf4380b33c3eff0964e8b
+94/evolcap66.red	94nop	Evol Cap 6.6	John Wilkinson	https://asdflkj.net/COREWAR/94/HILL32/evolcap66.red	0b1f0bfdcdb1769b1b72425263c07bfe0d62f31baadea55c1c6dcc38c47a6fa3
+94/excalibur.red	94nop	Excalibur	inversed	https://asdflkj.net/COREWAR/94/HILL32/excalibur.red	24e836041c129405cf8c3ed100a8a00b026304228ccf8b7450f102468503c49d
+94/faeriecircle.red	94nop	faerie circle	John K. Lewis	https://asdflkj.net/COREWAR/94/HILL32/faeriecircle.red	151fc1287c948bce8b286ca7c6249f99db79d8b53309326ac5f35c3d9af2fd4c
+94/firemaster.red	94nop	Fire-master	P._V._K.	https://asdflkj.net/COREWAR/94/HILL32/firemaster.red	1dacd878ca2a7fb0db44f1722a3b5eb8e37ea77825f78d27aa638f1eccf55544
+94/firemaster13.red	94nop	Fire-master 1.3	P._V._K.	https://asdflkj.net/COREWAR/94/HILL32/firemaster13.red	387b8907c315c8439bb15ba655f5606e69a56f736e01984a099feea54b6d3c95
+94/floursifter.red	94nop	Flour Sifter	Christian Schmidt	https://asdflkj.net/COREWAR/94/HILL32/floursifter.red	28f497f8f016c286b3d3844de38fc877f64006264f6a1fcef9caa6de56a6f1e7
+94/forjohn.red	94nop	For John	Roy van Rijn	https://asdflkj.net/COREWAR/94/HILL32/forjohn.red	13dde00646c6a59809f55dca0f620c208d8ba327d7d86ad7d1d6aa6e7a3f847f
+94/fortdestruction.red	94nop	Fort Destruction	NDusN	https://asdflkj.net/COREWAR/94/HILL32/fortdestruction.red	24e6702515908ca891a4fb31579f28c23ff0d2546d7af70794f6b76dd1be3639
+94/foxphorus.red	94nop	FOXphorus I	Bryn Davies	https://asdflkj.net/COREWAR/94/HILL32/foxphorus.red	300690ebe72f255b723779ec57c4a9aeb9c8addaf7bd7db699ec2ca174108537
+94/frantic.red	94nop	Frantic	Roy van Rijn	https://asdflkj.net/COREWAR/94/HILL32/frantic.red	3744e5360691f81ba8720a8f874d8ba1926f06bfdded3ac0475409c79f19f3ba
+94/frenzy6.red	94nop	frenzy v6	Lukasz Grabun	https://asdflkj.net/COREWAR/94/HILL32/frenzy6.red	0125bda667616b95f58f015ae5e762501b1149e794a0a7087c416f5d8376597c
+94/fungus.red	94nop	Fungus	Christian Ruppert	https://asdflkj.net/COREWAR/94/HILL32/fungus.red	1d6810b58aefb434289734926bf24c27e831bf14608b57161f7bb58ad5f68e31
+94/glenstorm.red	94nop	Glenstorm	John Metcalf	https://asdflkj.net/COREWAR/94/HILL32/glenstorm.red	16868f12d03958395124cf98883ab5130d5666e52674f8f72c3efc74eff65ea0
+94/gnome.red	94nop	Gnome	Nathan McKenzie	https://asdflkj.net/COREWAR/94/HILL32/gnome.red	303b824245959395387f69872f78aeb1dd13542a34603f948ae595dec22316e7
+94/goonie.red	94nop	goonie	David Moore	https://asdflkj.net/COREWAR/94/HILL32/goonie.red	0ef097635fb4bfc84f922a5762d9d134a58d6097f6a6df1b71757355878c3534
+94/greatbattleship1.red	94nop	Great Battleship V1	Skybuck Flying	https://asdflkj.net/COREWAR/94/HILL32/greatbattleship1.red	16ff5f415c082b799b26f3d55a791ea85a14d91467eff04431b1034d30b637e9
+94/grendel.red	multi	Grendel	S.Fernandes	https://asdflkj.net/COREWAR/94/HILL32/grendel.red	22c2d6062f323c9265a099edfe21c9723bc7f7cc2353cac017f5c8f7f6bb6aa6
+94/harmony2.red	94nop	Harmony II	P.Kline	https://asdflkj.net/COREWAR/94/HILL32/harmony2.red	2d24a08b1369184f9006f762254c0aa6d9a04b5f11fe840b1344795c3c32ffce
+94/hazopt1-mqqj.red	94nop	HazyLazy B mqqj	Steve Gunnell	https://asdflkj.net/COREWAR/94/HILL32/hazopt1-mqqj.red	12ad58d81058051f2b8db1260102a742178332aa6a9d9a5f19465777ccce341f
+94/headortail.red	94nop	Head or Tail	Christian Schmidt	https://asdflkj.net/COREWAR/94/HILL32/headortail.red	380ce0d1220bbffe4d2852bd6c5ee8f51856aa6ed20f6f2d6868ae95fa3eac37
+94/heartofgold11.red	94nop	Heart of Gold 1.1	Stefan Foerster	https://asdflkj.net/COREWAR/94/HILL32/heartofgold11.red	35827647cc7714391e2c3427bc3a25ebf616b4e4f2c475fe76d0464e80e5e670
+94/heimopt-afwt.red	94nop	Heimdal A 125	Steve Gunnell	https://asdflkj.net/COREWAR/94/HILL32/heimopt-afwt.red	0113e607ee09ba2e13df12f27d433cfc0b727f930eb9c23648d90ea46c3ffa57
+94/herald.red	94nop	Herald of Destruction	John Metcalf	https://asdflkj.net/COREWAR/94/HILL32/herald.red	312b5bfd070aa0a3c1cec9a992644b50a0b69aa0326262666edc171c2f8fd448
+94/homemade.red	94nop	Homemade Ice Cream	P.Kline	https://asdflkj.net/COREWAR/94/HILL32/homemade.red	1e71bfc2104f77d8e91e461592fc865161936aecddfdb6dc302d2e633ac1b969
+94/huanchot.red	94nop	Huanchot	G.Labarga	https://asdflkj.net/COREWAR/94/HILL32/huanchot.red	1d1e58feb4f5dd67e124207144286715adf457d24b09fb2ba91d3e6db3223b75
+94/humanizer.red	94nop	The Humanizer	bvowk/fiz	https://asdflkj.net/COREWAR/94/HILL32/humanizer.red	01f24cc016637da18a774ccc7d11ab4183deb5f01d7bb5acb365be84c4a981b7
+94/ikarus2.red	94nop	Ikarus II	Christian Schmidt	https://asdflkj.net/COREWAR/94/HILL32/ikarus2.red	0091a9204415f1204f70e87e4362943d311b71a139c11564ede63763cdb83fcc
+94/impclear.red	94nop	ImpClear	bjoern guenzel	https://asdflkj.net/COREWAR/94/HILL32/impclear.red	232ae06fbd2fa27fb14b9b5b6569a7b96cc7d9f9bf65646241ff21e263d8908c
+94/impcraze.red	94nop	Imp Craze 91.43	Planar	https://asdflkj.net/COREWAR/94/HILL32/impcraze.red	22949eb39919c4a9869bdb303a3cd16bdd90c3272180dd8b52e86ddf7c447766
+94/imphunter.red	94nop	Imp Hunter	Kurt Franke	https://asdflkj.net/COREWAR/94/HILL32/imphunter.red	1134f46eb963570b0b2d6c2a9d8103754ade6517deb44086ea963aa9686d0587
+94/impian.red	94nop	The Impian	bjoern guenzel	https://asdflkj.net/COREWAR/94/HILL32/impian.red	2aeab892b13982e5e55848abdd0c963213688a2b596d50848cea745e535d47d3
+94/implication.red	94nop	Implication	Ian Oversby	https://asdflkj.net/COREWAR/94/HILL32/implication.red	1dbfd6ecc68cb78e80c6cf6d869de2bcc4bbfbdb32d73fdcb539f7bd1d51270a
+94/impossible.red	multi	IMPossible!	Maurizio Vittuari	https://asdflkj.net/COREWAR/94/HILL32/impossible.red	008fcb3adcd51947b8bed5c03c1fc15b1595ef59bfbd702b2262a6896632dcfa
+94/infravision.red	94nop	Infravision	inversed	https://asdflkj.net/COREWAR/94/HILL32/infravision.red	088c6096c39e66ae316e677a6c850793941e26d6a8a073865754c6373aaf12f1
+94/inphanticisism.red	94nop	Inphanticisism	Robert Macrae	https://asdflkj.net/COREWAR/94/HILL32/inphanticisism.red	37b3f5df3d35de967211814e845205513d30a2075863e0a71e1d56dd96f1d480
+94/jalp.red	94nop	JaLP	Jakub Kozisek	https://asdflkj.net/COREWAR/94/HILL32/jalp.red	0002623a25c2111094d48de381b3e89d4b97c9fe08ef2b6b96d3b3e4bdd16556
+94/jezebel2.red	94nop	Jezebel v2.0	A. Nevermind	https://asdflkj.net/COREWAR/94/HILL32/jezebel2.red	254451a322f88c15fba01b79682280056df3c214da364e54b3093b32514f1c6c
+94/johnsparis.red	94nop	John's Paris	John K. Wilkinson	https://asdflkj.net/COREWAR/94/HILL32/johnsparis.red	2c43fb7f00761992ca4142e18bcb5889f18c26db58c525c7351f4f6acc1d5aba
+94/k309.red	94nop	Golden Eye	Roy van Rijn	https://asdflkj.net/COREWAR/94/HILL32/k309.red	1ab37d4809a85551683a3043229c3de4577ef4c94f440410c200c7f289d2b6bc
+94/kenopt3-twra.red	94nop	Kenshin C twra	Steve Gunnell	https://asdflkj.net/COREWAR/94/HILL32/kenopt3-twra.red	21d914c397ce971023a190ab2ebe4556846e632d1444f1f825ef0c68ed9745c0
+94/killimps.red	94nop	Kill Imps!!!	Steven Morrell	https://asdflkj.net/COREWAR/94/HILL32/killimps.red	107ad197d8c4742750a874e35d3c1ec11a903f50ae4e10797963495e5538f2c7
+94/kitchensink21.red	94nop	Kitchen Sink 2.1	Franz	https://asdflkj.net/COREWAR/94/HILL32/kitchensink21.red	1b5be0ac29bd413c057f9e9a5bd920589d1626148cdc3987d4d65176862fa7a5
+94/kryptonite.red	94nop	Kryptonite	John Metcalf	https://asdflkj.net/COREWAR/94/HILL32/kryptonite.red	2b4e0cfb26a9e9ab1042be11a11b2022367a014f99e376b7c91dfc85e35f6fa6
+94/ladyimperactive.red	94nop	Lady Imperactive	Miz	https://asdflkj.net/COREWAR/94/HILL32/ladyimperactive.red	0975c331d30f749da432b38262940b357762f6420345c691cff136a1f8a3d57f
+94/landwar.red	94nop	Land War In Asia	John K. Wilkinson	https://asdflkj.net/COREWAR/94/HILL32/landwar.red	1c1468c14b9afbe08e0409599d3406460b4df27915a1d5df7df01edb24d1ce6e
+94/largepaper.red	94nop	Large Paper	Christian Schmidt	https://asdflkj.net/COREWAR/94/HILL32/largepaper.red	2c8df92eb45a8d6bb0479f697a810256c5bd61276ce906099d586aa8c47a262f
+94/limestone.red	94nop	Limestone	John Metcalf	https://asdflkj.net/COREWAR/94/HILL32/limestone.red	21370976bd9aebafdc81b78302637e05b70ec95964d9c0beb44ed80eb179a6d3
+94/littleflea.red	94nop	Little Flea v1.2	Michael Constant	https://asdflkj.net/COREWAR/94/HILL32/littleflea.red	232ba78e2809d6246ad86edf8dc9e194865f05f39192e1b341fc2caff1c3dbc7
+94/lore2.red	94nop	Forgotten Lore II	David Moore	https://asdflkj.net/COREWAR/94/HILL32/lore2.red	0e6591fa2c8496fc0ba4c00aed51ae6e21c4399fa02d3b5f40956d2b3c9f346a
+94/loudthunder.red	94nop	Loud Thunder	Roy van Rijn	https://asdflkj.net/COREWAR/94/HILL32/loudthunder.red	04a7e8254dfaf2092391522eb91840c1925245875daab226d247dbd0b7f74b26
+94/lousyclear.red	94nop	lousy clear 1.02 + boot	Lukasz Grabun	https://asdflkj.net/COREWAR/94/HILL32/lousyclear.red	0abf3b7fdd0d656c4ae09b0937e00f0fcd90d0253d40635fa90c143accdb4df0
+94/lzma2.red	94nop	lzma2	NDusN	https://asdflkj.net/COREWAR/94/HILL32/lzma2.red	249fd4c69bbc0903aa55f85b216b88e680167cb79cc31a6b34bb46c440a3da8e
+94/machine.red	94nop	The Machine	Anton Marsden	https://asdflkj.net/COREWAR/94/HILL32/machine.red	05723ab129d6e28d980cb5f4a84a3396f506025964cc321bda62c1c22ea5542b
+94/mani24.red	94nop	Mani 24	Lukasz Grabun	https://asdflkj.net/COREWAR/94/HILL32/mani24.red	18184edb517075899139cebe467371844f67ea2848e9da0fb5dd5ea930dbe26e
+94/marchetun20.red	94nop	Marchetun2.0	David Castro	https://asdflkj.net/COREWAR/94/HILL32/marchetun20.red	1d2a0178bcd6b1d7cbeafb6535ed07223228ed48b1051367389eb26a4c2baff5
+94/mascafe.red	94nop	Mascafe	G.Labarga	https://asdflkj.net/COREWAR/94/HILL32/mascafe.red	198c978ddcdfc90d24fe43177794ec082105aef80c85da6bb411d419153b079f
+94/maya17.red	94nop	Maya v1.7	Christoph C. Birk	https://asdflkj.net/COREWAR/94/HILL32/maya17.red	0a0b08465118a2b1ad6c7dde4b0758b0bbc91907443af3c0283e622f96e63e56
+94/maya20.red	94nop	Maya v2.0	Christoph C. Birk	https://asdflkj.net/COREWAR/94/HILL32/maya20.red	3686a85ed35aedeb4eeb4410292a5823b0738f564c5dfb2fdf75e07e84d87448
+94/mayhemqlp.red	94nop	mayhem.qlp	harleyQ2	https://asdflkj.net/COREWAR/94/HILL32/mayhemqlp.red	09f27542f22c56920bc1c0ae22035f9aef5bb8afb73d3871358a38549d222f9a
+94/mgmilk112.red	94nop	Mk I Military Grade Milk	Jens Gutzeit	https://asdflkj.net/COREWAR/94/HILL32/mgmilk112.red	0db542bf5264e31c771da2f2db48f6480b28c357bafd6a349d31d708557fb712
+94/mimp2.red	94nop	Mirrored Imps 2	JKW	https://asdflkj.net/COREWAR/94/HILL32/mimp2.red	0029396c0e91d751c0862855cb8c66d84ba85cb4cc65f4f2f78e3c87fa44e799
+94/mirage.red	94nop	Mirage 1.5	Anton Marsden	https://asdflkj.net/COREWAR/94/HILL32/mirage.red	2ebf85a2236323a69b12adf6d11de670f8af82b31cb3320cc74fe73080c7eef4
+94/mohini01.red	94nop	Mohini v0.1	Ayan Chakrabarti	https://asdflkj.net/COREWAR/94/HILL32/mohini01.red	05e32fb82743cf7dc0a0aa0780e27575a30b06b76d00ccd85f4fa0f67a84a90c
+94/mohini02.red	94nop	Mohini v0.2	Ayan Chakrabarti	https://asdflkj.net/COREWAR/94/HILL32/mohini02.red	1607b939bf6240ceb33bed90696399592a5a8784ee76f13d7b6885147b79c630
+94/moonofchaos.red	94nop	MoonOfChaos	Nenad Tomasev	https://asdflkj.net/COREWAR/94/HILL32/moonofchaos.red	0864f709119bd71d3fba0fac6a930ce21d5d637d8b6880b289e6115688cd8791
+94/morbid4.red	94nop	Morbid Dread IV	Philip Thorne	https://asdflkj.net/COREWAR/94/HILL32/morbid4.red	15be609477fa46eb3c27467591488ffec2aed0237148741e9407d82fa3eb4c38
+94/morevamp.red	94nop	MoreVamp	Franz	https://asdflkj.net/COREWAR/94/HILL32/morevamp.red	1c89c527ca359cb9235a966bee8385d24e7b4e061ca10ec748302e018bccdf12
+94/mothership.red	94nop	MotherShip	ZeFlox	https://asdflkj.net/COREWAR/94/HILL32/mothership.red	206a7c30e28388d28fd815afa6eb5871e0bf89122e4061cd675597bfb5208107
+94/mscan2.red	94nop	mScan	P.Kline	https://asdflkj.net/COREWAR/94/HILL32/mscan2.red	3739d3ebafa97169a073547d463a22729ace442008bc04e724b126cd2502716a
+94/muldemon.red	multi	MulDemon	J.A.Denny	https://asdflkj.net/COREWAR/94/HILL32/muldemon.red	7ca50bf04a3dbed5f42e46191c18e650b36a2fde1c32c57574574c814fc9b468
+94/multikulti.red	multi	Multi Kulti	Christian Schmidt	https://asdflkj.net/COREWAR/94/HILL32/multikulti.red	167d2a85fdc7eb80cf1cb574c2095a8d5ad276e8c3ae4676de16fc19d85d4c63
+94/mutagen94.red	94nop	Mutagen	Scott Manley	https://asdflkj.net/COREWAR/94/HILL32/mutagen94.red	27006396cf82d9a631dbaa55d3d8ddc21f117a0191460dc47e8b5a395aabbee8
+94/mutato.red	94nop	Mutato	Lukasz Adamowski	https://asdflkj.net/COREWAR/94/HILL32/mutato.red	2324a980ee8180a6c63da58fbdbfd24ac9c80a76b88ede85ffe64316ff24fac2
+94/myblur2.red	94nop	myBlur2	Paulsson	https://asdflkj.net/COREWAR/94/HILL32/myblur2.red	04fa2b42654a12fe452118c9b36b55b85178ab06f5b735f32c5e8c7d616d4478
+94/myrmidon.red	94nop	Myrmidon	Roy van Rijn	https://asdflkj.net/COREWAR/94/HILL32/myrmidon.red	281aa874b07ccc7b3c28bacfaac2535e39a4dd8b335a6a1324b5e79544b8778a
+94/myvamp37.red	94nop	myVamp v3.7	Paulsson	https://asdflkj.net/COREWAR/94/HILL32/myvamp37.red	0bed2d7951f5d99fd331988dd0a48508b957e8933eaea6c2ed732c0b15bb5ac9
+94/neanderthaler.red	94nop	Neanderthaler	Roy van Rijn	https://asdflkj.net/COREWAR/94/HILL32/neanderthaler.red	2b5153d09e1329fa23cab3676b360c65c514b9974b98e9a423055704e904980c
+94/nomoreinn.red	94nop	No More Innocuous	Leonardo H. Liporati	https://asdflkj.net/COREWAR/94/HILL32/nomoreinn.red	2f6531a93969d71f4edd9b1fc72ea653ec257d2e189fd6f4c4ea46989b60de7b
+94/notvery2.red	94nop	Not Very Pretty 2.0	Ross Morgan-Linial	https://asdflkj.net/COREWAR/94/HILL32/notvery2.red	2f993f879003d7b55fd39a3b2e6c192b0f9d548c678f45f77bde9602039a1afb
+94/nsos1.red	94nop	NSos1	Nenad Tomasev	https://asdflkj.net/COREWAR/94/HILL32/nsos1.red	0233e2be9cb61ab28e1949d8814f580a96ddfd691a82a91072675d13ef40ef8e
+94/ofortuna5.red	94nop	O_Fortuna5	Nenad Tomasev	https://asdflkj.net/COREWAR/94/HILL32/ofortuna5.red	1c325e239fd226c18e6eafb57f33eb29bcbccbf096eacd17617a9f7679fd7f7d
+94/omms.red	94nop	O--*	Bremer/Schmidt	https://asdflkj.net/COREWAR/94/HILL32/omms.red	03a0a9942c846487344c148a5e120c93f39eba3cb88cf607d47232b6f4dfc83d
+94/oneshotbomber.red	94nop	1 shot bomber	P._V._K.	https://asdflkj.net/COREWAR/94/HILL32/oneshotbomber.red	156968e1698450cbe41886767a2d952e38e65da13105d310ff5745f331e36bfa
+94/orpheus20.red	94nop	Orpheus2.0	David Castro	https://asdflkj.net/COREWAR/94/HILL32/orpheus20.red	0b453e0fc0ec427493868397d6a5ed10e83c7ddcf719ab2caa071c2dc70b0b71
+94/osb.red	94nop	One Step Beyond	John Metcalf	https://asdflkj.net/COREWAR/94/HILL32/osb.red	21b4cdf449ca3009fcc41359d2bd8ff3615e38247c4ed7661584ef0b78892700
+94/otest2.red	94nop	otest2	M. J. Pihlaja	https://asdflkj.net/COREWAR/94/HILL32/otest2.red	1d1fc2db57e80b9bb40d0d8c671035dc44d0c3e5f7000d5ab5cb4c28dd8a3716
+94/paperclip07.red	94nop	Paper Clip 0.7	Ransom L. Smith	https://asdflkj.net/COREWAR/94/HILL32/paperclip07.red	22df6f92dc62f76350b5ae04888a1247435b098ad75b6d865d1283b6ad0f9fb6
+94/pbanzai12.red	94nop	P_Banzai_v1.2	Calvin Loh	https://asdflkj.net/COREWAR/94/HILL32/pbanzai12.red	11defc830585873a368b56e189cd5b72d40d5f6f8794b1faa154db48f526ecec
+94/pc.red	94nop	PC	WFB	https://asdflkj.net/COREWAR/94/HILL32/pc.red	22d224a5caaf3d6063555bbe39fe6303fd05e215a9af59eb2177c8750949f9f8
+94/pclear.red	94nop	P-clear	P.Kline	https://asdflkj.net/COREWAR/94/HILL32/pclear.red	149e753804325fcb264da86632ec7720e4b6861953f3eb8a9d7c2a015dfac00d
+94/pendulum4009.red	94nop	Pendulum-4009	John Metcalf	https://asdflkj.net/COREWAR/94/HILL32/pendulum4009.red	039e3645211f4bacd23b1a1da04b2b28eb66fc221441511cc132a3db055d89be
+94/pensive03.red	94nop	Pensive v0.3	Ian Oversby	https://asdflkj.net/COREWAR/94/HILL32/pensive03.red	018dc0ec8951c40c4e9cca1745db518e495073c3f5f34887b6cd6370fa3f8366
+94/perfecttime2.red	94nop	PerfectTimev2	Nenad Tomasev	https://asdflkj.net/COREWAR/94/HILL32/perfecttime2.red	376cb7a557a6d353722edb69b7cb223fb37563ead0cf626560d13cf9de24478a
+94/phantasm50.red	94nop	Phantasm 50	Robert Macrae	https://asdflkj.net/COREWAR/94/HILL32/phantasm50.red	20d318aa026e2f727f099442f09ae7031a435951a25700d21b34b49101568a20
+94/pickwickpapers.red	94nop	Pickwick Papers	Vishwas Narendra	https://asdflkj.net/COREWAR/94/HILL32/pickwickpapers.red	2e6b5147b3a895cbca9e31de51db28000215a8cb35b5ee27a4d11c9e42f54b5d
+94/poke01.red	94nop	Poke v0.1	Ian Oversby	https://asdflkj.net/COREWAR/94/HILL32/poke01.red	0c8e0b126e4858679cb58348a7551c33b9a5e93c654e88b64b1704c611912c02
+94/primal.red	94nop	Primal	Thurasiz	https://asdflkj.net/COREWAR/94/HILL32/primal.red	24cee4f729a2a90772e8894d614349828179240e77a13871f8f7a9efc3d5603d
+94/provaerip.red	94nop	Prova_e_Riprova	Maurizio Vittuari	https://asdflkj.net/COREWAR/94/HILL32/provaerip.red	1f07a2dac7a03d18ea37f7ddd9a05e1baa1d9600a8b08abcef1cd754bf121280
+94/provascan2.red	94nop	Provascan 2.0	Beppe Bezzi	https://asdflkj.net/COREWAR/94/HILL32/provascan2.red	2c1d9fd8301b304eadb329ce53cf31fd256de60af49bf9cd2241c89510bf802c
+94/proverka.red	94nop	pro.Verka	inversed	https://asdflkj.net/COREWAR/94/HILL32/proverka.red	2f6dd2ce3592dda82828c329fcfa50035f76cb1a6022e0fb11470c769f48dd38
+94/puddleglum.red	94nop	Puddleglum	John Metcalf	https://asdflkj.net/COREWAR/94/HILL32/puddleglum.red	1d9f2082c490fe1f60f98ccaa32934283f6769f4e4cf86982f9454e2ed016eb2
+94/pulp.red	94nop	Pulp	Ian Oversby	https://asdflkj.net/COREWAR/94/HILL32/pulp.red	1d632e2becec186442d33f6585239b9470c2886822f2dd2200d25a76bd3e8198
+94/q2alafranz.red	94nop	Q^2 ala Franz	Franz	https://asdflkj.net/COREWAR/94/HILL32/q2alafranz.red	260e24d589eed6b4481ca8d56016f349bc0380f702123ff675af5dbee56b0363
+94/qdeath22.red	94nop	qDeath 2.2	Ryan Coleman/Philip Kendall	https://asdflkj.net/COREWAR/94/HILL32/qdeath22.red	063a78d6e8f4055c8a6b4d0fac190ace773872578a4a2221bb72648dc16cd810
+94/qshot.red	94nop	Q-Shot	Lukasz Adamowski	https://asdflkj.net/COREWAR/94/HILL32/qshot.red	32d367537bd8cd5467c6037f53bc17a7b1fc06902ae797ec24c594a4a3d51678
+94/qspaper.red	94nop	A Quickscanner's Paper	Jens Gutzeit	https://asdflkj.net/COREWAR/94/HILL32/qspaper.red	29a293ae2b81715a08f1ae41e56a20e6fce8d7a6ff3fd4afa996ebdc38dce276
+94/queasy14.red	94nop	Queasy 1.4	Robert Macrae	https://asdflkj.net/COREWAR/94/HILL32/queasy14.red	2f366dc9b2e30be2aaca04abcdefc78f450a91b1bfb4eeeb9b8322d00ca053d2
+94/quickvam20d.red	94nop	quick vampire 2.0d	Lukasz Grabun	https://asdflkj.net/COREWAR/94/HILL32/quickvam20d.red	1dca2bf9a0c393c7cd2da339a67100f07bba4e260955ff7530258204af5a00fe
+94/quincy.red	94nop	Quincy	Philip Thorne	https://asdflkj.net/COREWAR/94/HILL32/quincy.red	25256e1f561ada86d53d9747062c1f516251c667f01a5c2add29cd9ffb113322
+94/qutrum.red	94nop	Qutrum	inversed	https://asdflkj.net/COREWAR/94/HILL32/qutrum.red	2c9652cd6aa0d765da286569fe197a782379f278a6aba2e95e9aec9509a4dcf2
+94/rain.red	94nop	Rain	W.A-Worth	https://asdflkj.net/COREWAR/94/HILL32/rain.red	2405f8a1f2cd07660279a9feb16f786c7babfef7b9e21c84433cdccdc8f44411
+94/randomdwarf.red	94nop	Random Dwarf	?	https://asdflkj.net/COREWAR/94/HILL32/randomdwarf.red	297d257dc8b52bb7bf3290b4dac7b092469ccd4a744560ade803c185ebb8dba8
+94/rascal.red	94nop	Rascal	Christian Schmidt	https://asdflkj.net/COREWAR/94/HILL32/rascal.red	1036769da3d4ab231fb137291468b8da9d52c14bcd215ab52b3f1c2a2f86a49e
+94/rave.red	94nop	Rave	Stefan Strack	https://asdflkj.net/COREWAR/94/HILL32/rave.red	3172eaa73568394f8d5a1b5407b1363bde9c2be001385828ba079ff23e86abad
+94/rave3.red	94nop	Rave 3	Stefan Strack	https://asdflkj.net/COREWAR/94/HILL32/rave3.red	1ef5011b9caeaf8bdc5f60b4f6aa3de9df6d457adb201269f0c264da22f526d6
+94/rave41.red	94nop	Rave 4.1	Stefan Strack	https://asdflkj.net/COREWAR/94/HILL32/rave41.red	2f60c8dcc43332eb7c691f9960f72aef782f33b644301d102892ad7f21581024
+94/recon2.red	94nop	Recon 2	David Moore	https://asdflkj.net/COREWAR/94/HILL32/recon2.red	27cfca299c5308f21dcdd2e463e028d2b14fa81038acb0f3350910f8310e2df7
+94/reddragon.red	94nop	Red Dragon	John Metcalf	https://asdflkj.net/COREWAR/94/HILL32/reddragon.red	01577a48fe7e45306896afc3aded46700b5920abecc00b253070e790f20a79a2
+94/redemption.red	94nop	Redemption	John Metcalf	https://asdflkj.net/COREWAR/94/HILL32/redemption.red	06a9e4efa32ffd54ad4ed30e870d5efaf7f0e715ebdaedb4c6ca5ea305102981
+94/redpixel3.red	94nop	RedPixel.3	John Lewis	https://asdflkj.net/COREWAR/94/HILL32/redpixel3.red	05307a8aa9570ce1b45419beb6ce00912acd2133a91008feeeef1b072f6ffe2b
+94/redrace_x.red	94nop	redrace x	Dave Hillis	https://asdflkj.net/COREWAR/94/HILL32/redrace_x.red	1624e5aecac1a04e101bbb7046519be4f94ce72a14a85e67d82a16f797a12193
+94/repliscan.red	94nop	Repliscan	Christian Schmidt	https://asdflkj.net/COREWAR/94/HILL32/repliscan.red	10c926503f4864c2c570655035988278c708e9cf3e7b843fc9da7edf9f932bf6
+94/retarius02.red	94nop	Retarius v0.2	Andrew Hunter	https://asdflkj.net/COREWAR/94/HILL32/retarius02.red	16cf80e0cb9f72aa725ba8daf3c2f3c350fc043d27175f9b4f222e7a2d02d2ca
+94/retroq.red	94nop	RetroQ	P.Kline	https://asdflkj.net/COREWAR/94/HILL32/retroq.red	1b76e72108512e537dfe4b64eb5ba63d7bce8a0d0f2633434878b554d403d179
+94/returnoftheboss.red	94nop	Return of the Boss	G.Labarga	https://asdflkj.net/COREWAR/94/HILL32/returnoftheboss.red	15680aeaf3dbe30bb1575e99f8138b979292866af34e77543c454ca1e6da16c1
+94/revengepaper.red	94nop	Revenge of the Papers	Fizmo+Roy	https://asdflkj.net/COREWAR/94/HILL32/revengepaper.red	29e8954724dbbab0d1976f2e5896f000df5bc0cb888af6cdac7b05d10c7d38e7
+94/rimmer.red	94nop	rimmer	jkw	https://asdflkj.net/COREWAR/94/HILL32/rimmer.red	31995e60d8070a387a0615e8355e92c48c1ef02bea9b9ed11381112a1a85e056
+94/ripped01.red	94nop	Ripped v0.1	Ian Oversby	https://asdflkj.net/COREWAR/94/HILL32/ripped01.red	1e4a99ad5eaa557f8a39f25246294e9d32aacb4c1e1fb3354e7e935fd7e67f27
+94/riseofthedragon.red	94nop	Rise of the Dragon	John Metcalf	https://asdflkj.net/COREWAR/94/HILL32/riseofthedragon.red	1e4af72c6d8f93b5d6622293d445eae48dbdcc94aa4b8dfc2384a8447ca13582
+94/rov.red	94nop	Return of Vanquisher	Lukasz Grabun	https://asdflkj.net/COREWAR/94/HILL32/rov.red	2a2824103ffffbbdd17cf22c91199fa1c368dd20d1f86bbc95200f3a04a011d3
+94/rusty01.red	94nop	Rusty v0.1	John Lewis	https://asdflkj.net/COREWAR/94/HILL32/rusty01.red	27778da6d8ad4f217ccaefef7236133d48a2f52e2ec333c8da3dabb31265496d
+94/rusty12.red	94nop	Rusty (v1 2013)	John Metcalf	https://asdflkj.net/COREWAR/94/HILL32/rusty12.red	0bfe6c67455399edc06ea6d53f18b0b6e110c19268b11311ef5d590c10d1ff2f
+94/saint.red	94nop	saint	GA	https://asdflkj.net/COREWAR/94/HILL32/saint.red	327a59e49e620b607b02b7b425d200e6c80ee76ead0a1803c41e0c4d7595c3ba
+94/salusa_secundus.red	94nop	Salusa Secundus	Stefan Kammann & Forge-AI	https://asdflkj.net/COREWAR/94/HILL32/salusa_secundus.red	1f2e865662c5d464a4a801bcf2715928f68c0bde7f7c1bfe6bb32786dfc13200
+94/scratcher.red	94nop	scratchers	nandor sieben	https://asdflkj.net/COREWAR/94/HILL32/scratcher.red	346a0bc1ae7b2e98a9a5792ca62d762e573b8ef7746a7942c1271a2267c877d6
+94/seeker2.red	94nop	Seeker	Strake	https://asdflkj.net/COREWAR/94/HILL32/seeker2.red	256e71e0ef73c3fe38e32ca59792828cdb847ba0f269917235aae63cb4a585e2
+94/selfjustice.red	94nop	self justice	bjoern guenzel	https://asdflkj.net/COREWAR/94/HILL32/selfjustice.red	2083f1254acab6dae896f3f1c39457ccb1f4ac5232f87b3611eab989b08e9db4
+94/seveneleven11gi.red	94nop	Seven-Eleven	Robert Macrae	https://asdflkj.net/COREWAR/94/HILL32/seveneleven11gi.red	1a9f7c3ad8398b9c36c801a85b587df35c1809353e84640992b4754729828d9d
+94/sharkrage.red	multi	Sharkrage	Christian Schmidt	https://asdflkj.net/COREWAR/94/HILL32/sharkrage.red	24421d41aadeb3941f84a0898416185853aa55f70047102afe9cd9881c239391
+94/shrinkingpaper.red	94nop	Shrinking Paper	Christian Schmidt	https://asdflkj.net/COREWAR/94/HILL32/shrinkingpaper.red	336d73facd02b2dea72502dd7de602645bbe870978769db509d03cbfa3945162
+94/sigil.red	94nop	Sigil	Matt Hastings	https://asdflkj.net/COREWAR/94/HILL32/sigil.red	19bd91962906d36f90ee1630f7222577bba3160aa68a1386285b90be04eee1c4
+94/silkwarrior13.red	94nop	Silk Warrior 1.3	J.Pohjalainen	https://asdflkj.net/COREWAR/94/HILL32/silkwarrior13.red	37d34c12f8522dc84f2c6cab12e20cf1c99fe5aa2c2e2920a6045d2b9fb778cc
+94/silkysmooth.red	94nop	Silkysmooth	Aristoteles Pagaltzis	https://asdflkj.net/COREWAR/94/HILL32/silkysmooth.red	210f2a638993c81e49881650d546f56020e1d9ebb9ce272ae0840e7310a6ce39
+94/simplicity.red	94nop	Simplicity	John Metcalf	https://asdflkj.net/COREWAR/94/HILL32/simplicity.red	06bff2d848c0c3ffbe25bc726dceaee55781661665699545a4169d98297f5099
+94/sin.red	94nop	SIN	harleyQ2	https://asdflkj.net/COREWAR/94/HILL32/sin.red	274e64c057e85ee538ea0a77df6b1358c07f8cb89d5b5e779325716666124fde
+94/sinustree.red	94nop	Sinus Tree	Christian Schmidt	https://asdflkj.net/COREWAR/94/HILL32/sinustree.red	35252311b121f80e70b67348bb77046a5dc67ee2708ec811fb21a1bdfa02518c
+94/skin.red	94nop	Skin	Roy + bvowk	https://asdflkj.net/COREWAR/94/HILL32/skin.red	164d891e923996f3f17599bea820ee005c7612676f5cc3c0d57def9a76198270
+94/slaver12.red	94nop	Slaver v1.2	Christoph C. Birk	https://asdflkj.net/COREWAR/94/HILL32/slaver12.red	1336bdfcecf3248ddc6c5b455e51202b6c79b418a9b3fd8e1e28484a33ef5a99
+94/slimetest1.red	94nop	slime test 1.00	David Houston	https://asdflkj.net/COREWAR/94/HILL32/slimetest1.red	2fd8b504dad61e3077ec0455d6a64795a0f79feaec315157e74eacd8765179d0
+94/sneakytweaky16.red	94nop	Sneaky Tweaky (hill version)	Schmidt/Metcalf	https://asdflkj.net/COREWAR/94/HILL32/sneakytweaky16.red	159e74a361ced98339962efee3c7cd343b59ea2c4df9e431ea820e080a1856c5
+94/snowflake.red	94nop	snowflake	Joshua	https://asdflkj.net/COREWAR/94/HILL32/snowflake.red	28470af7b621f208f9989cbbfdac1038b517ae197cf2856357aea688fe6b5ffd
+94/songblue.red	94nop	Song of the blue sea	Miz	https://asdflkj.net/COREWAR/94/HILL32/songblue.red	2134996de5e02d26dd7a709bfe334d9cc9b593d47666f434df44d289ee5de7df
+94/sonicboom.red	94nop	Sonic Boom 1.30	Eric J. Schwertfeger	https://asdflkj.net/COREWAR/94/HILL32/sonicboom.red	1f836d9201e7fbee3be29f97a0b7b1a760bc10eed80403aac71bc2ceb488c59e
+94/specwar.red	94nop	Specwar	J E Long	https://asdflkj.net/COREWAR/94/HILL32/specwar.red	2aea87d9962767f8a9b2f45fb81c66a501c3986d099fee62ca36f475c8085d86
+94/spider.red	94nop	Spider 1.1	Bill Shubert	https://asdflkj.net/COREWAR/94/HILL32/spider.red	215cac92ed00dd293e4121573ce37ee1d438784cbcd56a36b1f2e316dab7d644
+94/spirograph.red	94nop	Spirograph	Andrew Hunter	https://asdflkj.net/COREWAR/94/HILL32/spirograph.red	0457a3d18a56c6bb3dcee6ce2a5a908e29a30b41eca290fa41f88f79612c8ad0
+94/sptst4dp.red	94nop	sptst (4D-p)	Stefan Foerster	https://asdflkj.net/COREWAR/94/HILL32/sptst4dp.red	255abf70ff420e916aa115e49a65c97369c8f4fb395aba0aee6a9747aad20b6d
+94/squeak.red	94nop	Squeak and Let Die	P.Kline	https://asdflkj.net/COREWAR/94/HILL32/squeak.red	18aeb8fa2f127afc1f7c1d9d91fa1b647724cc6f8cf06cb26186b71aa6cb8c9d
+94/stunme.red	94nop	stun me!	Berzerker	https://asdflkj.net/COREWAR/94/HILL32/stunme.red	27799bcbeb282bb357c3b4f9f8b5c31e6f71f608fd8596813a1a95f576fb39f8
+94/sucker94.red	94nop	Sucker'94	Stefan Strack	https://asdflkj.net/COREWAR/94/HILL32/sucker94.red	00687d0f13f8c9951a288d2455738ddc178acb7e827543d843175724e2d4bef0
+94/sunstone.red	94nop	Sunstone I	Bryn A Davies	https://asdflkj.net/COREWAR/94/HILL32/sunstone.red	036044166bec171c97972a207d9fd5c8cd0c77b7515ce5409590847a6e62d983
+94/superclone22.red	94nop	Super clone 2.2	Compudemon	https://asdflkj.net/COREWAR/94/HILL32/superclone22.red	026fb920f3fa8f73bf637beb45905f8f01138eb2e4f88ef36e38ff27f17c1a96
+94/swarm.red	94nop	Swarm	Roy van Rijn	https://asdflkj.net/COREWAR/94/HILL32/swarm.red	25875fffcaffa8decf9517fcb384a7be42b18505760cf72d6727c69efd6e7114
+94/swarm1.red	94nop	Swarm 1	WFB	https://asdflkj.net/COREWAR/94/HILL32/swarm1.red	14dd99dc04f31d97c83408a3414cd4f9e51f99d7dbb4ac8e0c670e735e2fb41e
+94/swarm6.red	94nop	Swarm6	WFB	https://asdflkj.net/COREWAR/94/HILL32/swarm6.red	00e4e397d557419bde8c645777cb7cd2556debf8116458ba44dfc5db4015030d
+94/t1vx.red	94nop	T-1 vX	Ross Morgan-Linial	https://asdflkj.net/COREWAR/94/HILL32/t1vx.red	17536b308242b32d07844e38bea8b41057daeb91dd6907f4f3e64c4d87c70e62
+94/teenage06.red	94nop	Teenage Metal Isis v0.6b	Pascal Hofstee	https://asdflkj.net/COREWAR/94/HILL32/teenage06.red	18ae16ad0bc12d714823cc889c53c2b66f8aa9f0a4d259d847d28980c7338828
+94/theremay.red	94nop	There may still be ...	Anton Marsden	https://asdflkj.net/COREWAR/94/HILL32/theremay.red	07bf0d7616babb4ae8524fd51bfbddd1bc9181d39f9ea2d2bb1ec61e38b697b1
+94/thermiteII.red	94nop	Thermite II	Robert Macrae	https://asdflkj.net/COREWAR/94/HILL32/thermiteII.red	07647051709765799795a745a7af5196b6395261934b531e0cda609910090094
+94/thunderstrike.red	94nop	Thunderstrike	Lukasz Grabun	https://asdflkj.net/COREWAR/94/HILL32/thunderstrike.red	141eb16ac2cf6cd360449cbb9a6e14f0d619c4e8d466387f4672f9f4d1503d9f
+94/tiemypretties.red	94nop	tie my pretties, tie...	John Metcalf	https://asdflkj.net/COREWAR/94/HILL32/tiemypretties.red	1300b21f7819f8c20fb732dd378a53610eb31f56bf36a92fc6c48a0938b8e48e
+94/tietest.red	94nop	Tie Test	John Metcalf	https://asdflkj.net/COREWAR/94/HILL32/tietest.red	385efd8dc2f1532e4e622b3248193b5be0ac48fd413dc79ad07a62a791c904d5
+94/tinyscan.red	94nop	tiny scan	bjoern guenzel	https://asdflkj.net/COREWAR/94/HILL32/tinyscan.red	27903635c8f91f7c163da99813eebf33e77de30e5e04f21678433abcbf079aed
+94/torcht15.red	94nop	Torch t15	P.Kline	https://asdflkj.net/COREWAR/94/HILL32/torcht15.red	05ceb6a528c4ad23cae7c1f199f0c86941f989eb3dbada5b87636e702483c087
+94/torcht18.red	multi	Torch t18	P.Kline	https://asdflkj.net/COREWAR/94/HILL32/torcht18.red	ac33882c617d5a9967bfdc4f36bfc2d4e6b41840ab834db6b18ce63c7b2b20e6
+94/tornado4.red	94nop	Tornado 4	Beppe Bezzi	https://asdflkj.net/COREWAR/94/HILL32/tornado4.red	002c040ff2e9c526695be09eade599cb85e25cebad88ecdc5c4e3020563c01c3
+94/tsunami01.red	94nop	Tsunami v0.1	Ian Oversby	https://asdflkj.net/COREWAR/94/HILL32/tsunami01.red	0f6cb511d0386aea936f29cc6e9539d37c5879e7fcc985b88d8c9c206b3402a8
+94/turrets.red	94nop	turrets	A.Ceyrolle	https://asdflkj.net/COREWAR/94/HILL32/turrets.red	1d823152637c8df3c44e6da75fc1028a118508f8ce0b082cf5f30153b9db47e4
+94/tworm14.red	94nop	tworm14	Philip Thorne	https://asdflkj.net/COREWAR/94/HILL32/tworm14.red	368561f33bc61a8bbaeab8d7a39bb73d3236be7622be39bffcacd1af0ebed539
+94/ultra.red	multi	Ultra	Ken Espiritu	https://asdflkj.net/COREWAR/94/HILL32/ultra.red	895a931b53d70a1acf65a64ebc5d274d975a4d90bbccae9c08cbdd0904a8c079
+94/unheardof.red	94nop	unheard-of	Christian Schmidt	https://asdflkj.net/COREWAR/94/HILL32/unheardof.red	0acc66a0a3dfc13141097c751528cfbfd2778eef799d2f4d886dcba55166f660
+94/unpit.red	94nop	Unpit	P. Kline	https://asdflkj.net/COREWAR/94/HILL32/unpit.red	0b74544d98c3162db43a98e7c740097c12693cdd1c1911fc6677c94a113e814d
+94/unpitQ.red	94nop	unpitQ	P.Kline	https://asdflkj.net/COREWAR/94/HILL32/unpitQ.red	0a91eebb4e40c8fd66ff6d31015a4facdc50962323ef8e6adb9bd75740f8bd24
+94/vamp02b.red	94nop	vamp 0.2b	bjoern guenzel	https://asdflkj.net/COREWAR/94/HILL32/vamp02b.red	1a9d2cb608e143edc32f80805434f911a700111237fcc8792dda15a02fc72eec
+94/vampirex.red	94nop	Vampire-X	Neogryzor	https://asdflkj.net/COREWAR/94/HILL32/vampirex.red	1bac440215bd99acf16d04b011247fc9d89f1adb6c4b545e44ebdfa90409477a
+94/velvetglove.red	94nop	Velvet Glove	Fizmo	https://asdflkj.net/COREWAR/94/HILL32/velvetglove.red	112651c8755a25cff72ea6017dcc495fdc0e454b0adccba2bdd6ddb754bb6bfb
+94/voyagerbullet1.red	94nop	VoyagerBullet v1	Nenad Tomasev	https://asdflkj.net/COREWAR/94/HILL32/voyagerbullet1.red	0babdd21db59764fe0817c583df9dfe3c36fa05714498bbf0ac750545965a894
+94/wanna.red	94nop	WannaChatInWarriorNames?	John Metcalf	https://asdflkj.net/COREWAR/94/HILL32/wanna.red	25b7f5a234b958501c911dc27bc3c8c701a446818a43eac2833c966abaa461ef
+94/wrapduo-xkyv.red	94nop	Wrapduo xkyv	Steve Gunnell	https://asdflkj.net/COREWAR/94/HILL32/wrapduo-xkyv.red	0e0e50403df3276dd1c1d0ba2b29e3b29cfecc7320f1e2509b926840874bdb89
+94/xerox01ah.red	94nop	Xerox v0.1	Andrew Hunter	https://asdflkj.net/COREWAR/94/HILL32/xerox01ah.red	1172655d6bd7890d5fe712100fdeda388c091dc18aee064e1de28cb05336d2a5
+94/xfrog2.red	94nop	x-frog 2	bjoern guenzel	https://asdflkj.net/COREWAR/94/HILL32/xfrog2.red	0f773b8ee21dd22c13072539735cb1fd5a4a046706484b0320e6c6ee3338a08e
+94/yap2.red	94nop	Yet Another Paper II	Jens Gutzeit	https://asdflkj.net/COREWAR/94/HILL32/yap2.red	2668e34aadbbc3cb205bce16e428eab3623810977f6612c1ad9c202efd96e69a
+94/yikes.red	94nop	Yikes!	Christian Schmidt	https://asdflkj.net/COREWAR/94/HILL32/yikes.red	08cf578382449bcb147e59f05c4a14e412c52c2fc70ffa86ccf719d64f242b5d
+94/zoomrescanner.red	94nop	ZoomRescanner	Roy van Rijn	https://asdflkj.net/COREWAR/94/HILL32/zoomrescanner.red	35f124b10f8468510b3bd5f11c4e149f27fe158f7e00ee80687a5c8029849af6
+94/zshot.red	94nop	Z-Shot	John Metcalf	https://asdflkj.net/COREWAR/94/HILL32/zshot.red	33ef516a73bc9ee54fa62e60c22cea387f1ce43a182ab00cb9727a0481fde1c0
+lp/achillu94.red	lp	Achillu 94	LAchi + Fizmo	https://asdflkj.net/COREWAR/LP/HILL32/achillu94.red	593964b304c8051e61effff611a83c3576b0c96b17a1635ed0c0b43f615d38a3
+lp/asfixia.red	lp	Asfixia	G.Labarga	https://asdflkj.net/COREWAR/LP/HILL32/asfixia.red	042437ec4c4fbfd3230bfa092ea1432e4aa7bf6f4e16679eb3878eba75f22259
+lp/assault_on_mirage.red	lp	Assault on Mirage	inversed	https://asdflkj.net/COREWAR/LP/HILL32/assault_on_mirage.red	1c0a09116e61e361202d0b09fd8bd17402cae52963d5e1534d8efb4cba41b1ae
+lp/bagoftricks.red	lp	Bag of Tricks	Anton Marsden	https://asdflkj.net/COREWAR/LP/HILL32/bagoftricks.red	47c0dc660c2bb635d00911dcb8bacfefb8cc937402bc7262acbb74bb20cc0f97
+lp/beyondthecore.red	lp	From Beyond the Core	John Metcalf	https://asdflkj.net/COREWAR/LP/HILL32/beyondthecore.red	22a9b620c2cc861c40f45f618455cdcca59831fd6ad7abfe62ea4d813c9f0e55
+lp/biomech.red	lp	BioMech	inversed	https://asdflkj.net/COREWAR/LP/HILL32/biomech.red	6042cd1f95992c06a1f5af799302cdae903e5d46ecc2ff7de6bd874f44b549a7
+lp/bipolar.red	lp	Bipolar	Planar	https://asdflkj.net/COREWAR/LP/HILL32/bipolar.red	5cf4e16dff4030d2eee39445982f3e4b5cd0bfcab66685688c77f112fe2d59b3
+lp/bronzeminotaur.red	lp	Bronze minotaur	G.Labarga	https://asdflkj.net/COREWAR/LP/HILL32/bronzeminotaur.red	17185cef47e39a8b6b59f04178323b959b669d69216779e2dd69ed16c5c76435
+lp/cantthink.red	lp	Can't think of any ...	Philip Kendall	https://asdflkj.net/COREWAR/LP/HILL32/cantthink.red	3b655819c42371ed1706327529094bd075e133b6d123e93cf9af4e412e8ef42e
+lp/daubfusion.red	lp	DaubFusion	Roy van Rijn	https://asdflkj.net/COREWAR/LP/HILL32/daubfusion.red	5bcd33fb91105b75535667e7f6ddc855179429558b03627defde97ef094fe14f
+lp/double.red	lp	Double	John K W	https://asdflkj.net/COREWAR/LP/HILL32/double.red	22f53d38f36c40761c3ba5e0ba7721886b3f355b03c3832591aacaa749ded675
+lp/drgate2.red	lp	Dr. Gate v2	Franz	https://asdflkj.net/COREWAR/LP/HILL32/drgate2.red	2dc5b9036895dde551c6a15c0d78ae18903d12dd5927108662b3baa63588fde5
+lp/eurostarit.red	lp	Eurostar Italia	LAchi	https://asdflkj.net/COREWAR/LP/HILL32/eurostarit.red	4493470dedbed00127922d032ef61db27df6e4e4c92dc6cf8ee31e0cbf086551
+lp/eve15.red	lp	Eve 15	bvowk + Fizmo	https://asdflkj.net/COREWAR/LP/HILL32/eve15.red	34de3c9676e5cc373561df94c0298c3c149da73c0124e9af1cde053806f9472e
+lp/eviltwin.red	lp	Evil Twin Brother	Roy van Rijn	https://asdflkj.net/COREWAR/LP/HILL32/eviltwin.red	2541d5a2e290c9f1f769185e05c42d1e900fea4375262fb840496048899b291a
+lp/flameon.red	lp	Flame On	Ian Oversby	https://asdflkj.net/COREWAR/LP/HILL32/flameon.red	52b770ccea36289a8fc0a276a7ba5696aed3b8c29a7742a00b38f98048a29a52
+lp/foobar.red	lp	Foobar	bjoern guenzel	https://asdflkj.net/COREWAR/LP/HILL32/foobar.red	1c73bfcf2de1d3408ba4593884d6bf5ce9c2564c41bdb3d1bde689888015159b
+lp/goldengate31.red	lp	Golden Gate 3.1	Franz	https://asdflkj.net/COREWAR/LP/HILL32/goldengate31.red	46ebf36ff667b22b99306945c6c4a08f83357a5a2ef5b5d9daf950a52b5fee8a
+lp/guardian.red	lp	Guardian	G.Labarga	https://asdflkj.net/COREWAR/LP/HILL32/guardian.red	1cdd5f4f404959ec51cba2e69de9384f98a120972b176820b25b0257e8c3bec3
+lp/help.red	lp	heLP	Simon Wainwright	https://asdflkj.net/COREWAR/LP/HILL32/help.red	0704ef8a75998a146a9b46c07d609d7fd4b157472b762d198854153c4b7cbf90
+lp/incisive.red	lp	Incisive	Robert Macrae	https://asdflkj.net/COREWAR/LP/HILL32/incisive.red	081d8b04339334aff793a4967268a6c27c51e0d12ed08b482c38b8457df00f9b
+lp/inferno12.red	lp	Inferno 1.2	Philip Kendall	https://asdflkj.net/COREWAR/LP/HILL32/inferno12.red	4320cf1964b7a728233476e3804dba4555ae93e952a4329a34094c83e84ace9a
+lp/inner_truth.red	lp	inner truth	bjoern guenzel	https://asdflkj.net/COREWAR/LP/HILL32/inner_truth.red	1af4f45192b1e332258bed2f8303fea36bebeceb8da2c11c7d118ee9c8febf2e
+lp/lazy.red	lp	Lazy	Zul Nadzri	https://asdflkj.net/COREWAR/LP/HILL32/lazy.red	0bf8ad8441f0a8cfa51ef29fc7842f1bda8ff984356cfe3919c1cc82107eebf0
+lp/lockdown.red	lp	lockdown	Ben Ford	https://asdflkj.net/COREWAR/LP/HILL32/lockdown.red	494d962bee85177a861b97acfab4b9ecfd9076b4e59c33ae1ee30481057ee17f
+lp/lowprice.red	lp	low price	bjoern guenzel	https://asdflkj.net/COREWAR/LP/HILL32/lowprice.red	17501b5da86946a4644145a1c4e97fafe3aae819a8b32fd07167d16ed6caaf85
+lp/lp88vamp.red	lp	LP88vamp	Ilmari Karonen	https://asdflkj.net/COREWAR/LP/HILL32/lp88vamp.red	175010e812388bf8734072ded52200efcf8e8d9f886becf29923f4f9b5d7e850
+lp/lppaper4.red	lp	LP-Paper 4	George Eadon	https://asdflkj.net/COREWAR/LP/HILL32/lppaper4.red	2824685ae8dacc1d4e344a49d8a922ab9d2d8ce9811e82e907fa0ebebb8a4de1
+lp/lpscan01.red	lp	LP-Scan v0.1	John Metcalf	https://asdflkj.net/COREWAR/LP/HILL32/lpscan01.red	3c2c25200738e3bc9a29c26e0ddb476105f349d4596bc09807f266ef9842b874
+lp/lukenvader.red	lp	Luke N'Vader	Philip Thorne	https://asdflkj.net/COREWAR/LP/HILL32/lukenvader.red	19c21046533d1757afafb29fe3f23713108fea823958492cad808a5a47ea42e0
+lp/masterpiece.red	lp	masterpiece	Zul Nadzri	https://asdflkj.net/COREWAR/LP/HILL32/masterpiece.red	202150da0402298b883037051d01fc30f2c01a6e60a4dcfa4c2386f543c4b9d4
+lp/microdrive.red	lp	...microdrive...	inversed	https://asdflkj.net/COREWAR/LP/HILL32/microdrive.red	54a122d55378c24a3ab50d8a1c4679cee317d68ed2dfa97ce55c7df86bf77a4f
+lp/microwarp.red	lp	MicroWarp	inversed	https://asdflkj.net/COREWAR/LP/HILL32/microwarp.red	1766ef93e1be0103494729fae9f7ed176afc925e8ce54c88218d94929aa6105a
+lp/mimp.red	lp	Mimp	Ben Ford	https://asdflkj.net/COREWAR/LP/HILL32/mimp.red	3636fd3b1b927caa6c7bd12718a6183711307b408219943a55c341f1c8068bb9
+lp/ninthprocess.red	lp	~~ The 9th Process v8 ~~	Zul Nadzri	https://asdflkj.net/COREWAR/LP/HILL32/ninthprocess.red	4f47fa4fe7a9ff013de86076b92b87458e6ee800d2465d67af223e8793e2133c
+lp/oldtimer.red	lp	oldtimer	bjoern guenzel	https://asdflkj.net/COREWAR/LP/HILL32/oldtimer.red	1d0cd9ee35e7746dc2e966a0ebafe71ddbc65341d9d559671bb5323d3fc9f95f
+lp/onehop.red	lp	One Hop	David Moore	https://asdflkj.net/COREWAR/LP/HILL32/onehop.red	241fc4fd78f7a876259b5ca9d12ddb94c01a10a336198ab10660064a2844d847
+lp/ox2_5.red	lp	Hypnos	inversed	https://asdflkj.net/COREWAR/LP/HILL32/ox2_5.red	3626aa9487148b3baa1bb61b14bddde0919766590b7b8b98cf91ce25cb76e995
+lp/photon_storm.red	lp	Photon Storm	inversed	https://asdflkj.net/COREWAR/LP/HILL32/photon_storm.red	39dd58adacf4a43af8148e7ba07541975c730a27e59692b33e974f291ec8cced
+lp/question.red	lp	The Question	David Moore	https://asdflkj.net/COREWAR/LP/HILL32/question.red	1568bdd1e8fc9f2a72549b70490cd9c9e6f0810ec0b983af392c035639bbe307
+lp/qwill3.red	lp	Qwill v3	Ryan Coleman	https://asdflkj.net/COREWAR/LP/HILL32/qwill3.red	42004e3ba988129c560296ea14adb3a490587680240e3b05751695bbd383a501
+lp/reclon2.red	lp	Reclon 2 scanner	G.Labarga	https://asdflkj.net/COREWAR/LP/HILL32/reclon2.red	4fac880841adeff9e16f6ec559576481c6101b066e7d536d6910c8ea59a77247
+lp/redeye.red	lp	red eye	bjoern guenzel	https://asdflkj.net/COREWAR/LP/HILL32/redeye.red	31297292f17c0c89d15a16d1d4c12b2b1ff56f3b2bae65bc90a04230f65c7c0c
+lp/redmarble.red	lp	red marble	bjoern guenzel	https://asdflkj.net/COREWAR/LP/HILL32/redmarble.red	0d4b6349d520727dec3b8cac1098cbbfc044682d1fedc3024b7f6fa5ff390ead
+lp/revengesilk.red	lp	Revenge of the Silklander	Christian Schmidt	https://asdflkj.net/COREWAR/LP/HILL32/revengesilk.red	46658c6b528ed0fbab65103f1d173730e604dad680c294c3f2c04d1812172099
+lp/ringomatic.red	lp	The Ring'o matic	G.Labarga	https://asdflkj.net/COREWAR/LP/HILL32/ringomatic.red	50b23be8dbc86d6e3a9e6bd47412dd9897b1d4336e323684f01177549bc207a8
+lp/rottinger.red	lp	Rottinger	G.Labarga	https://asdflkj.net/COREWAR/LP/HILL32/rottinger.red	3830388725ab12acbd2ad5beb72d084bbeef134385924977381c939d1c8bf67a
+lp/safeclear.red	lp	Safe Clear	Lukasz Adamowski	https://asdflkj.net/COREWAR/LP/HILL32/safeclear.red	429ab6d9d32144a87818aafc8975390261c91632a9f210ea0b76fc31d138e4c2
+lp/soloprocess.red	lp	SoLo Process	Roy van Rijn	https://asdflkj.net/COREWAR/LP/HILL32/soloprocess.red	50848b639514fbb7789dca32f7345046fcb47e3bfdbb5102362cd14314c9ce48
+lp/spire.red	lp	Spire	JKW	https://asdflkj.net/COREWAR/LP/HILL32/spire.red	5f4212eb438b9ccbd3d0ba0694867b1976074f4121d9e5313adc83e07ac40b4b
+lp/startlping.red	lp	StartLP'ing	Roy van Rijn	https://asdflkj.net/COREWAR/LP/HILL32/startlping.red	04a767260531d533181ce91a919aef8f616a0a25ca354fb56fea4ec5737709a3
+lp/stonethd.red	lp	Stone Throwing Devils	Ben Ford	https://asdflkj.net/COREWAR/LP/HILL32/stonethd.red	34c3e61425f89c010331689ee64e8d4a4d0d12f1e1d75b3cc6005f7b6c1b3b06
+lp/temptest.red	lp	Tempest	David Moore	https://asdflkj.net/COREWAR/LP/HILL32/temptest.red	2bbdf4f05f40fbee2e88852aed7214edac67c6995b6b33413d13b82f469adfca
+lp/tetraquad.red	lp	Tetraquad	David Moore	https://asdflkj.net/COREWAR/LP/HILL32/tetraquad.red	43160cb083876e4ca12cc8978559283d9bdcfb54d3ef3bde2b405f2334853f47
+lp/the8kings.red	lp	The 8 Kings	Christian Schmidt	https://asdflkj.net/COREWAR/LP/HILL32/the8kings.red	3e7488812244a8b4b21dbb750367d5bf8046d43de888c4337fd0753afd5287e7
+lp/triad.red	lp	Triad	Robert Macrae	https://asdflkj.net/COREWAR/LP/HILL32/triad.red	1af38a532df84c7a54918c28729f390c5b0496a0017e92289ba17dee26d606c3
+lp/tribbles.red	lp	Tribbles	Philip Kendall	https://asdflkj.net/COREWAR/LP/HILL32/tribbles.red	21e6613f94a3826e30b0d85fb82ea42e5fa2cdcd090a5fab81b93f5f74695617
+lp/twinflame.red	lp	Twin Flame	Ian Oversby	https://asdflkj.net/COREWAR/LP/HILL32/twinflame.red	500367a4c972fe33388d36da6ffe55b0c8744a36452a59709ebb0131cfe06536
+lp/whenever.red	lp	WhenEver	Roy van Rijn	https://asdflkj.net/COREWAR/LP/HILL32/whenever.red	1f02fcae6084dbf04dcbb83365c9533b2b178ca6eee93b85b9f72b07d0d755c3
+lp/yetanother2.red	lp	Yet Another Try 2LP	Justin Kao	https://asdflkj.net/COREWAR/LP/HILL32/yetanother2.red	5dac1afbaa7e8f8a0d54845fa588c51ba56a8cc7219979a667dea079b95cfb0a
+nano/006_12.red	nano	006_12.red	yabevolver	https://asdflkj.net/COREWAR/NANO/HILL32/006_12.red	2fb717220824fad6378771ea9d00f44808a9e93ba5c54758cf099615bea9b98c
+nano/032_42.red	nano	032_42.red	yabevolver	https://asdflkj.net/COREWAR/NANO/HILL32/032_42.red	0de331c813a9c6f0d3a9076dd131e5c54133d3d2b310ad4b87940e22f41041af
+nano/057_36.red	nano	057_36.red	yabevolver	https://asdflkj.net/COREWAR/NANO/HILL32/057_36.red	07a4f9a07aa083715fa242919e4b8f03b3cc04c2aac3e30f9bdfd8d82392cd7c
+nano/067_14.red	nano	067_14.red	yabevolver	https://asdflkj.net/COREWAR/NANO/HILL32/067_14.red	0db82572b7ebbd385b19f538dcac197fdad5e6c9fd1c29b26203188a554b9d84
+nano/116_10.red	nano	116_10.red	yabevolver	https://asdflkj.net/COREWAR/NANO/HILL32/116_10.red	3f7b7a6e979eb8ce92e4135dfecbb1a814f37a537d480907eef7782f2b4ef8a2
+nano/128_48.red	nano	128_48.red	yabevolver	https://asdflkj.net/COREWAR/NANO/HILL32/128_48.red	32aa1eef1ab049e66842dfcdf218dbf8d6071a91288dd516f845e83d2b60ca21
+nano/Arbucres_Poltariki.red	nano	Arbucres Poltariki	inversed	https://asdflkj.net/COREWAR/NANO/HILL32/Arbucres_Poltariki.red	015757bb25d78bef767010070b301b3fcdd75a7a5e97ae44cc4e62e490f80782
+nano/C82F14BE.red	nano	82f15b5-14be1e3d-1f97e6f6.rc	bvowk	https://asdflkj.net/COREWAR/NANO/HILL32/C82F14BE.red	26a8be55f324cd020ea3909621bfb85f943f313b1880ec10ed19785f763aa6e5
+nano/Diffraction_Limit_S42.red	nano	Diffraction Limit S42	inversed	https://asdflkj.net/COREWAR/NANO/HILL32/Diffraction_Limit_S42.red	103cea93d7bcbe31e7d126f9a6ee980daa6821f59b459db7276ef0f41c479481
+nano/Diffraction_Limit_S5.red	nano	Diffraction Limit S5	inversed	https://asdflkj.net/COREWAR/NANO/HILL32/Diffraction_Limit_S5.red	377b2272cf74fb08c1e649c35b1549ca1a6ffb7e7d617213beea1530c510c06a
+nano/EVE14152.red	nano	141527-2996-ned-nano-eve78	bvowk	https://asdflkj.net/COREWAR/NANO/HILL32/EVE14152.red	2afdde92afd4448a1c66eba3a304657b87c7326101f628173f4efbc44d33ca63
+nano/EVE21969.red	nano	21969-9819-xt430-6-nano-eve78	bvowk	https://asdflkj.net/COREWAR/NANO/HILL32/EVE21969.red	349e971d707f8dae3c8c210c96d31c2296890b536d37456ecf332acfa76c219c
+nano/EVE67049.red	nano	67049-9753-xt642-0-nano-eve78	bvowk	https://asdflkj.net/COREWAR/NANO/HILL32/EVE67049.red	15bec2ee0a46dc71ca2a715f2f6205e92ee58a272ed27e1b74d80ca3f73e18cf
+nano/EVE67586.red	nano	67586-3782-xt642-5-nano-eve78	bvowk	https://asdflkj.net/COREWAR/NANO/HILL32/EVE67586.red	30b61dd1e5bff9420b561a5d2d48ddcd67c4f21090766f174fbb53bd998e08c9
+nano/EVE67685.red	nano	67685-3027-xt642-8-nano-eve78	bvowk	https://asdflkj.net/COREWAR/NANO/HILL32/EVE67685.red	28ce60c5cd733bb4acd5db320c183481b031ec3db675168e3a581d109661edf3
+nano/EVE68407.red	nano	68407-3942-xt430-2-nano-eve78	bvowk	https://asdflkj.net/COREWAR/NANO/HILL32/EVE68407.red	3c9196560908b9783163ea7a25c86d390ed9ac7a3cb4b49d527b0b7a40d8d1e8
+nano/Enkoniryn_Temao.red	nano	Enkoniryn Temao	inversed	https://asdflkj.net/COREWAR/NANO/HILL32/Enkoniryn_Temao.red	1e82e7d4da0731d2dc3bcbd13a71af9bc52daf2fabdceb04f89d1aba771ba04c
+nano/Nabla.red	nano	Nabla	inversed	https://asdflkj.net/COREWAR/NANO/HILL32/Nabla.red	269812ae1878da8a9b63b97302ae0989f9f4a63a857782c679e3aaf82e367703
+nano/Nextratulated_Sturvinator_2.red	nano	[RS] Nextratulated Sturvinator 2	inversed	https://asdflkj.net/COREWAR/NANO/HILL32/Nextratulated_Sturvinator_2.red	40b988a9af0c94de99709f4dbcf1ea408f633ad7405b01928455ac92ccf9c545
+nano/alcoholismmalt.red	nano	rdrc: Alcoholism Malt	Dave Hillis	https://asdflkj.net/COREWAR/NANO/HILL32/alcoholismmalt.red	02a7c05033750a49205a176171311bc4de51964d780746a92f0bc1c979614b33
+nano/alittlesome.red	nano	A Little Something	Planar	https://asdflkj.net/COREWAR/NANO/HILL32/alittlesome.red	017c6de7f3563edca24f62aa7de31fac72bd8c0153dcf8a69da994dd3e0058e5
+nano/anotherevolver.red	nano	another evolver...	Blake Escritt	https://asdflkj.net/COREWAR/NANO/HILL32/anotherevolver.red	3f6d6b1770c049956318f4017e992156ec1157787f0949c94d2743464043095c
+nano/b1f3ad11.red	nano	b1f3ad11-a6073e-f711ff69	bvowk	https://asdflkj.net/COREWAR/NANO/HILL32/b1f3ad11.red	0413033bd3fc4236e308117f863c02b67077a07b845a4516604982d52490b242
+nano/bobv2.red	nano	Bob v2.1r1.7408	The MicroGP Corewars Collective	https://asdflkj.net/COREWAR/NANO/HILL32/bobv2.red	1b2379afbbc8914b938c15da4770330f775720ca465db0f5ddf3a0f655c6a633
+nano/bombdodger.red	nano	4-line Bomb Dodger	Josh Yeager	https://asdflkj.net/COREWAR/NANO/HILL32/bombdodger.red	3c802b45a32623fc06a123bb950d0ed65803406b820010a25ee93a668c0ad462
+nano/bombushuntii.red	nano	Bombus Huntii	S.Fernandes	https://asdflkj.net/COREWAR/NANO/HILL32/bombushuntii.red	3bbd1ffbaf1f237536903d2b5f3b7cfe38b58b7854a990eee5c7f6d514699347
+nano/bombushypnorum.red	nano	Bombus Hypnorum	S.Fernandes	https://asdflkj.net/COREWAR/NANO/HILL32/bombushypnorum.red	423bc0b37964e1b6bc1ca8b7f562030055f4157a4b730cc96a97cf39fd283b46
+nano/bombusle2.red	nano	Bombus Lepidus	S.Fernandes	https://asdflkj.net/COREWAR/NANO/HILL32/bombusle2.red	31a0ff4999db43471ced9de41ad219d4d1e024db6c41d8273f4d7d796f10ed51
+nano/bombusmesomelas.red	nano	Bombus Mesomelas	Neogryzor/FatalC	https://asdflkj.net/COREWAR/NANO/HILL32/bombusmesomelas.red	32aeb81270ec72a6a190cc358711167dd3bfc3ff8d0b5ad96004adff1104fcfc
+nano/bombussylvestris.red	nano	Bombus Sylvestris	S.Fernandes	https://asdflkj.net/COREWAR/NANO/HILL32/bombussylvestris.red	40267deed1a3b7f7ffe67ca3e8a01e58f29b331ee2e41c04651915f70c1cac0e
+nano/bombusterrestris.red	nano	Bombus Terrestris	S.Fernandes	https://asdflkj.net/COREWAR/NANO/HILL32/bombusterrestris.red	38a5db0e9d8b32fc927f6e9fc1e7ed4baf8f082087795ee24e687806feb11437
+nano/booing16.red	nano	Booing1674	Neo	https://asdflkj.net/COREWAR/NANO/HILL32/booing16.red	2e39bf20f504589e924ddcde2de67007bd1ab02f580c83215607ce525524e1d9
+nano/breakawaycarte.red	nano	rdrc: Breakaway Carte	Dave Hillis	https://asdflkj.net/COREWAR/NANO/HILL32/breakawaycarte.red	0593fab80067079b7f50102cc88bed135024c9ff7953cf0272102362c571c781
+nano/candyini.red	nano	Candy In Ire	gnik	https://asdflkj.net/COREWAR/NANO/HILL32/candyini.red	34eb66acb9eebcf956c4a511f5a68bd9a0bc7b2ad3124b2f56c3c59841cd66ab
+nano/chikichiki.red	nano	Chiki Chiki	G.Labarga	https://asdflkj.net/COREWAR/NANO/HILL32/chikichiki.red	0b0ac156744beb64f518d42fd52c92c2fceafabbdbde35521ef814e3cb6ea3da
+nano/clone.red	nano	Clone	John Metcalf	https://asdflkj.net/COREWAR/NANO/HILL32/clone.red	2524ba28cd1eedb3e205e8c9467fa9caa5d122c749d03541464deac12993332c
+nano/clostridiumbotulinum.red	nano	Clostridium Botulinum	Fluffy	https://asdflkj.net/COREWAR/NANO/HILL32/clostridiumbotulinum.red	2bc7dfe5158bc7b5ba770b846e9d253eb5f346c228bf79c71bbd35b7d708ddb5
+nano/cstrobia.red	nano	[RS] C-Strobia	inversed	https://asdflkj.net/COREWAR/NANO/HILL32/cstrobia.red	0c4b7e87a83662c565fa61d74ae1e5b64eb44c047db28d2c56c0782e3e625708
+nano/darkness.red	nano	the darkness within	John Metcalf	https://asdflkj.net/COREWAR/NANO/HILL32/darkness.red	2ed29b29975be9002d13fdd1ffc4a9f4fd6932d8ad0588e7bdafbaa3409a757e
+nano/digitalwarlord.red	nano	digital warlord	John Metcalf	https://asdflkj.net/COREWAR/NANO/HILL32/digitalwarlord.red	01975f7c2e044763871b37019d1609fde885b82f989322c288b8f3a9fbf03b2e
+nano/discreetFoghorn.red	nano	Discreet Foghorn	Telkkar	https://asdflkj.net/COREWAR/NANO/HILL32/discreetFoghorn.red	0d26bd18b49f49ec5395a6335c08012e02753d6a41380a0d6de6b273403f5dab
+nano/dragonssleep.red	nano	where the dragons sleep	John Metcalf	https://asdflkj.net/COREWAR/NANO/HILL32/dragonssleep.red	3232c88ae8a2d4435d8d740f3d34e12df9bd28349e3cfe8dcff99627818bab10
+nano/dumbluck.red	nano	Dumb_Luck	Kevin Brunelle	https://asdflkj.net/COREWAR/NANO/HILL32/dumbluck.red	153c7337109c1047e003a7b9644846200ee3e333ba6af060704b8b82b8f981e4
+nano/dwarfie.red	nano	Dwarfie	Neo	https://asdflkj.net/COREWAR/NANO/HILL32/dwarfie.red	2951e86e3db3727085d6d379fabb20fd02f7e2f9cd1ddca10525295d25a18d9e
+nano/earlymorningview.red	nano	early morning view	Neogryzor/FatalC	https://asdflkj.net/COREWAR/NANO/HILL32/earlymorningview.red	410c18429d4dd09d32e84d20f34ac3284f8697c2dd016a301d54305091500f48
+nano/escherichiacoli.red	nano	Escherichia coli	Fluffy	https://asdflkj.net/COREWAR/NANO/HILL32/escherichiacoli.red	373cbc5cb741227af0e517e03531aa71f6fb58d7a7cea40dc15f446282c17fe4
+nano/eventualityOfGoats.red	nano	Eventuality Of Goats	Telkkar	https://asdflkj.net/COREWAR/NANO/HILL32/eventualityOfGoats.red	03c3ba220b85733b13bbc126b1226b0f501eee95b1a1b0254d6b43a8cb0ec022
+nano/evilgnomes.red	nano	garden of the evil gnomes	raptor	https://asdflkj.net/COREWAR/NANO/HILL32/evilgnomes.red	0e90750dc07c80fd5b9a3237902aaf12fb73995a50a553d8be7bf56ccdaae1d4
+nano/exmachina.red	nano	ex.machina[AI]	John Metcalf	https://asdflkj.net/COREWAR/NANO/HILL32/exmachina.red	0f20b8b9c3009ce9daa491f715ea9e51f104510075fd36bcb646ea7b1a1b5f55
+nano/fallenasleep.red	nano	Fallen Asleep	LAchi	https://asdflkj.net/COREWAR/NANO/HILL32/fallenasleep.red	0f071b6ce6d79999cbc786b5f6adc2674a6a0df7fc95e3460c04d47236f4c21d
+nano/forgottenmoon.red	nano	Forgotten Moon	Fluffy	https://asdflkj.net/COREWAR/NANO/HILL32/forgottenmoon.red	302fee2c65eb4aaf4c38b5656fc0860a7fc550bc10f640c1b4b7095a2ab618b3
+nano/furry.red	nano	Furry Critter	Terry Newton	https://asdflkj.net/COREWAR/NANO/HILL32/furry.red	0a3348196b9f340d2de835997f182250af5fdd9a93c72525d733bd6663f92825
+nano/fury.red	nano	Fury	John Metcalf	https://asdflkj.net/COREWAR/NANO/HILL32/fury.red	0fe5d4277f73d62cf8c3d4af0e5ebf842db61bfaa63ee38aed77bede5bc726cb
+nano/gazette.red	nano	gazette	lain	https://asdflkj.net/COREWAR/NANO/HILL32/gazette.red	3af19ec0dd16083deaa2c20efe7f8c85f29e63fa989475b3652b8032fb2536be
+nano/ghostattic.red	nano	the ghost in the attic	John Metcalf	https://asdflkj.net/COREWAR/NANO/HILL32/ghostattic.red	316f6f41e9e40cf561b33f15328e41c6949e73cee69c665853baad1cc68bd028
+nano/ghoulish.red	nano	ghoulish	S.Fernandes	https://asdflkj.net/COREWAR/NANO/HILL32/ghoulish.red	07b3299e692f70d450d1e26174e65b075e5b43877d12010b16b1129432976244
+nano/harlprojections.red	nano	Harl Projections 0.4	Roy van Rijn	https://asdflkj.net/COREWAR/NANO/HILL32/harlprojections.red	08641f8bdee715bcead5599988d3eeb78e2c157dcf7a89c3b8c3831148e27b9b
+nano/hatchling.red	nano	Hatchling	John Metcalf	https://asdflkj.net/COREWAR/NANO/HILL32/hatchling.red	0c8f50c43891b968698798049d3013dc9dbd76cf4f7b3d0bfebddc75886c14ac
+nano/hcpaper.red	nano	hand coded paper	S.Fernandes	https://asdflkj.net/COREWAR/NANO/HILL32/hcpaper.red	171e50947013b4da97fff9c757cfe8797aafc501c49cf02566e8a1d89ece92d9
+nano/hehehe.red	nano	hehehe	Anders Rosendal	https://asdflkj.net/COREWAR/NANO/HILL32/hehehe.red	2eddc9a63afecbc33a126d3b0f1229c5af28d9db26b2d36b3c0e9906fdd30fc0
+nano/hexadecimalbunny.red	nano	rdrc: Hexadecimal Bunny	Dave Hillis	https://asdflkj.net/COREWAR/NANO/HILL32/hexadecimalbunny.red	41420b40f52d4c7d5dd417db1e012345b8f440a258d6f012e02b0b052200a531
+nano/hotsoup.red	nano	Hot Soup	Terry Newton	https://asdflkj.net/COREWAR/NANO/HILL32/hotsoup.red	004939188174d434c5e35c670da2763193d993e56234a79d4bb7bea9330f46b7
+nano/humansrule.red	nano	Humans rule over machines!	G.Labarga	https://asdflkj.net/COREWAR/NANO/HILL32/humansrule.red	347e2197ec0e2e0d2426a376182755acb965f56f6d93c3f1f67315efa54af59e
+nano/hymn.red	nano	hymn of the hollow star	raptor	https://asdflkj.net/COREWAR/NANO/HILL32/hymn.red	11a388a80be322d3b14b3c6b284c5e3ba541194457f8f16ad071841d57832ce5
+nano/i_m_p.red	nano	I.M.P.	Christian Schmidt	https://asdflkj.net/COREWAR/NANO/HILL32/i_m_p.red	1dd7a5d27df65855410402f4d0bf69deda492841a0bbf28da4e076332348681f
+nano/icedragons.red	nano	legend of the ice dragons	John Metcalf	https://asdflkj.net/COREWAR/NANO/HILL32/icedragons.red	14d180c5e45e86921a84aecdcc9798d019a0c071338d418a313fd7e204564f35
+nano/impclearer.red	nano	imp-clearer	Will 'Varfar'	https://asdflkj.net/COREWAR/NANO/HILL32/impclearer.red	2b221040f1181935401deeb32909e9860a92c3a7e238b4b1d03b1991e043c5d5
+nano/impman.red	nano	I'm the imp man	John Metcalf	https://asdflkj.net/COREWAR/NANO/HILL32/impman.red	2016789df16cd34d76456068007016ba13b8fe62def3ce6e3577d2d69840a9b3
+nano/jb268.red	nano	JB268	Terry Newton	https://asdflkj.net/COREWAR/NANO/HILL32/jb268.red	287b474b3c4c638810b647595855dc2e14ccd8aed0e9b1bcfe02ce05bcab2efe
+nano/just.red	nano	Just a MEVO Thing	Terry Newton	https://asdflkj.net/COREWAR/NANO/HILL32/just.red	0123a731d0d81e67777d82b06d4b8f1e2fb85e94590dfeed17b9a6ef349a969a
+nano/killswitch.red	nano	_kill.switch	John Metcalf	https://asdflkj.net/COREWAR/NANO/HILL32/killswitch.red	40fef011805d710e2b57a09cef62e500cdeeb4a441dbf3a9f029ecfb96f8bc59
+nano/littlescare.red	nano	Little scare	Beppe Bezzi	https://asdflkj.net/COREWAR/NANO/HILL32/littlescare.red	3c4904e1484499cc4ab704654b101321bbaf47686941f663a7fa48b6afa82eae
+nano/manvsmachine.red	nano	Man vs Machine	Roy van Rijn	https://asdflkj.net/COREWAR/NANO/HILL32/manvsmachine.red	0e01dc56ee3393c9cd3c417728413c0bd1d51d8506df4a331e4b646acd0ddb2b
+nano/medusasmirror.red	nano	medusa's mirror	John Metcalf	https://asdflkj.net/COREWAR/NANO/HILL32/medusasmirror.red	2c7602286b1d3c8ebb696ad53078e8fa608f59e2c3f28a4b27a27e16ba60063d
+nano/militarygradenano.red	nano	Military Grade Nano	Ken Hubbard	https://asdflkj.net/COREWAR/NANO/HILL32/militarygradenano.red	3d7714dc95213d82d14ccdbcda49de10012095be264093664ccc7b2dc77be7bb
+nano/mismadelobotomy.red	nano	Mismade lobotomy	Miz	https://asdflkj.net/COREWAR/NANO/HILL32/mismadelobotomy.red	2c665d11f2a448cc6cd088f5f9e496e4735089e88d17f30c33b7488f6b67ed46
+nano/moonbyomega.red	nano	the moon by omega	hwm	https://asdflkj.net/COREWAR/NANO/HILL32/moonbyomega.red	36dc05ac1240dc5620bf029c2f6948b67675506077e897ed45fe8c511ddf6653
+nano/moremuta.red	nano	More mutated beast	Neo	https://asdflkj.net/COREWAR/NANO/HILL32/moremuta.red	3ba4bc472da611fa4571091d067d32305cf8559578a1b9ed370e060cdf50d320
+nano/muddyavalanche.red	nano	muddy avalanche	G.Labarga	https://asdflkj.net/COREWAR/NANO/HILL32/muddyavalanche.red	0ff8fc5c81b516e6e62a3b38567f48ab8d7156895a3fd769f1a5d2adf37f389b
+nano/multipoint.red	nano	Multipoint Singularity	Maezumo	https://asdflkj.net/COREWAR/NANO/HILL32/multipoint.red	1af992e9e1a6b3c4cc8c522d22dc0727b822419a00c8b0ecde9c8e3d8eaa2007
+nano/n328.red	nano	The pink spider	Christian Schmidt	https://asdflkj.net/COREWAR/NANO/HILL32/n328.red	27c55f608c72446dc82adbdac0ef3c0bfefa9902335368ee550a7265f7db2324
+nano/n335.red	nano	The White Wind	Christian Schmidt	https://asdflkj.net/COREWAR/NANO/HILL32/n335.red	330ab2b584b1203090fbafe90c2323919f09b03864f0d784d8571aa66bd57e2b
+nano/nanoclear.red	nano	Nano Clear	Christian Schmidt	https://asdflkj.net/COREWAR/NANO/HILL32/nanoclear.red	2f95d8529e2290ef630066bccff7a54a71bb4e83f5b78ea0327f20f87fcfd960
+nano/nanomaster.red	nano	Nanomaster of the Wins	Christian Schmidt	https://asdflkj.net/COREWAR/NANO/HILL32/nanomaster.red	362c46c63e65f9ed855f7b7d7cc7d450114ebfc7d33763ffb623d8134ce026e0
+nano/nanopowa.red	nano	Nano'Powa	G.Labarga	https://asdflkj.net/COREWAR/NANO/HILL32/nanopowa.red	1e1ecc441474f827a8e89db9bfb2d75286526cf2b9fcc63a22816894a517e433
+nano/newton0344.red	nano	03_44	Terry Newton	https://asdflkj.net/COREWAR/NANO/HILL32/newton0344.red	29b8bdfa5f664ce2334dbf7d83af73a40c11bbe3227dc83eb406903eee0395e0
+nano/ort.red	nano	ort	phunk	https://asdflkj.net/COREWAR/NANO/HILL32/ort.red	24985c56c9c4d290c3e55608f8d76ae26f71d23aebfd0a88739543a40241c55c
+nano/plasmodiumvivax.red	nano	Plasmodium vivax	Fluffy	https://asdflkj.net/COREWAR/NANO/HILL32/plasmodiumvivax.red	061d0ddb91a0b00aed7418c0bd841d5eac7dc8796a30b9fef1cf43c27234e2f4
+nano/pumpkin4x.red	nano	pumpkin 4x	simon wainwright	https://asdflkj.net/COREWAR/NANO/HILL32/pumpkin4x.red	28d96b97338fcbdec18a65fac194f2bba9f6383556d52117cc68e280b1affe3b
+nano/qopt-819271332.red	nano	qopt-819271332	bvowk	https://asdflkj.net/COREWAR/NANO/HILL32/qopt-819271332.red	212002587fde01dc9f308838fc56c424b764f77ef97cb1615187710651cd911d
+nano/redcarpet.red	nano	Red Carpet	Robert Macrae	https://asdflkj.net/COREWAR/NANO/HILL32/redcarpet.red	2dbdb263c28974f4a5c38eaefbb47ee12e0d4cf2b55ffb1b73687e9e3e79aa74
+nano/repentlinemen.red	nano	rdrc: Repent Linemen	Dave Hillis	https://asdflkj.net/COREWAR/NANO/HILL32/repentlinemen.red	3b40ca66ba56c1d84cf0a35621251f63149f50aa06f7b0685c0a4b54133acf47
+nano/restlessspirit.red	nano	restless spirit	raptor	https://asdflkj.net/COREWAR/NANO/HILL32/restlessspirit.red	42013094e8f448e6752d1bf3c41cb6c3cad59bfee1fc441cc2ff0da743d9b657
+nano/reveregim.red	nano	rdrc: Revere Gimmickry	Dave Hillis	https://asdflkj.net/COREWAR/NANO/HILL32/reveregim.red	3125524c4d5f4eaa4ab38362bbf43fa540eab3b0492f6cb4a2263f22d72cf2b1
+nano/ritualsword.red	nano	Ritual Sword	inversed	https://asdflkj.net/COREWAR/NANO/HILL32/ritualsword.red	1b1d7c14524a1970d90356934c55b42a4f76a0db5b6a35c74668c4298e757854
+nano/ritz.red	nano	From the Ritz to the Rubble	Roy van Rijn	https://asdflkj.net/COREWAR/NANO/HILL32/ritz.red	24585c5e44d4f5575d227f4be81db2a9a3dbaaa085bc4970d4cc1fdb70c856c8
+nano/rubble.red	nano	Rubble (old)	Roy van Rijn	https://asdflkj.net/COREWAR/NANO/HILL32/rubble.red	2dc38e9a58993015ebc580ea506b49b5a007be6192fe734d90edea8291a09867
+nano/rumpelstiltskin.red	nano	rumpelstiltskin	gnik	https://asdflkj.net/COREWAR/NANO/HILL32/rumpelstiltskin.red	0112fbd181a0afa5de1bff165871cc8a65d891c5b2e64b69f9b9ed2cc6f85005
+nano/scienceabuse.red	nano	Science Abuse	Roy van Rijn	https://asdflkj.net/COREWAR/NANO/HILL32/scienceabuse.red	40b456e142e2418c711a09b8e541c5d01d5950487097eca0fa16bb65cf897637
+nano/shards.red	nano	shards of the pale moon	raptor	https://asdflkj.net/COREWAR/NANO/HILL32/shards.red	22c2cfe12c59d3efb81f39192e8538bc4bef7f42a6cf0920380f5f94ea161159
+nano/shutting.red	nano	Shutting Down Evolver Now..	Roy van Rijn	https://asdflkj.net/COREWAR/NANO/HILL32/shutting.red	38fa89487359d0821b58cdf219dc2c5ddd065cc84c857a1d3d620c08b258a3c5
+nano/sleepingthoughts.red	nano	breaths of sleeping thoughts	hwm	https://asdflkj.net/COREWAR/NANO/HILL32/sleepingthoughts.red	15e4b76ac90ed1892a7511b7522795f29823e71aba1b8323d00690843de9e8ab
+nano/slugstampede.red	nano	rdrc: Slug Stampede	Dave Hillis	https://asdflkj.net/COREWAR/NANO/HILL32/slugstampede.red	36be508adc9a18150fa9ab72deab41c7373f970b4308bcae7acfadba79bfc5dd
+nano/spiderscrept.red	nano	the spiders crept	hwm	https://asdflkj.net/COREWAR/NANO/HILL32/spiderscrept.red	3668bdb9b59977d79ff9b2dca04fe98a5fb43a480ddb0313d8094f9ce5847cad
+nano/swt2-28.red	nano	SWT2-28	Terry Newton	https://asdflkj.net/COREWAR/NANO/HILL32/swt2-28.red	172f722fccf9397a9ad362ea368f639ef063d59d2b59d5e3c03547b096f66884
+nano/targetpractice.red	nano	Target Practice	Brian Haskin	https://asdflkj.net/COREWAR/NANO/HILL32/targetpractice.red	0ab479f469ab1e8aea4a9c1e03f7e9c1e768e3f6da0f6eafc79db9118ef9a9f0
+nano/tempest.red	nano	Tempest	John Metcalf	https://asdflkj.net/COREWAR/NANO/HILL32/tempest.red	1418d9e2f58908a23b6db5f16257ff8701d1fdced1334cbdfd85534212457236
+nano/thereason.red	nano	the reason	hwm	https://asdflkj.net/COREWAR/NANO/HILL32/thereason.red	2393d89cb1d71fc9d9fd80758867037af698423ba87b8821e8bb6cc0e4123b3c
+nano/tonano6.red	nano	Taking Over Nano VI	Jens Gutzeit	https://asdflkj.net/COREWAR/NANO/HILL32/tonano6.red	13f7a3c5a8bb44caed23a391350232b3549a4b965246a389bb9a8568ec7b46ac
+nano/torment2.red	nano	torment of a broken mind	raptor	https://asdflkj.net/COREWAR/NANO/HILL32/torment2.red	0fdc54cd9048c4dabcf989a66c9f6dbc5b39fc0c080b1e976a97fc7f4f50a68f
+nano/turnover.red	nano	TurnOver	PhantomL	https://asdflkj.net/COREWAR/NANO/HILL32/turnover.red	1e917317df5968729105cf58e7b1293d71bdadfbd57c4bedba80cefc43fe4e08
+nano/uniquegeometry.red	nano	unique geometry	John Metcalf	https://asdflkj.net/COREWAR/NANO/HILL32/uniquegeometry.red	36d75b7e2643fa48c9c3a3f3bb86d51a851ee073f810721072925c71dced6b23
+nano/upquark.red	nano	up quark	Christian Schmidt	https://asdflkj.net/COREWAR/NANO/HILL32/upquark.red	2956aa28a42a42be3c4d9cb0203c687c95b9e0a9db126379a20f7b5dd336b2f3
+nano/vilifier.red	nano	Vilifier	Steve Gunnell	https://asdflkj.net/COREWAR/NANO/HILL32/vilifier.red	397c22cddac0f475217d443380f1313442f1f5645f9d876bc66e7acc69ec5fd7
+nano/warsnowflakes.red	nano	war of the snowflakes	John Metcalf	https://asdflkj.net/COREWAR/NANO/HILL32/warsnowflakes.red	176b6551db5ce6cc6c176084df2a7cd1fa40d9046d6d0e0d4e431e9171bdd363
+nano/wisdom.red	nano	wisdom of the grasshoppers	Simon Wainwright	https://asdflkj.net/COREWAR/NANO/HILL32/wisdom.red	2117a0b8092fcda2c26196d20b33b6db7a2a3419e1603273e49456abf32eefb7
+nano/wrathmachines.red	nano	wrath of the machines	John Metcalf	https://asdflkj.net/COREWAR/NANO/HILL32/wrathmachines.red	104cf98d3e2f06362bfd7abb37cbcda300a808074e1194b3f96a3bac1fdf18d7
+nano/wrathseas.red	nano	wrath of the seas	hwm	https://asdflkj.net/COREWAR/NANO/HILL32/wrathseas.red	408d08e5d270e7d78250f900d4282d653c879fe6f2a918b172954d34d07ad57d
+nano/xx71_71.red	nano	xx71_71	hwm	https://asdflkj.net/COREWAR/NANO/HILL32/xx71_71.red	33c33b6556283485699a089ec12626a66e82bb20ac9a4bf235792b6f82e7292f
+nano/yacing.red	nano	Yacing to the top?	Roy van Rijn	https://asdflkj.net/COREWAR/NANO/HILL32/yacing.red	0443f4b5d2fb52dd2ec58aa9ad4d30bf36869da09fc9a129d52d989e28c1cd53
+odd/cyberbunny.red	multi	CyberBunny	Compudemon	https://asdflkj.net/COREWAR/ODD/HILL32/cyberbunny.red	628973d4248c205d574fdff09c05ffb54d2ebb924f0deb9a1e9c9ba335bb9943
+odd/diehard.red	multi	Die Hard	P.Kline	https://asdflkj.net/COREWAR/ODD/HILL32/diehard.red	a3b0feae0a73d1903d25628c3f03c7369b7c987d72e36eb7de888cf1c0114a51
+odd/gatling.red	multi	Gatling	Roy van Rijn	https://asdflkj.net/COREWAR/ODD/HILL32/gatling.red	00eb7be67b961c376fe7856dc88298e2db03a313194077f28c6d549be7d3f38d
+odd/getevener.red	multi	Get Evener	Robert Macrae	https://asdflkj.net/COREWAR/ODD/HILL32/getevener.red	bd59f431c6af009e058c182a462d05c7a370337c4b6f2c244ae60065cabe467b
+odd/grasshopper.red	multi	grasshopper	simon wainwright	https://asdflkj.net/COREWAR/ODD/HILL32/grasshopper.red	426ae9989ea4829e670a0881c678b1416c09ff6f74045fe70483b288fc795973
+odd/icegate.red	multi	Icegate	John Metcalf	https://asdflkj.net/COREWAR/ODD/HILL32/icegate.red	0f232098cc44dc7bc8507ccbf892902fc8b62ee31e054170d462816016051b92
+odd/onceagain38.red	multi	OnceAgainAShotForGlory3.8	Nenad Tomasev	https://asdflkj.net/COREWAR/ODD/HILL32/onceagain38.red	21600264c9d72dcb00d3a58069882dbfc4767ac3e20959c99e96d3394030d705
+odd/quiva.red	multi	QuiVa	John Metcalf	https://asdflkj.net/COREWAR/ODD/HILL32/quiva.red	6c86295f47c87139f58e5758cc194c7b89aa71d7980783eaa462da68f6e62f42
+odd/rudewind2.red	multi	Rude Wind II	P.Kline	https://asdflkj.net/COREWAR/ODD/HILL32/rudewind2.red	a47d4b20d9bf35e01615f64b2de8a2aa1a5ac4e3c55f09b5d6813133d0a04355
+odd/salamander.red	multi	Salamander	S.Fernandes	https://asdflkj.net/COREWAR/ODD/HILL32/salamander.red	a0dc91aace365f122107c803be173545e56173a3d6fc310996d28809631d07c6
+odd/scannerdarkly.red	multi	a scanner darkly	el kauka	https://asdflkj.net/COREWAR/ODD/HILL32/scannerdarkly.red	efa86980d8bdf8ce1d5baa1c2cf9cf16b047a12300123c6e1a3b69cb10323260
+odd/shotdark.red	multi	Shot in the dark	Brian Haskin	https://asdflkj.net/COREWAR/ODD/HILL32/shotdark.red	5c712fa31035477ced6acbff07814302e4ac65e3a84d4715e47144682bba6328
+odd/spike.red	multi	Spike	John Metcalf	https://asdflkj.net/COREWAR/ODD/HILL32/spike.red	b2ba2cc69e3a576a030b0dcb72261ced7d75587f94affbb0bfbb0afde45a6342
+odd/spiral4000.red	multi	Spiral 4000	P.Kline	https://asdflkj.net/COREWAR/ODD/HILL32/spiral4000.red	764829bcda45bd1ff0e5528efe6d9e18b82f1a51ec138a7347a6ede424520006
+odd/testsp.red	multi	test Sp	P.Kline	https://asdflkj.net/COREWAR/ODD/HILL32/testsp.red	36e91811c13ee8740c009077b100d4d0e9eb3dad23d76a0b37b96262653a58b1
+odd/tootsie.red	multi	tootsie	P.Kline	https://asdflkj.net/COREWAR/ODD/HILL32/tootsie.red	52cb186cde77f6042c0000b1ecede35276b100f8bed3a58ee7edb47d79fc83da
+odd/twokkiller.red	multi	2k Killer	Roy van Rijn	https://asdflkj.net/COREWAR/ODD/HILL32/twokkiller.red	e8312b97fdccad425a025d96d1e04743d11accf335b7d5e020c729bbb2434320
+odd/ulatII.red	multi	U-Lat II	Zul Nadzri	https://asdflkj.net/COREWAR/ODD/HILL32/ulatII.red	75afd657bb5e44b87ac22b96a004d8cc6c525b0dacae34579bfb98c0c72e8827
+odd/vampfail.red	multi	:-=	Robert Macrae	https://asdflkj.net/COREWAR/ODD/HILL32/vampfail.red	6c5f1b1db0e96ae76212d789c28645d901f6e7fdb3bb9b72b51514a30885c1d4
+odd/withershins.red	multi	Withershins Thrice	P.Kline	https://asdflkj.net/COREWAR/ODD/HILL32/withershins.red	299495c6f26b8075b483d444019db11911dbcb17aa4dddcfce0e441e9d7dcac1
+tiny/AutomataProsthesis.red	tiny	rdrc: Automata Prosthesis	Dave Hillis	https://asdflkj.net/COREWAR/TINY/HILL32/AutomataProsthesis.red	19da86aa215deeda6e7dc464b321a03d7c455c4d3bbfff5e816094de20e1fe6c
+tiny/Benthic_Bloodbath.red	tiny	rdrc:Benthic Bloodbath	Dave Hillis	https://asdflkj.net/COREWAR/TINY/HILL32/Benthic_Bloodbath.red	1b46ee9e309d0acfbdfd7795b1018c833ee34f9a57c0f634e18885416ce647e5
+tiny/BrinyApothegm.red	tiny	rdrc: Briny Apothegm	Dave Hillis	https://asdflkj.net/COREWAR/TINY/HILL32/BrinyApothegm.red	2859bae5f3eea8f0ac0e3ee36d70fab096fd0989b8df721c6714fddbe78f10f3
+tiny/Coolheaded_Sandblast.red	tiny	rdrc:Coolheaded Sandblast	Dave Hillis	https://asdflkj.net/COREWAR/TINY/HILL32/Coolheaded_Sandblast.red	07d3e4bdfe872b1d2c2103af3fdd08f93ccfb1f91703dcd32f8f3025a2a57353
+tiny/Desert_Rose.red	tiny	Desert Rose	inversed	https://asdflkj.net/COREWAR/TINY/HILL32/Desert_Rose.red	286990b9150189d79042d40d2e25cc54c91969400037203bce48ed69999a7817
+tiny/Desync.red	tiny	Desync	inversed	https://asdflkj.net/COREWAR/TINY/HILL32/Desync.red	248fd1a4ce69d08a62badeaa3df67a4af95a806b141ddeac93bc6f4c42cd7350
+tiny/Microfunk.red	tiny	Microfunk	inversed	https://asdflkj.net/COREWAR/TINY/HILL32/Microfunk.red	28c2b8b5057641ba68ae114a07623609d592f2ca0b85ad58c30958a35189894a
+tiny/Smilodon.red	tiny	Smilodon	Simon Wainwright	https://asdflkj.net/COREWAR/TINY/HILL32/Smilodon.red	2bc8b998d1ef4e9b892acecc2b447a10a533763e9274466c56bb3be4cc75f5ce
+tiny/Wraith.red	tiny	Wraith	John Metcalf	https://asdflkj.net/COREWAR/TINY/HILL32/Wraith.red	059331670c061879ee0cd8826aec7f0187ed8b722a8773ec19d7ba6f0b1e4c70
+tiny/WretchedTorch.red	tiny	WretchedTorch	P.Kline	https://asdflkj.net/COREWAR/TINY/HILL32/WretchedTorch.red	0defb0898579a6a48a8914485d5e8aa88bb38a4e07ec3901d9e4a01f6a969872
+tiny/afterglowtiny.red	tiny	Afterglow	John Metcalf	https://asdflkj.net/COREWAR/TINY/HILL32/afterglowtiny.red	0ed8cffa8825e36e6e08dd51539f1a67584db0f6b90b0f9747c718456d3eeac2
+tiny/ag155_010915.red	tiny	AG v1_55 (010915)	Renaud Saliou	https://asdflkj.net/COREWAR/TINY/HILL32/ag155_010915.red	0ee58d768c8b04611f9204c2be5768e8ff61c3009484b2fc5aeccc88e269e723
+tiny/ak47t.red	tiny	Tiny AK-47	Franz	https://asdflkj.net/COREWAR/TINY/HILL32/ak47t.red	061e8009dc32164aa859d5153a59c4393e8cab679bfd1b41522caa07ae820fa1
+tiny/alpha_centauri.red	tiny	Alpha Centauri	inversed	https://asdflkj.net/COREWAR/TINY/HILL32/alpha_centauri.red	17c42a78d83c4b53554930de4d8ed7eeda4c9c1df152dd4e32294359deb7847d
+tiny/bgde.red	tiny	BgDe	Terry Newton	https://asdflkj.net/COREWAR/TINY/HILL32/bgde.red	1f789f6c24f475e93c89f757dd5e815bc750d3ac5c3615a149b09595b3aebb47
+tiny/bgeg175879.red	tiny	BgEg 175879 Evolved	Terry Newton	https://asdflkj.net/COREWAR/TINY/HILL32/bgeg175879.red	144b29e9750253be6cae7c4472401cc41d352a437b1d386c7de252974655b318
+tiny/bgnu196767.red	tiny	BgNu 196767 Evolved	Terry Newton	https://asdflkj.net/COREWAR/TINY/HILL32/bgnu196767.red	194370872451371e2638305af93d708824bcee881a77c116d17f176ff16acdc1
+tiny/bigscantest1.red	tiny	Bigscan test1	Neogryzor	https://asdflkj.net/COREWAR/TINY/HILL32/bigscantest1.red	4578cd70f9ebf0ddfe3006e8e1b951339214559747028e3189e5407398b7a404
+tiny/bloodlust.red	tiny	Bloodlust	John Metcalf	https://asdflkj.net/COREWAR/TINY/HILL32/bloodlust.red	2c29ec206750abf334057e51fbbc0c61431980df43560d0414989e1810b99e84
+tiny/borkked.red	tiny	Borkked	Soren Bog	https://asdflkj.net/COREWAR/TINY/HILL32/borkked.red	1a109270aee72cbd3c410c93fffc814648f9a934869e0a897ac9926e241e96a7
+tiny/brutalityt.red	tiny	Tiny Brutality	Franz	https://asdflkj.net/COREWAR/TINY/HILL32/brutalityt.red	44374722ad87d30e225ce65711873b986340df05e065601ed7958ef59f0b647d
+tiny/clearskies.red	tiny	clear skies	Simon Wainwright	https://asdflkj.net/COREWAR/TINY/HILL32/clearskies.red	45e31c24f6524b2ca380e0c0d5eee13fada149113d6881af1a874e210274e64c
+tiny/clock12.red	tiny	clock strikes twelve	John Metcalf	https://asdflkj.net/COREWAR/TINY/HILL32/clock12.red	051c140f3080f2aecde7cc7f7fd0c64c3f4e0c3434f52d6eb1fd79120c83f6b2
+tiny/colorofcore.red	tiny	The Color of Core	Christian Schmidt	https://asdflkj.net/COREWAR/TINY/HILL32/colorofcore.red	382b0f68c8bf2222d777ac44a396c972a608b9aba1f9b59d9035d19063f4b57d
+tiny/cristallineformv2.red	tiny	Cristalline form v2	G.Labarga	https://asdflkj.net/COREWAR/TINY/HILL32/cristallineformv2.red	464749eb2a1f76b559c8bc43b49622e38b160520fa48b8d6a9f80d0e94a6eb54
+tiny/dettol487.red	tiny	Dettol Test 487	Steve Gunnell	https://asdflkj.net/COREWAR/TINY/HILL32/dettol487.red	1a7e47446ea14dc364370088f0f9dcc8a21c5bd48301f503de61a1f10de7fa4e
+tiny/digitalswarm.red	tiny	Digital Swarm	John Metcalf	https://asdflkj.net/COREWAR/TINY/HILL32/digitalswarm.red	2a2d1aa87c855f4b3abf9ab56be04c56edfa74c6737e5f499636d2d59bde50e9
+tiny/dimachaerus.red	tiny	Dimachaerus	inversed	https://asdflkj.net/COREWAR/TINY/HILL32/dimachaerus.red	453c386086543ef1537c682ad44bdc5c5ea6025e622a70e4ba9b4697bf4524d7
+tiny/dirtydog.red	tiny	Dirty Dog	Christian Schmidt	https://asdflkj.net/COREWAR/TINY/HILL32/dirtydog.red	1de10c8b3e76a860c7369f51999e0f257a5a9287201e9f365df89e29e95d47a8
+tiny/djinn326.red	tiny	Djinn Test Tiny 326	Steve Gunnell	https://asdflkj.net/COREWAR/TINY/HILL32/djinn326.red	2adf1d4a4737956bd781ac5e7e7d15725ca81c6123fe8720b3dc76bc363abec2
+tiny/doubleShock.red	tiny	Double Shock	inversed	https://asdflkj.net/COREWAR/TINY/HILL32/doubleShock.red	08ee4801eb65af07657043ca218c91d696164e59d8bcc39199973a95174363a1
+tiny/e21ca502-19d74cde-aae5d752.red	tiny	e21ca502-19d74cde-aae5d752.rc	bvowk	https://asdflkj.net/COREWAR/TINY/HILL32/e21ca502-19d74cde-aae5d752.red	0a6801c5ac672b0214e8d5c4dcd91edc0228fbcfd0557db9a42085eff5cb9359
+tiny/entry2.red	tiny	Entry Two	Lukasz Adamowski	https://asdflkj.net/COREWAR/TINY/HILL32/entry2.red	25f9fc0ca14519cca9925ddfa334411ff017a611f465805a209b5da8cb8971b5
+tiny/evasion.red	tiny	Evasion	Christian Schmidt	https://asdflkj.net/COREWAR/TINY/HILL32/evasion.red	351f15bdc277792c9c0621d8327b60c66c57baa3130dda9548e6ff2b88506578
+tiny/evolved.red	tiny	Evolved	Bob	https://asdflkj.net/COREWAR/TINY/HILL32/evolved.red	314975b8add41416b609c78d437efaac10221151a57a0957fea31c7c7ff25b74
+tiny/evolver105814574x500.red	tiny	Evolver 105814574x500	R.Daneel	https://asdflkj.net/COREWAR/TINY/HILL32/evolver105814574x500.red	4a01f231835dfc36731debc9cc71fa41f4fefe1c9db483bbcae4fea82e2c2c24
+tiny/evolver1080x50.red	tiny	Evolver 1080x50	Martin Ankerl	https://asdflkj.net/COREWAR/TINY/HILL32/evolver1080x50.red	2c7102ebdc4915a9f37ca7555ba8162290a7b40352c3d7d5941211ea7d004aca
+tiny/evolver1100x500.red	tiny	Evolver 1100x500	Martin Ankerl	https://asdflkj.net/COREWAR/TINY/HILL32/evolver1100x500.red	3ff379f755c54b9ced4a7d38e777681441f2505350e4096ee976916e31d087af
+tiny/evolver310x500.red	tiny	Evolver 310x500	Martin Ankerl	https://asdflkj.net/COREWAR/TINY/HILL32/evolver310x500.red	1f54895aeed8cfedb1f3b79aa51fc37a29e116372777c22261c389b890f9958d
+tiny/evolver33820500.red	tiny	Evolver 3/3820/500	John Dilick	https://asdflkj.net/COREWAR/TINY/HILL32/evolver33820500.red	0a1975280c31d7aa77253e58de59c9913f7cccc6530f3fb156635323f7f2cb8c
+tiny/evolver44850514x500.red	tiny	Evolver 44850514x500	R.Daneel	https://asdflkj.net/COREWAR/TINY/HILL32/evolver44850514x500.red	0335c6f406a8e0f000dd9309732a183b21dd02d867e516fb0bb3bd3228389f10
+tiny/evolver616361500.red	tiny	Evolver 6/16361/500	John Dilick	https://asdflkj.net/COREWAR/TINY/HILL32/evolver616361500.red	11a8aa8da0ccc51286f9a63bfcc84346d9a3bc3b208208bad51f7c11e1d01801
+tiny/evomover.red	tiny	EvoMover	Martin Ankerl	https://asdflkj.net/COREWAR/TINY/HILL32/evomover.red	4b10e898ea4f3a1ed7cfb2fb8114abc0146b95491f98325dac632b0fe96930ad
+tiny/fizwall.red	tiny	fizWall	Christian Schmidt	https://asdflkj.net/COREWAR/TINY/HILL32/fizwall.red	2112173636365eb5d8cf39df18441218911d7dd7e9bfda354181450fc1dfc4ff
+tiny/flutteringevolbits.red	tiny	Fluttering EvolBits	Terry Newton	https://asdflkj.net/COREWAR/TINY/HILL32/flutteringevolbits.red	44aa0a35e6ea732731da6e31092ada0678c84f0f7d57b287013191c393c9000c
+tiny/gatling_gun.red	tiny	Gatling Gun	John Metcalf	https://asdflkj.net/COREWAR/TINY/HILL32/gatling_gun.red	3d0758889c524a6472aff32d9321d4e49a4e3fde1c4225d214bd85ab388d975c
+tiny/hellishglare.red	tiny	Hellish Glare	John Metcalf	https://asdflkj.net/COREWAR/TINY/HILL32/hellishglare.red	305099e00f90184c79915adfa0915b6de3952c8a270c371192567e31a6f1bdd5
+tiny/hiah_reevolved.red	tiny	HiAh ReEvolved	Terry Newton	https://asdflkj.net/COREWAR/TINY/HILL32/hiah_reevolved.red	3c69e0d83cf4a98ab28f15a187ed31ec3caba747ffda4e22205cc908de40241c
+tiny/hijack.red	tiny	Hijack'	Windrider	https://asdflkj.net/COREWAR/TINY/HILL32/hijack.red	024b1ba3b0e992c4f65efed40c65e3b813a84eae2f5f9b6d9a51443d0b26501d
+tiny/holograph.red	tiny	holograph	Simon Wainwright	https://asdflkj.net/COREWAR/TINY/HILL32/holograph.red	30f604aaa3f1c89888070254725f38135319cf3612542f1c05db9f44d60ea428
+tiny/impx.red	tiny	Imp .X-ing	Dave Hillis	https://asdflkj.net/COREWAR/TINY/HILL32/impx.red	1f3932c387960109c6edccbb5b746fb7396aaf4b0dce1c675a13db7a4d9ab8a8
+tiny/infernalmachine.red	tiny	Infernal Machine	John Metcalf	https://asdflkj.net/COREWAR/TINY/HILL32/infernalmachine.red	043eaebb64ea9efea04fd139c6d33fc8ef68ae72c427db9e3f1a6be50434abf2
+tiny/killerbees.red	tiny	Killer Bees	David Moore	https://asdflkj.net/COREWAR/TINY/HILL32/killerbees.red	3a55e575c864993febf22875f92b453a5ef466021cb2dac97c4463ace26c89e5
+tiny/lame1st.red	tiny	Lame The 1st	Jakub	https://asdflkj.net/COREWAR/TINY/HILL32/lame1st.red	054136324980d64c6d7a7b0ed18e0d250b1bfd752e985cd83a7135709e1bb1d5
+tiny/liquidfire.red	tiny	Liquid fire	Neo	https://asdflkj.net/COREWAR/TINY/HILL32/liquidfire.red	11b32332e1518e953304ae6be972d929cdec4204a0083a62ab9072dfdc703c04
+tiny/little.red	tiny	Little	Lukasz Grabun	https://asdflkj.net/COREWAR/TINY/HILL32/little.red	4c302dfbef338446c141bbb3d28faa38661c2e6c6b175ad920111f894062e812
+tiny/lonegunman.red	tiny	Lone Gunman	John Metcalf	https://asdflkj.net/COREWAR/TINY/HILL32/lonegunman.red	37e67c96e1721f9781c262222dc524386293c6e2d4ad4f70aaf94c315e3a7292
+tiny/madpixel.red	tiny	Mad pixel	Neogryzor	https://asdflkj.net/COREWAR/TINY/HILL32/madpixel.red	3a5c2b95b900f6e5bf6a8ff70e5098329cadb0574ccea16c743a3ca062b4f8c0
+tiny/mechanicalraven.red	tiny	Mechanical raven	G.Labarga	https://asdflkj.net/COREWAR/TINY/HILL32/mechanicalraven.red	384cd16e5e924e4acfb760dbc9fc579f12fa354b90c607a64b6d4ad967f270c7
+tiny/mightymouse.red	tiny	Mighty Mouse	Winston Featherly-Bean	https://asdflkj.net/COREWAR/TINY/HILL32/mightymouse.red	231f2b27f88e0aab7a8e64d2e82f44f5cc87291958bc7ec9073680ae221c68a1
+tiny/millarca.red	tiny	Millarca	inversed	https://asdflkj.net/COREWAR/TINY/HILL32/millarca.red	20f9052101c313662dc22ed194af2e1c541e17ea2e6fd7e37b73e4a28b6a79ac
+tiny/musket.red	tiny	musket loader v2	Brian Haskin	https://asdflkj.net/COREWAR/TINY/HILL32/musket.red	247c52168e7de3e3269b3e4d25bea9b8ff557818216befc6a5972ca36372ddc4
+tiny/nanosilk.red	tiny	Nano Silk	Christian Schmidt	https://asdflkj.net/COREWAR/TINY/HILL32/nanosilk.red	1b6f043e37d0de405774201d0a6087bc456e0a86c992573a012d4cbe5600c739
+tiny/notasfast133c.red	tiny	not as fast, 1.33c	Wayne Sheppard	https://asdflkj.net/COREWAR/TINY/HILL32/notasfast133c.red	2744a148fce411351b16ca29aa9dd43d403ede78ca93df0a11ce19ca66373aaf
+tiny/palmleaves.red	tiny	palm leaves	Metcalf/Schmidt	https://asdflkj.net/COREWAR/TINY/HILL32/palmleaves.red	1b7da199a580abd5dfe8913a3b6a583c2549e7693e9975d0ddb1dda63b4d155d
+tiny/pergament2.red	tiny	Pergament	Christian Schmidt	https://asdflkj.net/COREWAR/TINY/HILL32/pergament2.red	14301a57d9929cd90c43f2f364980e0487ba7b46c3903ef7c24467f0b890158a
+tiny/peridot.red	tiny	Peridot	John Metcalf	https://asdflkj.net/COREWAR/TINY/HILL32/peridot.red	1f77c32f4a1bfdd9bb74a5b1ebeaa5f35029012e5ae66ae2860304f77326c381
+tiny/pggb3.red	tiny	PanGenetic Gargle Blaster III	The MicroGP Corewars Collective	https://asdflkj.net/COREWAR/TINY/HILL32/pggb3.red	3b5f478ce8c582d7a9e66382be78ad4b8771180ef890d47206b889393c823bd8
+tiny/portert12.red	tiny	Tiny Porter (+12)	Franz	https://asdflkj.net/COREWAR/TINY/HILL32/portert12.red	01b4641d30e14aab1a7cae75adec9ec5f53b80a4186f553f11d53753fb39dd73
+tiny/potenza.red	tiny	Potenza	Leonardo H. Liporati	https://asdflkj.net/COREWAR/TINY/HILL32/potenza.red	0286a7fbd23407c3a0f98aa28d06d80188d843606930e525117556e389a57472
+tiny/quickd.red	tiny	QuickD	Franz	https://asdflkj.net/COREWAR/TINY/HILL32/quickd.red	4a132700bd649bbf3c39f1e5ec4e0ce8adf5d97a61718ef4581bea8b86f7ef1b
+tiny/radium_xe1.red	tiny	Radium XE 1	Petru Paler	https://asdflkj.net/COREWAR/TINY/HILL32/radium_xe1.red	482cb9c382fc1be778d5a76d97faf2d85eb45ed408df27b57779a46b6127be18
+tiny/redBorg_v10r7.red	tiny	RedBorg v1.0r7	The MicroGP Corewars Collective	https://asdflkj.net/COREWAR/TINY/HILL32/redBorg_v10r7.red	29c73c134f9e1905090bb2818ea1b1c0d76195115fbbead5cbc1f6c9b31a26a6
+tiny/redrace92200a.red	tiny	RedRace (9/22/00) alpha	Dave Hillis	https://asdflkj.net/COREWAR/TINY/HILL32/redrace92200a.red	236c1cb2e052e3cdfd47a272ba023ae86afcdcdcfeb181d49f43a06ea973dfdc
+tiny/redrace_h1_2_842.red	tiny	RedRace h1_2 (842)	Dave Hillis	https://asdflkj.net/COREWAR/TINY/HILL32/redrace_h1_2_842.red	0b0a3b30450b88e8093034feca6857d3ead8879c922cd0ef12380d27e3c2ab7a
+tiny/resinoid.red	tiny	Resinoid	John Metcalf	https://asdflkj.net/COREWAR/TINY/HILL32/resinoid.red	022625429da058ec94f713268cb5607de596ede57617bf17022146f30ad799dd
+tiny/safeclear.red	tiny	Safe Clear	Lukasz Adamowski	https://asdflkj.net/COREWAR/TINY/HILL32/safeclear.red	429ab6d9d32144a87818aafc8975390261c91632a9f210ea0b76fc31d138e4c2
+tiny/scythe_m1_c20.red	tiny	Scythe mark 1 (cycle 20)	Jaska Tyni	https://asdflkj.net/COREWAR/TINY/HILL32/scythe_m1_c20.red	0e8ebc3d80cd510d022f6fbf6b7f447e258fe0516c433c2800354251813e3397
+tiny/si-test.red	tiny	si-test	G.Labarga	https://asdflkj.net/COREWAR/TINY/HILL32/si-test.red	13a4fc37bc741c92eab9f44d97a0621626e84f7be5d38216ac9236dba50f43d1
+tiny/silent_snowfall.red	tiny	Silent Snowfall	inversed	https://asdflkj.net/COREWAR/TINY/HILL32/silent_snowfall.red	3ebbc4048f7d12d176ae4774a24f13c6edcd97c89f98becddc124c15423b1c7f
+tiny/silklight.red	tiny	Silk Light	Christian Schmidt	https://asdflkj.net/COREWAR/TINY/HILL32/silklight.red	427c521030c6e3dc5a349dca093885b5e0fe43c91526ef919bed0c80574b4c55
+tiny/sixminutes.red	tiny	six minutes	Neogryzor	https://asdflkj.net/COREWAR/TINY/HILL32/sixminutes.red	1232aaafde63824ba1c9ae3bb4b847dfcf591c9030431600a92f3a7fc42d6687
+tiny/sniff.red	tiny	Sniff	John Metcalf	https://asdflkj.net/COREWAR/TINY/HILL32/sniff.red	368d8451a136ae551ba62d44b9d953272c0212f06ea43ab90dc8bee04326ef7e
+tiny/spiralt.red	tiny	Tiny Spiral	Franz	https://asdflkj.net/COREWAR/TINY/HILL32/spiralt.red	45d7e39bad1e34a8febab15c17d182e52597e0b2bda1e40b6ee9a6468a63c4ae
+tiny/squirm13.red	tiny	Squirm13	Philip Thorne	https://asdflkj.net/COREWAR/TINY/HILL32/squirm13.red	20ad19fece4176c4a6bb3e0a1c0e898fad796c029f26697f935381ea7a86b197
+tiny/stunme02.red	tiny	stun me! v0.2	Berzerker	https://asdflkj.net/COREWAR/TINY/HILL32/stunme02.red	22dccba2f511a761ebbe7753a2607892588f436900d5d6ad8fc362287e6b4455
+tiny/synergy.red	tiny	Synergy	inversed	https://asdflkj.net/COREWAR/TINY/HILL32/synergy.red	099b48eaa332bf74b0111b54f3fd97089e8283ca24349fd6d0edabd7c1a5ca44
+tiny/tablescan.red	tiny	Table Scan	John Metcalf	https://asdflkj.net/COREWAR/TINY/HILL32/tablescan.red	2ded96187c02aff2cbbc7b9f74c4e3790a752e11e8c1203293831a7dfb523b0e
+tiny/testunit1.red	tiny	test unit 1	shook69	https://asdflkj.net/COREWAR/TINY/HILL32/testunit1.red	03e7ada4233eb968ddb7ed9ca0b97b270bf65d34d86b5eee7378655e091e1f84
+tiny/testunit2345664784.red	tiny	test unit 2345664784	Eric Shook	https://asdflkj.net/COREWAR/TINY/HILL32/testunit2345664784.red	03b6b821c36da0eead360f2328ce103e4830496fb90cbbc922af8d8ce975fc20
+tiny/testunit23465675.red	tiny	test unit 23465675	shook69	https://asdflkj.net/COREWAR/TINY/HILL32/testunit23465675.red	2dfbd7ee71908ffaa3b9accfd948b3096891805f5f705658a65ddaa8d77f7b09
+tiny/testunit23545631_1.red	tiny	test unit 23545631_1	shook69	https://asdflkj.net/COREWAR/TINY/HILL32/testunit23545631_1.red	0187072bd8711e28ccc8749ce9b610a8d9aacfae3f2fb7123460b712e0d22679
+tiny/testunit23545633.red	tiny	test unit 23545633	shook69	https://asdflkj.net/COREWAR/TINY/HILL32/testunit23545633.red	2baee09a795343c2fcf6dd7a98dd98a9f3b0ba4a915e8c2debc93a182d16ca08
+tiny/testunitrtop.red	tiny	test unit redrace top	shook69	https://asdflkj.net/COREWAR/TINY/HILL32/testunitrtop.red	4c1f7e00d4052835031893890fe339c4c32925f138feae8ead230f8465f1a01e
+tiny/tinybishot.red	tiny	tiny BiShot	Christian Schmidt	https://asdflkj.net/COREWAR/TINY/HILL32/tinybishot.red	440e288a80656fdc1cb1026b34b510f6c5cee4cdb69b59b04afa0ec2648a9bab
+tiny/tinyfreeze.red	tiny	Tiny Freeze	Lukasz Grabun	https://asdflkj.net/COREWAR/TINY/HILL32/tinyfreeze.red	1deb325bcccc3981238bc7548ac362a57c183bb0efce7054000b444e85d05a83
+tiny/tinyluke.red	tiny	TinyLuke	Philip Thorne	https://asdflkj.net/COREWAR/TINY/HILL32/tinyluke.red	22f5797e779493938079e93f58bbaf76c48518e3a23f115837acbebd58bbee2f
+tiny/tinynosfinal.red	tiny	Nosferatu	John Metcalf	https://asdflkj.net/COREWAR/TINY/HILL32/tinynosfinal.red	330d49bbf761596e25707ec56b7e99813345e1c6aa9c9e5dd55d75dff9322916
+tiny/tinypk.red	tiny	Tiny	Paul Khuong	https://asdflkj.net/COREWAR/TINY/HILL32/tinypk.red	00c859f296c873332edd911182e541139ee8656cb35e82b552380bc2b5dbb24d
+tiny/tinyshot.red	tiny	Tinyshot	John Metcalf	https://asdflkj.net/COREWAR/TINY/HILL32/tinyshot.red	32020dcee3c3119a9288a0674ea37dd8c3a7ae6e09a952b70375df5156e6c170
+tiny/tinystar01.red	tiny	Tiny Star v0.10	brx	https://asdflkj.net/COREWAR/TINY/HILL32/tinystar01.red	47b1ccf82799633662c649443d8204770281823a6beffa1c28c8f01af9fd7f22
+tiny/tinyulat.red	multi	Tiny U-Lat	Zul Nadzri	https://asdflkj.net/COREWAR/TINY/HILL32/tinyulat.red	518fc28c02deaa533ef6a1d5758a575b92ad57017b986a282fae21bc6eec94f0
+tiny/tscan.red	tiny	T-Scan	John Metcalf	https://asdflkj.net/COREWAR/TINY/HILL32/tscan.red	1b1e0a1c292bc57e5882a648bd6b50599c614fea2bbcd09f1077a34fc4cb7cd1
+tiny/ugly.red	tiny	Ugly	John Regehr	https://asdflkj.net/COREWAR/TINY/HILL32/ugly.red	48f1e52a44dabd472b1b882d74e6c097463ab66b0606fabd81eab9ce674a8d24
+tiny/ulat2.red	multi	U-Lat II	Zul Nadzri	https://asdflkj.net/COREWAR/TINY/HILL32/ulat2.red	12d0e6f6b80c3208097b5fcedcde87c36d3065cd943b45aab6f499d1be0f2ec6
+tiny/unit234633456.red	tiny	unit 234633456	shook69	https://asdflkj.net/COREWAR/TINY/HILL32/unit234633456.red	2a76d8dbffac3092c967149559195e6781a89954d65cd635958e787b135184b9
+tiny/unit234656799_1.red	tiny	unit 234656799_1	shook69	https://asdflkj.net/COREWAR/TINY/HILL32/unit234656799_1.red	0b788d37e9b54af31d00251d75cd7257ee24bb9f3cb6ae7943be6f70706b44f6
+tiny/unit_3467.red	tiny	unit 3467	shook69	https://asdflkj.net/COREWAR/TINY/HILL32/unit_3467.red	1a22f35dfc6cc66b69f16412a12c97bb5ccc08baff0f16da03e3b4af0636321f
+tiny/venom.red	tiny	Venom	Ben Ford	https://asdflkj.net/COREWAR/TINY/HILL32/venom.red	23c3183ea8cf8f8f3e91adc4fca2dcf0b0e1a6f06a12926d5b66afbf72749892
+tiny/wheresgiles.red	tiny	Where's Giles?	John Metcalf	https://asdflkj.net/COREWAR/TINY/HILL32/wheresgiles.red	04cc5ea3110479bf0d47980ac7b9a418eb3551441f53fa89fb13cddeb84cfc6c
+tiny/willow.red	tiny	Will-o'-the-Wisp	John Metcalf	https://asdflkj.net/COREWAR/TINY/HILL32/willow.red	26cc735ff1001f43b825cea28a2d5e3f355a7c29deb6e66866b5fc25b676a13d
+tiny/windkeeper.red	tiny	Windkeeper	Christian Schmidt	https://asdflkj.net/COREWAR/TINY/HILL32/windkeeper.red	238bec007a1d60094d105e33515a8fc26f0cb5d5a10b1bcb8684c716b3f2c475
+tiny/wingshott.red	tiny	WingShot T	Ben Ford	https://asdflkj.net/COREWAR/TINY/HILL32/wingshott.red	40de4ccf36b1760b898c529ae6c912d4ad751f75701da760aad4d715173fe008
+tiny/wizard.red	tiny	Wizard	John Metcalf	https://asdflkj.net/COREWAR/TINY/HILL32/wizard.red	046b8314e72af8bac512cf62914501e89f1e7fd7abdaf92aa0fb6a0ffc76ed3f
+tiny/yake_mk1_b2.red	tiny	yake_mk1_batch2	William Young	https://asdflkj.net/COREWAR/TINY/HILL32/yake_mk1_b2.red	24b42000a444686d79ffaf78d2dec76e35b42b2b965f51bafff8cb83d2857c5e
+tiny/yake_mk2.red	tiny	yake_mk2	William Young	https://asdflkj.net/COREWAR/TINY/HILL32/yake_mk2.red	3076296b9a3c8440dc9a8034b48a8fe066fff5eb9cb367ef5f380251811fd8a7
+tiny/yake_mk6.red	tiny	yake_mk6	William Young	https://asdflkj.net/COREWAR/TINY/HILL32/yake_mk6.red	40c62d0b7c7906b006fa0130b2b50350096738ee0b1275570ba117e473612009
+tiny/yake_mk7.red	tiny	yake_mk7	William Young	https://asdflkj.net/COREWAR/TINY/HILL32/yake_mk7.red	02cce5d6ce9eeae487522fc0e3515e781d033d17b60c7bc66cad44735fe0be37
+tiny/yaos.red	tiny	Y.A.O.S.	Ben Ford	https://asdflkj.net/COREWAR/TINY/HILL32/yaos.red	17fed1c798e88b39671c6528c26af38c422826f9921c4e20c82a867ad8606156
+tiny/z31133.red	tiny	31133-61360-1017455494	Paul Drake	https://asdflkj.net/COREWAR/TINY/HILL32/z31133.red	361bd567c2255fb35865cd287a8fe53d6ca9806875e8b054e0ab5bfe37c72668
+tiny/z50324.red	tiny	50324-62579-1017504560	mushroommaker	https://asdflkj.net/COREWAR/TINY/HILL32/z50324.red	27821f9082e377d9d4259ce66283f5b173c02fe083e3aeef34fedadf8ad36738
+tiny/zxc.red	tiny	zxc	G.Labarga	https://asdflkj.net/COREWAR/TINY/HILL32/zxc.red	3675f0c2344baf1aa61b8c9522bce279bd3774fd282a2e067dd5a1d8684ca62d
+x/Carmilla_3X.red	large	Carmilla	inversed	https://asdflkj.net/COREWAR/X/HILL32/Carmilla_3X.red	4a0119cdc2952a5ee880d2c983f0374d8be735ba9ff2675ced11f603c99584ff
+x/aoshiopt-ftak.red	large	Aoshi A 20	Steve Gunnell	https://asdflkj.net/COREWAR/X/HILL32/aoshiopt-ftak.red	1ea075c1e1c462da2a2dd9e9c09a88160fc5e7b46fc7f216cdcc0145d545d020
+x/aoshiopt2-aiaj.red	large	Aoshi D 48	Steve Gunnell	https://asdflkj.net/COREWAR/X/HILL32/aoshiopt2-aiaj.red	4cfb8a2278d0e5512bdd185bb9a9e4565f31b4895fc7e09dbaefe9f5901f1170
+x/arrowX.red	large	Arrow X	Christian Schmidt	https://asdflkj.net/COREWAR/X/HILL32/arrowX.red	44b4116d1a2001a9aa0870f55d43a8e4d5f1928b324dca9cf4ccaa07abe7e755
+x/azathothx.red	large	Azathoth	John Metcalf	https://asdflkj.net/COREWAR/X/HILL32/azathothx.red	3837594e1de4cf94d3d06bda6eab6daddd9b75d2fa1805959de9a05cb8097aad
+x/baadk-dpam.red	large	Redspawn0 baadk 12	Redspawn0 / Steve Gunnell	https://asdflkj.net/COREWAR/X/HILL32/baadk-dpam.red	271831385ab97c1d43f564ba42303881f45c8bc914a3b97b55da59dc797d51a9
+x/baael-dsal.red	large	Redspawn0 baael 11	Redspawn0 / Steve Gunnell	https://asdflkj.net/COREWAR/X/HILL32/baael-dsal.red	17b23339c860c843e74af7dd01fbb421fd65257037cb58a3bed760d34f94223a
+x/bakersdozen.red	large	Bakers Dozen	Wayne Sheppard	https://asdflkj.net/COREWAR/X/HILL32/bakersdozen.red	4c0f893a5ae631232b18b1ca8a652af5583fdeb1a79f62705c7c510ab25c62d2
+x/bewitching.red	large	Bewitching	S.Fernandes	https://asdflkj.net/COREWAR/X/HILL32/bewitching.red	2e106ab2c295302f0a70f106d455f321d12c97f6e7114a00dde85e543f83df9c
+x/big.red	large	Big	Jay Han	https://asdflkj.net/COREWAR/X/HILL32/big.red	1fa02eb5c61febeb6ba4972d970359d0dda5a7fbefa6172bf2d9616c2dc53ade
+x/bigagain.red	large	Big again	Jay Han	https://asdflkj.net/COREWAR/X/HILL32/bigagain.red	38ae6d6b50c5a54b0ea0f3c11f9ac9053ce8d5c1e8bd123050a9b070c8c009bc
+x/bigsilk.red	large	Big Silk Warrior 1.0	J.Pohjalainen	https://asdflkj.net/COREWAR/X/HILL32/bigsilk.red	7fc2cab6cb1512e57f8194913410fea60d4885dc0f1bc8606cf3722dd10b44af
+x/bigtime.red	large	TimeScapeX (0.1)	J. Pohjalainen	https://asdflkj.net/COREWAR/X/HILL32/bigtime.red	894165f3b2f2722763ba5e0902312f7812356691200e634fd45c367800654a1b
+x/binarypaper.red	large	Binary paper	Csaba Biro	https://asdflkj.net/COREWAR/X/HILL32/binarypaper.red	36d532a8cd60e9f9f1e9f96c1b91eccba17ffa1ac86bd018ae7655b5189241fa
+x/blitzkrieg2x.red	large	Der Zweite Blitzkrieg - 94x	Mike Nonemacher	https://asdflkj.net/COREWAR/X/HILL32/blitzkrieg2x.red	01656e605f3db0027c626f3d501f917919b7619b18a857b8973b70c228322d6a
+x/blitzopt1-gxaa.red	large	Blitz AX 16	Steve Gunnell	https://asdflkj.net/COREWAR/X/HILL32/blitzopt1-gxaa.red	5dfafeac28ce76ab677ee0f6453e59d398fc45727e47861e14f4a65c3894227b
+x/btopt1-kfan.red	large	Blowtorch BX 135	Steve Gunnell	https://asdflkj.net/COREWAR/X/HILL32/btopt1-kfan.red	288d7015a679b7529711b87562f0c67caad099ea9459cefb401450d3a5fc6b45
+x/btopt2-jqao.red	large	Blowtorch CX 64	Steve Gunnell	https://asdflkj.net/COREWAR/X/HILL32/btopt2-jqao.red	26a8adf8d76d944d58e775200b5907abadc08a96572576b8a680dec32eec9beb
+x/bugtown.red	large	Bugtown Rap 9	Steve Gunnell	https://asdflkj.net/COREWAR/X/HILL32/bugtown.red	7c940c0d804712c8e114cd1b530eec49b2f34290b9713e8961b33cebd5e24fb3
+x/carb2op2-hlag.red	large	Bicarb BX 28	Steve Gunnell	https://asdflkj.net/COREWAR/X/HILL32/carb2op2-hlag.red	5fd4ecc4b96d96f4495073ffc9dc4f92004429b269b154a0caa12e9c3d018d2a
+x/carb2opt-qwan.red	large	Bicarb AX 27	Steve Gunnell	https://asdflkj.net/COREWAR/X/HILL32/carb2opt-qwan.red	168b4b6bcf6da2784a02068362402cc8f7ec2170149d4aa2b2d3e427ea8ed119
+x/clockwork.red	large	Clockwork	John Metcalf	https://asdflkj.net/COREWAR/X/HILL32/clockwork.red	240a5494d40270f35261d4143f65e09b1154580f922edcb36b6e3e5dd688460f
+x/dagger6.red	large	Dagger v6.0 X	Michael Constant	https://asdflkj.net/COREWAR/X/HILL32/dagger6.red	75878ce42c23d5545b5f778bcf992647cfe61526e2165f56f75d2ad8ab398ecf
+x/db2.red	large	DB2	Robert Macrae	https://asdflkj.net/COREWAR/X/HILL32/db2.red	14fcf137477ccb2be4a31f442a2707309c350c3e93f153b57db39cfc2c654952
+x/dclopt-piap.red	large	D-clear X 32	Steve Gunnell	https://asdflkj.net/COREWAR/X/HILL32/dclopt-piap.red	9fc0412513f7678470b7946e9fd89edf817d5a6b2becb4a57ef7a46cb005e38a
+x/dclopt-xsac.red	large	D-clear X 47	Steve Gunnell	https://asdflkj.net/COREWAR/X/HILL32/dclopt-xsac.red	21338948ae7128eea021ab3736463656097dd0092dd7ddaff067975c1393bf1f
+x/denial.red	large	Denial	David Moore	https://asdflkj.net/COREWAR/X/HILL32/denial.red	00729e4993e83c19be1043a5a78aa8da3ca2c68f1ca9e26e0230da836fee17d4
+x/derision.red	large	Derision	M R Bremer	https://asdflkj.net/COREWAR/X/HILL32/derision.red	34a6aaee14e8671ceb96d63428f13b368f049ed37243ca773c830066feade4ff
+x/dfpopt-thae.red	large	Dried Frog Pills AX 89	Steve Gunnell	https://asdflkj.net/COREWAR/X/HILL32/dfpopt-thae.red	9569267f1383db7ecca18ce5445e7768dea571610f69203f36ccec8b8abbddad
+x/divopt1-wnag.red	large	Comb Scan X 47	Steve Gunnell	https://asdflkj.net/COREWAR/X/HILL32/divopt1-wnag.red	93ab6b203a202c85daeee30315cafa1fd64d501b9b561a82f5268272b545092a
+x/drgatex.red	large	Dr. Gate X	Franz	https://asdflkj.net/COREWAR/X/HILL32/drgatex.red	84ab985f1baf84ae410468cff13206a74c183121709b60deb317c7c192009749
+x/drrecover.red	large	Dr. Recover	Franz	https://asdflkj.net/COREWAR/X/HILL32/drrecover.red	81b39362d2c009c7053881c00adeacf1c61578b3bd4c9f15efaaf8f1a3d33e0e
+x/enemywithinx.red	large	The Enemy Within	John Metcalf	https://asdflkj.net/COREWAR/X/HILL32/enemywithinx.red	8129369688b6e3e747f1b00450addfdb5a0b4250fae0ad2f65fbb7a0866adf2b
+x/eris-baac.red	large	Eris AX 622	Steve Gunnell	https://asdflkj.net/COREWAR/X/HILL32/eris-baac.red	5ce07b5c863f786e3f17616388a75afd28378ea86d583c9099af4c95aded8df8
+x/evolvex.red	large	Evolve X	John Wilkinson	https://asdflkj.net/COREWAR/X/HILL32/evolvex.red	39b493782c2c9f66c824ee638ce8db6f2ed12d5baff7ca2892bf51359b267529
+x/evolvex40.red	large	Evolve X v4.0	John Wilkinson	https://asdflkj.net/COREWAR/X/HILL32/evolvex40.red	577e195fa1c9dcf297c0dc0e11f186fcbabc603b4a7eae3f51628628f6ea5016
+x/finalsnotime.red	large	finals: no time	M R Bremer	https://asdflkj.net/COREWAR/X/HILL32/finalsnotime.red	57fa58f3b01c9f0bd866c67e9124ca63d76d54d6aef3ea32ca20c207763334f4
+x/firehouse.red	large	FireHouse	P.Kline	https://asdflkj.net/COREWAR/X/HILL32/firehouse.red	51c21a43e3d53e828ef2365dc34aa11d6b191ca5a360f7c2f41d5f4e2dafe548
+x/firemasterXv1.red	large	Fire Master Xv1	JS Pulido	https://asdflkj.net/COREWAR/X/HILL32/firemasterXv1.red	4bb270af1e12cf437f9d7a735bc46ec46f2292dbf8bbb86d3abc358562a7a1d9
+x/fractal-chao.red	large	Fractal AX 96	Steve Gunnell	https://asdflkj.net/COREWAR/X/HILL32/fractal-chao.red	44a4066bf9ad0cbef9369d45ef96a44266572b39de31e4ede6ccdc02489471f1
+x/glasswalker.red	large	Glasswalker	Paul Mumby	https://asdflkj.net/COREWAR/X/HILL32/glasswalker.red	537ab8a9f8fc450934df3678c32661cc7828f1de4ab0b0a314f0a0beb7809275
+x/glasswalker1.red	large	Glasswalker V1.0	Paul Mumby	https://asdflkj.net/COREWAR/X/HILL32/glasswalker1.red	933dccf9f06a46e53e19c5e0ff300453f1d43fe716830f2d8b1c2d6830778e8b
+x/glideopt-buaq.red	large	Glide X 22	Steve Gunnell	https://asdflkj.net/COREWAR/X/HILL32/glideopt-buaq.red	940f03266e9da76ebdc14eecece8b1787a87d12fe0264d5e19e9fa95a73fb048
+x/hazopt-xoai.red	large	Giant Hazy A 100	Steve Gunnell	https://asdflkj.net/COREWAR/X/HILL32/hazopt-xoai.red	5a1c128f29e53e149c17174c2a135b96623204bf34e35bb6de7a56718a01c222
+x/hazopt1-efac.red	large	Giant Hazy B 75	Steve Gunnell	https://asdflkj.net/COREWAR/X/HILL32/hazopt1-efac.red	20ad0be9389fd36e7d15ec7db4f0d733863b0d5da0d39da1189fa3adc0611e2d
+x/hazopt2-neat.red	large	Hazy Star CX 1222	Steve Gunnell	https://asdflkj.net/COREWAR/X/HILL32/hazopt2-neat.red	55f4b56c597d3c1e50e9024382ada187727f1dda24d4ca63df6344d7041bc5ef
+x/hector2.red	large	Hector 2	Kurt Franke	https://asdflkj.net/COREWAR/X/HILL32/hector2.red	7a02ce45026943ec7fc47ba8ccb57b107c690539528112afc43f1a47c1f63f4b
+x/heimopt1-xoaf.red	large	Heimdal XB 31	Steve Gunnell	https://asdflkj.net/COREWAR/X/HILL32/heimopt1-xoaf.red	67ea76b8ea7408ba4497c922e8a23fe54e4e749a8b1b86b74399b6e477a74ffe
+x/hex.red	large	Hex	S.Fernandes	https://asdflkj.net/COREWAR/X/HILL32/hex.red	9351df10b4b27eab701c1d26f850d63b6d772ecb27c763a2e4867015b743d6c0
+x/hotreplicator.red	large	H.o.T. Replicator	CHS	https://asdflkj.net/COREWAR/X/HILL32/hotreplicator.red	287bb71feef2f25b44680fcb10c651b80b03246cf7701580f54a6a41796565ee
+x/illusioni55.red	large	Illusion-94/55	Randy Graham	https://asdflkj.net/COREWAR/X/HILL32/illusioni55.red	96ca37e74eb96e99edce126b5d827431a797afffb96e756caf1cf307b56a95e4
+x/impostor.red	large	impostor	na'ndor sieben	https://asdflkj.net/COREWAR/X/HILL32/impostor.red	6401d15d6afd0c23e4fbc853baa4df3a8819a48de23924bd36269cc715cc3e95
+x/ivscan6.red	large	ivscan6	J.Layland	https://asdflkj.net/COREWAR/X/HILL32/ivscan6.red	0c842afc47e77cbe0fc46763a997e6069da009b4f2794e29f14c0fa1cf869035
+x/killimps.red	large	Kill Imps!!!	Steven Morrell	https://asdflkj.net/COREWAR/X/HILL32/killimps.red	4e6c63ff0e7b50f421393b38f62a91da64d3b3041f64b52c77898c1cde029ee0
+x/lithiumx8.red	large	Lithium X 8	John K Wilkinson	https://asdflkj.net/COREWAR/X/HILL32/lithiumx8.red	21e015656e517e5d4e15a72709262763384bdddba063ef368fb98ff29d50375e
+x/lucky13.red	large	Lucky 13	Stefan Strack	https://asdflkj.net/COREWAR/X/HILL32/lucky13.red	3cc939d749c720144a5c18045c9e107b1e2bb45f97ee72b3d6c18fbb6dc81bd7
+x/luna-dxag.red	large	Luna AX 130	Steve Gunnell	https://asdflkj.net/COREWAR/X/HILL32/luna-dxag.red	7dc0308fbad5b9a1031222cdb7228bec559b13a1ad590243cde410a73ef6784d
+x/luna-eqac.red	large	Luna AX 221	Steve Gunnell	https://asdflkj.net/COREWAR/X/HILL32/luna-eqac.red	7cca9295656fcd7951d643f14d0d3dabb99b890cfcf6cd7036ca9b06487b0e72
+x/luna-etab.red	large	Luna AX 104	Steve Gunnell	https://asdflkj.net/COREWAR/X/HILL32/luna-etab.red	449e439e496761a6be0d44c1f37dd11d4b5c51bb42d8187b1b9aa26be55cc28e
+x/memories07x.red	large	Memories	Beppe Bezzi	https://asdflkj.net/COREWAR/X/HILL32/memories07x.red	98bc13a6d2e00832f6493eb7fd9c426d71ec6e0d83d40c99b917e18ca4fd93a1
+x/missionary.red	large	The Missionary	Jay Han	https://asdflkj.net/COREWAR/X/HILL32/missionary.red	9a0bc5c5fd1498d35093f2b412af23eee1979e2e77b68d6396979c0231961747
+x/modulustest.red	large	modulus test	Dave Hillis	https://asdflkj.net/COREWAR/X/HILL32/modulustest.red	3097674e65b2e0f58ed234379484b40b8e477d201d668ae78a813e438a9f938f
+x/myspiral.red	large	mySpiral	Magnus Paulsson	https://asdflkj.net/COREWAR/X/HILL32/myspiral.red	44a1241cdcdfc01efc2596e554861e7cc9eabdbf2bced1e85617db4b86720576
+x/myvamp37.red	large	myVamp v3.7	Paulsson	https://asdflkj.net/COREWAR/X/HILL32/myvamp37.red	2fb5f994ffbc0dfd48b944c897b44cdc899e41a4e800265a9e3542a2d4414bef
+x/nemesis.red	large	Nemesis	John Metcalf	https://asdflkj.net/COREWAR/X/HILL32/nemesis.red	90d2861b4ee4d01bffcef385e6519e551927e56ad0eeec114c23e65ed7a74dd4
+x/nighttrain55.red	large	Night Train 55440	Karl Lewin	https://asdflkj.net/COREWAR/X/HILL32/nighttrain55.red	9e23ff80b0f7b165eae105dfe97c9a1730c81d66dd2c696bdb6dc3e990bbd613
+x/nova-a1b.red	large	Nova-A.1b	Jay "Thierry" Han	https://asdflkj.net/COREWAR/X/HILL32/nova-a1b.red	25408bd49bca54495410f60b513512efdf04cef7d858689a6a3c62a562b22717
+x/octopt1-xcac.red	large	Octavo BX 3	Steve Gunnell	https://asdflkj.net/COREWAR/X/HILL32/octopt1-xcac.red	81d61aae49479941d73a2e13e5b826e1a8f62ebf4c5da0cc093b276c948ee449
+x/oneshotbomber.red	large	1 shot bomber	P._V._K.	https://asdflkj.net/COREWAR/X/HILL32/oneshotbomber.red	156968e1698450cbe41886767a2d952e38e65da13105d310ff5745f331e36bfa
+x/pendulumx.red	large	Pendulum X	John Metcalf	https://asdflkj.net/COREWAR/X/HILL32/pendulumx.red	5fb1e38f953d09b45b518833554c5b13ff3597dd78b935b03bc8990f04e18142
+x/pretopt-hdau.red	large	Giant Pretzel 31	Steve Gunnell	https://asdflkj.net/COREWAR/X/HILL32/pretopt-hdau.red	318bffbc46560e42b814658ed30ef611e689e03b3c3e535d7dc4b4a6b9ed67ae
+x/protekshun.red	large	Protekshun	inversed	https://asdflkj.net/COREWAR/X/HILL32/protekshun.red	70249df3731669dc90036ba0b177248c438263de3bcf78459c96305939a76f8e
+x/qimp.red	large	QIMP	Franz	https://asdflkj.net/COREWAR/X/HILL32/qimp.red	634abb0326e8c246d4dbf411db1f833d14fdcfb9c5b7dc9e5cc9a97d99082f1d
+x/quincy.red	large	Quincy	Philip Thorne	https://asdflkj.net/COREWAR/X/HILL32/quincy.red	25256e1f561ada86d53d9747062c1f516251c667f01a5c2add29cd9ffb113322
+x/reamopt4-naac.red	large	REAMer DX 52	Steve Gunnell	https://asdflkj.net/COREWAR/X/HILL32/reamopt4-naac.red	891e92f27087aa8a4ca1ca005e1f52dcf264f0cc45679a25316410bf29edac09
+x/reamopt4-pgad.red	large	REAMer DX 94	Steve Gunnell	https://asdflkj.net/COREWAR/X/HILL32/reamopt4-pgad.red	34f0061741ea38ff09ac5763ccfd897ca49973fd45aa1a17b080d00845d64dff
+x/request55440.red	large	Request-55440	Brant D. Thomsen	https://asdflkj.net/COREWAR/X/HILL32/request55440.red	8ded8882d0d1dcfd2d9bc2d83bd508ccc3e62da0516d3628e6f35aaa9ca6a645
+x/reverseeng.red	large	Reverse Engineering	Michal Janeczek	https://asdflkj.net/COREWAR/X/HILL32/reverseeng.red	59eaad57bf4eb3881fa2f3e7d9ed9408baf2787a1fa3ce969d44b12c9142292f
+x/riff.red	large	Riff	Steven Morrell	https://asdflkj.net/COREWAR/X/HILL32/riff.red	8435d15369ad3b20232d1844ae7786695801b470fae9f682d165695c3dc6aed3
+x/rock.red	large	rock	James Layland	https://asdflkj.net/COREWAR/X/HILL32/rock.red	7521d585eada9360f251f39ff6d55c4600e645544448ae23123a3354deb457ca
+x/rosebudx.red	large	Rosebud	Beppe	https://asdflkj.net/COREWAR/X/HILL32/rosebudx.red	3016006c65a1ae5bcd1bcaa2c12435dd0d7f1a95c88b29c3af1f85609e2bdd9d
+x/rr103000_v1_17.red	large	redrace (10/30/00) v1_17	Dave Hillis	https://asdflkj.net/COREWAR/X/HILL32/rr103000_v1_17.red	4f521d65803cba0b0f5c82484dae8c655a7085a8fac63a7f3cd96b8c5de7d3d8
+x/rrb100900_h1_1.red	large	RedRace B (10/09/00) h1_1	Dave Hillis	https://asdflkj.net/COREWAR/X/HILL32/rrb100900_h1_1.red	304d2d1587854f39b46b27b636b2e871316f8efab6c6ace4171782fff9148be6
+x/rrb101100_h1_8.red	large	RedRace B (10/11/00) h1_8	Dave Hillis	https://asdflkj.net/COREWAR/X/HILL32/rrb101100_h1_8.red	9765f4058384fd8555a357e6e7fb4b4e956e80bcd9283d4fefdcbeb2b258b77e
+x/rrb101200_h1_6.red	large	RedRace B (10/12/00) h1_6	Dave Hillis	https://asdflkj.net/COREWAR/X/HILL32/rrb101200_h1_6.red	85f44676ea20d26a009b1cdf5a771d581c8e003aec2dc91d965dc8bc00d46559
+x/rrb101200_h1_8.red	large	RedRace B (10/12/00) h1_8	Dave Hillis	https://asdflkj.net/COREWAR/X/HILL32/rrb101200_h1_8.red	1f06521258e2e927b058df5346b408e3e5182f737e3ecc4f200c490b78f47f28
+x/rrb101500_h1_8.red	large	RedRace B (10/15/00) h1_8	Dave Hillis	https://asdflkj.net/COREWAR/X/HILL32/rrb101500_h1_8.red	5d0aad032a7fc533d3e90b444b8bcf52f85f5271be52255283ea681ddb93d22c
+x/scanalyzer3a.red	large	Scanalyzer-V.3a	Jay Han	https://asdflkj.net/COREWAR/X/HILL32/scanalyzer3a.red	3e4815510e5dc784f87c8f967e750a6bf5f943dea451466950c2c274c76fa611
+x/scanalyzerw.red	large	Scanalyzer-W	Jay Han	https://asdflkj.net/COREWAR/X/HILL32/scanalyzerw.red	037d92b4d317e261aee93b0b915ad0a777e700c62239f92cfd4ba857b1aa87b4
+x/scopt1-tsab.red	large	Scythe A 38	Steve Gunnell	https://asdflkj.net/COREWAR/X/HILL32/scopt1-tsab.red	32b5208db37a8a02afd19218fab9658acb2bc1d845ec7ae2f43f981e1560b348
+x/scopt3-yfaa.red	large	Scythe CX 7	Steve Gunnell	https://asdflkj.net/COREWAR/X/HILL32/scopt3-yfaa.red	5cf3b306b2b9b23c3f0de199ae877aee4e9903ace25d4dd700b02cef52af5188
+x/seti4x.red	large	S.E.T.I. 4-X	JKW	https://asdflkj.net/COREWAR/X/HILL32/seti4x.red	68267e1239a6bed727ff84f61952a5ab16c3900a578663557c7ff340c799164a
+x/simplicityX.red	large	Simplicity	John Metcalf	https://asdflkj.net/COREWAR/X/HILL32/simplicityX.red	051536c0707fa1ec9c715583c8d8168b0bddc98dcd69c919063100c390ddeaca
+x/snowstorm.red	large	Snowstorm	John Metcalf	https://asdflkj.net/COREWAR/X/HILL32/snowstorm.red	7e42b018e848e9f06fd9cf4e399804fc46b7e0fa99b76dd5cf3e9b667ced1e3d
+x/solox.red	large	Solo X	Roy van Rijn	https://asdflkj.net/COREWAR/X/HILL32/solox.red	261fdcbd0403223db72918f226dd391b3a87a13407e002f823087fa35abd9806
+x/splash1.red	large	Splash 1	Jay Han	https://asdflkj.net/COREWAR/X/HILL32/splash1.red	1e416c53a0856f3072071ea5ce24542c21ff858104d6373630cefa64ea450afe
+x/spraynwipe.red	large	Spray 'n Wipe	Steve Gunnell	https://asdflkj.net/COREWAR/X/HILL32/spraynwipe.red	1ed82b8c174c5070ef095c24e1c09128065369a0d2ef151cb0f0b195dd082d0d
+x/sprnwipe-liab.red	large	Spray 'n Wipe X 59	Steve Gunnell	https://asdflkj.net/COREWAR/X/HILL32/sprnwipe-liab.red	70900c95f43ffdd526ae0ce873173eb7751afaa19cc7e76007ac03610cb816e7
+x/spxopt2-waan.red	large	Spray 'n Wipe Economy size 36	Steve Gunnell	https://asdflkj.net/COREWAR/X/HILL32/spxopt2-waan.red	06379d4f61ed0409d67d1985a66dc83dd4507d6117ef823c5de3d6c0a719aa49
+x/stimp2.red	large	Stimp 2	Jay Han	https://asdflkj.net/COREWAR/X/HILL32/stimp2.red	84868d46c4914f33d15db6529ae21e54fcf28d203e80bb9cc02a3db1ba35fe8e
+x/stolen-68-37.red	large	Hi Perf Test A 22	Steve Gunnell	https://asdflkj.net/COREWAR/X/HILL32/stolen-68-37.red	764b996f7a9bfbf588590f206a56fde3dc77e0628e0766818f93fff967430efe
+x/stolen1-jvaf.red	large	Stolen DX 92	Steve Gunnell	https://asdflkj.net/COREWAR/X/HILL32/stolen1-jvaf.red	0af79d6316e0f3683fe1d2ed949efcc82e8c024608c0079454cd8bbfd50da630
+x/strmopt1-xear.red	large	Durendal AX 140	Steve Gunnell	https://asdflkj.net/COREWAR/X/HILL32/strmopt1-xear.red	815e14fa55253c6169f1faacff5c017e902dcba1fb58a8295d3ae19a304e6d53
+x/sunburst33.red	large	Sunburst 33	Jay Han	https://asdflkj.net/COREWAR/X/HILL32/sunburst33.red	91601c091c8a658692bef62fbad5dab9cdfd76bfce8b80624b95592efab5ba0c
+x/superclone22.red	large	Super clone 2.2	Compudemon	https://asdflkj.net/COREWAR/X/HILL32/superclone22.red	026fb920f3fa8f73bf637beb45905f8f01138eb2e4f88ef36e38ff27f17c1a96
+x/sweepc.red	large	Sweep-C	Jay Han	https://asdflkj.net/COREWAR/X/HILL32/sweepc.red	3322757352d4018b0048e257713189ee5b0787b3cf49a66d82294042dea1a325
+x/szczur.red	large	Szczur	Arek Paterek	https://asdflkj.net/COREWAR/X/HILL32/szczur.red	8df8491c7588bf2e887d86d0f8ade7bf1f0ee60c7602cf986ce59be2f786b200
+x/tiberiusNQ.red	multi	Tiberius NQ	Franz	https://asdflkj.net/COREWAR/X/HILL32/tiberiusNQ.red	fc928c2a91fbb36fbf7017d153c634f138bbdce5fb85933769161600e6b149bb
+x/tie.red	large	Tie	Ilmari Karonen	https://asdflkj.net/COREWAR/X/HILL32/tie.red	24cc9c6c7da68b22e683e897a9f7dcdb3cdfedb365272e484dcf42a5c64f1cce
+x/tottiatwae.red	large	TottiatwaE	John K W	https://asdflkj.net/COREWAR/X/HILL32/tottiatwae.red	911c27111ee199b82f3cb91bf5fab73c5c8c94441bac430b17185e8407b4844a
+x/tsunamiv01.red	large	Tsunami v0.1	Ian Oversby	https://asdflkj.net/COREWAR/X/HILL32/tsunamiv01.red	972e58a720a0116f87f245a33e88ac4c74aa47ad0e1e877fdc55a3ca7543bb02
+x/v1_221.red	large	v1_221	Dave Hillis	https://asdflkj.net/COREWAR/X/HILL32/v1_221.red	2cc48ce45fa5a73abc66e905de31c76afc972fb784603df46cf6efdf268f55ff
+x/v1_40.red	large	v1_40	Dave Hillis	https://asdflkj.net/COREWAR/X/HILL32/v1_40.red	453981b6b020a67cd0645ddead09a7b44af20bb50fc29d11c74183110d6c986e
+x/v5_215.red	large	v5_215	Dave Hillis	https://asdflkj.net/COREWAR/X/HILL32/v5_215.red	7ad3361b00e0008ba067dd3dfb7b2fbbf08bcc7300645a7dec1b289b493a64cf
+x/v6_218.red	large	v6_218	Dave Hillis	https://asdflkj.net/COREWAR/X/HILL32/v6_218.red	2d8005764472e211241b56ded3676435c7402e46dff557b7861d326dcfd948a2
+x/vanity2x.red	large	Vanity IIx	Stefan Strack	https://asdflkj.net/COREWAR/X/HILL32/vanity2x.red	53b1931ee02a53ab611694ef1c4001d362eea5b1e998497c3b04e56de5ffbef9
+x/variationd1.red	large	Variation D-1	Jay Han	https://asdflkj.net/COREWAR/X/HILL32/variationd1.red	9b56440d849b1526f571989132261200d45120f379e619848da84b5776a1a9ad
+x/variationm1.red	large	Variation M-1	Jay Han	https://asdflkj.net/COREWAR/X/HILL32/variationm1.red	418e4d206489375544348dbc898fb5d09c1f1985522761295207b42953752490
+x/voidrunner.red	large	Void Runner	John Metcalf	https://asdflkj.net/COREWAR/X/HILL32/voidrunner.red	8a3af9f27eae47fc0eaf76b4fb5a0af352d5935649e8d9057938dd11ba108729
+x/voodoo.red	large	Voodoo	Jeremy Chin	https://asdflkj.net/COREWAR/X/HILL32/voodoo.red	185d42d80b3d953a4e73272d7e93330e84a591f9f0ed2bae753843f59278d5e7
+x/xd100.red	large	xd100 test	David Houston	https://asdflkj.net/COREWAR/X/HILL32/xd100.red	4b2f84fdd4170da5a280aecf011a64322ef45513232cb5ae36b122f604cc31c9
