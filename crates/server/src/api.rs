@@ -152,8 +152,20 @@ async fn health(State(app): Shared) -> Answer<serde_json::Value> {
     Ok(Json(serde_json::json!({ "status": "ok" })))
 }
 
-async fn front_page(State(app): Shared) -> Result<Response, Error> {
-    Ok(website(read(app, |tx| Ok(page::front(tx)?)).await?))
+/// The fight a link to the front page leads to.
+#[derive(Deserialize)]
+struct Watching {
+    watch: Option<String>,
+}
+
+async fn front_page(
+    State(app): Shared,
+    query: Result<Query<Watching>, QueryRejection>,
+) -> Result<Response, Error> {
+    // An address that makes no sense still leads to the front page.
+    let watch = query.ok().and_then(|Query(asked)| asked.watch);
+    let page = read(app, move |tx| Ok(page::front(tx, watch.as_deref())?)).await?;
+    Ok(website(page))
 }
 
 async fn weekly_page(app: Shared) -> Result<Response, Error> {

@@ -1,4 +1,5 @@
 use segfight_core::Record;
+use segfight_core::film::thousands;
 use serde_json::json;
 
 use super::*;
@@ -140,6 +141,9 @@ fn hiding_a_warrior() {
     let matches = world.read(&format!("/v1/warriors/{other}/matches?limit=100"));
     assert!(!matches.to_string().contains("Rude"));
     assert!(!world.get("/").text.contains("Rude"));
+    let link = world.get(&format!("/?watch={found}"));
+    assert_eq!(link.status, 200);
+    assert!(!link.text.contains("Rude"));
     assert_eq!(world.me(&token).json["warriors"][0]["hidden"], true);
 
     world.admin(&["show-warrior", &rude.to_string()]).unwrap();
@@ -186,10 +190,53 @@ fn hiding_a_name_and_blocking() {
 }
 
 #[test]
+fn a_link_to_a_fight_says_who_fights() {
+    const PICTURE: &str = r#"<meta name="twitter:card" content="summary_large_image">"#;
+    let world = world();
+    world.enter(&world.test_account("Anna"), "classic", "Dud", DUD);
+    let wait = world.enter(&world.test_account("Bob"), "classic", "Wait", LOOP);
+    world.played("classic");
+    let id = world.read(&format!("/v1/warriors/{wait}/matches"))["matches"][0]["id"].clone();
+    let record: Record = serde_json::from_value(world.read(&format!("/v1/matches/{id}"))).unwrap();
+    let (a, b) = (&record.fighters[0].name, &record.fighters[1].name);
+    let page = world.get(&format!("/?watch={id}&from=classic")).text;
+    let title = format!(r#"<meta property="og:title" content="{a} against {b}">"#);
+    assert!(page.contains(&title));
+    let turns = thousands(record.outcome.turns);
+    assert!(page.contains(&format!("{a} and {b} share one memory for {turns} turn")));
+    assert!(page.contains(PICTURE));
+    assert!(world.get("/ladder/classic").text.contains(PICTURE));
+
+    let page = world.get("/?watch=opening").text;
+    assert!(page.contains(r#"content="Tax Audit against Carpet Layer""#));
+    assert!(page.contains(
+        "Tax Audit and Carpet Layer share one memory for 56,176 turns. Watch the fight."
+    ));
+
+    for path in [
+        "/",
+        "/?watch=nonsense",
+        "/?watch=-1",
+        "/?watch=99999999999999999999",
+        "/?watch=1&watch=2",
+    ] {
+        let page = world.get(path);
+        assert_eq!(page.status, 200, "{path}");
+        let plain = r#"<meta property="og:title" content="Segfight">"#;
+        assert!(page.text.contains(plain), "{path}");
+    }
+}
+
+#[test]
 fn the_website_escapes_everything() {
     let world = world();
     let token = world.test_account("<i>&\"'");
-    world.enter(&token, "classic", "<script>alert(1)</script>", LOOP);
+    let rude = world.enter(&token, "classic", "<script>alert(1)</script>", LOOP);
+    world.played("classic");
+    let found = world.read(&format!("/v1/warriors/{rude}/matches"))["matches"][0]["id"].clone();
+    let link = world.get(&format!("/?watch={found}")).text;
+    assert!(link.contains("&lt;script&gt;alert(1)&lt;/script&gt;"));
+    assert!(!link.contains("<script>alert"));
     let page = world.get("/ladder/classic");
     assert_eq!(page.status, 200);
     assert!(page.text.contains("&lt;script&gt;alert(1)&lt;/script&gt;"));

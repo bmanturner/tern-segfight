@@ -49,10 +49,14 @@ static VERSION: LazyLock<String> = LazyLock::new(|| {
     format!("{hash:016x}")
 });
 
-pub fn front(conn: &Connection) -> rusqlite::Result<String> {
+/// The front page. `watch` is the fight its address asks for: a match's number, or `opening`.
+pub fn front(conn: &Connection, watch: Option<&str>) -> rusqlite::Result<String> {
+    let (card_title, card_words) = card(conn, watch)?;
     let open = seasons::open(conn)?;
     let week = open.iter().find(|season| season.ladder == "weekly");
     Ok(fill(FRONT, |name| match name {
+        "card_title" => card_title.clone(),
+        "card_words" => card_words.clone(),
         "week" => escape(week.map_or("", |season| &season.rules.name)),
         "week_line" => week.map_or_else(String::new, |season| {
             format!("This week: {}.", escape(&season.rules.name))
@@ -62,6 +66,50 @@ pub fn front(conn: &Connection) -> rusqlite::Result<String> {
         "skyline" => skyline(week.map(|season| season.rules.id.as_str())),
         _ => unreachable!("the template asks for {name}"),
     }))
+}
+
+/// What a link to the page says of itself: of the fight it leads to, or of the game.
+fn card(conn: &Connection, watch: Option<&str>) -> rusqlite::Result<(String, String)> {
+    let stored;
+    let record = match watch {
+        Some("opening") => Some(&*OPENING),
+        Some(text) => {
+            stored = match text.parse() {
+                Ok(id) => views::record(conn, id)?,
+                Err(_) => None,
+            };
+            stored.as_ref()
+        }
+        None => None,
+    };
+    Ok(record.and_then(card_of).unwrap_or_else(|| {
+        (
+            String::from("Segfight"),
+            String::from("Two programs move into one memory. One moves out. Core War for Tern."),
+        )
+    }))
+}
+
+/// The card of one fight. Nothing for a record with fewer than two warriors.
+fn card_of(record: &Record) -> Option<(String, String)> {
+    let (title, who) = match record.fighters.as_slice() {
+        [a, b] => {
+            let (a, b) = (escape(&a.name), escape(&b.name));
+            (format!("{a} against {b}"), format!("{a} and {b}"))
+        }
+        [a, rest @ ..] if rest.len() >= 2 => (
+            format!("{} against {} others", escape(&a.name), rest.len()),
+            format!("{} warriors", record.fighters.len()),
+        ),
+        _ => return None,
+    };
+    let turns = record.outcome.turns;
+    let unit = if turns == 1 { "turn" } else { "turns" };
+    let turns = thousands(turns);
+    Some((
+        title,
+        format!("{who} share one memory for {turns} {unit}. Watch the fight."),
+    ))
 }
 
 /// The page of one ladder, or nothing when there is no such ladder.
