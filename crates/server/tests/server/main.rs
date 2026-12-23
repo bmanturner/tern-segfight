@@ -143,7 +143,8 @@ impl World {
         *answer.version_mut() = ureq::http::Version::HTTP_11;
         let mut answer = agent.run(answer).unwrap();
         let headers = answer.headers().clone();
-        let text = answer.body_mut().read_to_string().unwrap();
+        let body = answer.body_mut().read_to_vec().unwrap();
+        let text = String::from_utf8_lossy(&body).into_owned();
         let is_json = headers["content-type"] == "application/json";
         let json = if is_json {
             serde_json::from_str(&text).unwrap()

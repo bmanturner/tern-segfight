@@ -185,7 +185,7 @@ pub fn warrior(conn: &Connection, id: i64) -> rusqlite::Result<Option<WarriorInf
 
 #[derive(Serialize)]
 pub struct MatchInfo {
-    id: i64,
+    pub id: i64,
     played_at: i64,
     turns: u32,
     result: &'static str,

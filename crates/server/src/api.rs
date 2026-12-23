@@ -14,6 +14,7 @@ use axum::routing::{delete, get, post};
 use axum::{Json, Router};
 use rusqlite::Transaction;
 use segfight_core::Record;
+use segfight_core::film::Film;
 use serde::de::DeserializeOwned;
 use serde::{Deserialize, Serialize};
 
@@ -31,6 +32,7 @@ const MAX_BODY: usize = 128 * 1024;
 /// Longer than GitHub may take for the three requests at the end of a sign-in.
 const REQUEST_TIME: Duration = Duration::from_secs(20);
 const PUBLIC: HeaderValue = HeaderValue::from_static("public, max-age=5");
+const KEPT: HeaderValue = HeaderValue::from_static("public, max-age=3600");
 const PRIVATE: HeaderValue = HeaderValue::from_static("no-store");
 
 type Shared = State<Arc<App>>;
@@ -39,12 +41,38 @@ type Answer<T> = Result<Json<T>, Error>;
 pub fn router(app: Arc<App>) -> Router {
     let public = Router::new()
         .route("/", get(front_page))
-        .route("/style.css", get(style))
+        .route(
+            "/style.css",
+            get(|| async { file("text/css; charset=utf-8", page::STYLE.as_bytes()) }),
+        )
+        .route(
+            "/city.js",
+            get(|| async { file("text/javascript; charset=utf-8", page::SCRIPT.as_bytes()) }),
+        )
+        .route(
+            "/anybody.woff2",
+            get(|| async { file("font/woff2", page::LETTERING) }),
+        )
+        .route(
+            "/martian-mono.woff2",
+            get(|| async { file("font/woff2", page::MONO) }),
+        )
+        .route(
+            "/city.jpg",
+            get(|| async { file("image/jpeg", page::STILL) }),
+        )
+        .route(
+            "/card.jpg",
+            get(|| async { file("image/jpeg", page::CARD) }),
+        )
+        .route("/opening", get(|| async { Json(&*page::OPENING) }))
+        .route("/opening/film", get(opening_film))
         .route("/v1/ladders", get(ladders))
         .route("/v1/seasons/{id}/standings", get(standings))
         .route("/v1/warriors/{id}", get(warrior))
         .route("/v1/warriors/{id}/matches", get(matches))
         .route("/v1/matches/{id}", get(record))
+        .route("/v1/matches/{id}/film", get(film))
         .layer(middleware::from_fn(cache));
     Router::new()
         .merge(public)
@@ -69,11 +97,14 @@ pub fn router(app: Arc<App>) -> Router {
         .with_state(app)
 }
 
-/// Lets good answers to public reads be reused for a few seconds.
+/// Lets good answers to public reads be reused for a few seconds, unless they say otherwise.
 async fn cache(request: Request, next: Next) -> Response {
     let mut response = next.run(request).await;
     if response.status().is_success() {
-        response.headers_mut().insert(header::CACHE_CONTROL, PUBLIC);
+        response
+            .headers_mut()
+            .entry(header::CACHE_CONTROL)
+            .or_insert(PUBLIC);
     }
     response
 }
@@ -125,7 +156,8 @@ async fn front_page(State(app): Shared) -> Result<Response, Error> {
         (header::CONTENT_TYPE, "text/html; charset=utf-8"),
         (
             header::CONTENT_SECURITY_POLICY,
-            "default-src 'none'; style-src 'self'; base-uri 'none'; form-action 'none'; \
+            "default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; \
+             img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; \
              frame-ancestors 'none'",
         ),
         (header::REFERRER_POLICY, "no-referrer"),
@@ -133,11 +165,18 @@ async fn front_page(State(app): Shared) -> Result<Response, Error> {
     Ok((headers, html).into_response())
 }
 
-async fn style() -> impl IntoResponse {
-    (
-        [(header::CONTENT_TYPE, "text/css; charset=utf-8")],
-        page::STYLE,
-    )
+/// A file of the website. The page asks for a new address when one that matters has changed.
+fn file(kind: &'static str, body: &'static [u8]) -> impl IntoResponse {
+    let headers = [
+        (header::CONTENT_TYPE, HeaderValue::from_static(kind)),
+        (header::CACHE_CONTROL, KEPT),
+    ];
+    (headers, body)
+}
+
+async fn opening_film() -> Result<Response, Error> {
+    let film = blocking(|| Ok(&*page::OPENING_FILM)).await?;
+    Ok(([(header::CACHE_CONTROL, KEPT)], Json(film)).into_response())
 }
 
 async fn ladders(State(app): Shared) -> Answer<Ladders> {
@@ -237,6 +276,13 @@ async fn record(State(app): Shared, id: Result<Path<i64>, PathRejection>) -> Ans
     read(app, move |tx| views::record(tx, id)?.ok_or_else(missing))
         .await
         .map(Json)
+}
+
+/// A match ready to be watched, for the website. It never changes, so it may be kept.
+async fn film(State(app): Shared, id: Result<Path<i64>, PathRejection>) -> Result<Response, Error> {
+    let Json(record) = record(State(app), id).await?;
+    let film = blocking(move || Film::of(&record).map_err(|_| Error::internal())).await?;
+    Ok(([(header::CACHE_CONTROL, KEPT)], Json(film)).into_response())
 }
 
 /// Where a request comes from, as far as limits are concerned.

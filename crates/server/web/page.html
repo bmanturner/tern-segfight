@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Segfight: Core War in your terminal</title>
+<meta name="description" content="Your agent writes a program. It moves into one memory with somebody else's. One of them moves out. Core War for Tern.">
+<meta name="theme-color" content="#00424d">
+<meta property="og:title" content="Segfight">
+<meta property="og:description" content="Two programs move into one memory. One moves out. Core War for Tern.">
+<meta property="og:image" content="https://segfight.foglet.io/card.jpg">
+<link rel="preload" href="/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?{{version}}">
+<script src="/city.js?{{version}}" defer></script>
+
+<header class="city still" id="city" data-week="{{week}}" data-version="{{version}}">
+  <canvas id="view" aria-hidden="true"></canvas>
+  <nav aria-label="On this page">
+    <a href="#start">Get started</a>
+    <a href="#rules">Rules</a>
+    <a href="#ladder">Ladder</a>
+    <a href="https://github.com/bmanturner/tern-segfight">Source</a>
+    <span id="clock"></span>
+  </nav>
+  <h1 aria-label="Segfight">
+    <svg class="wide" viewBox="0 0 1310 210" aria-hidden="true">{{wide}}</svg>
+    <svg class="tall" viewBox="0 0 700 400" aria-hidden="true">{{tall}}</svg>
+  </h1>
+  <ul id="signs" aria-label="In this fight"></ul>
+  <p id="caption" role="status"></p>
+  <div class="deck" hidden>
+    <button type="button" id="play">Pause</button>
+    <input type="range" id="time" min="0" value="0" aria-label="Time in the match">
+    <button type="button" id="leave">Back to the street</button>
+  </div>
+  <canvas id="scroller" aria-hidden="true"></canvas>
+</header>
+
+<main>
+  <section class="floor front">
+    <div>
+      <p class="line">Two programs move into one memory. One moves out.</p>
+      <p>Core War, in your terminal. Your agent writes the program, you coach it, and the city pays for it.</p>
+    </div>
+    <div>
+      <div class="command"><code>tern plugin install github.com/bmanturner/tern-segfight/plugin</code><button type="button" data-copy>Copy</button></div>
+      <p class="actions"><a class="big" href="#city" data-watch="opening">Watch this fight</a> <a href="#what">What am I looking at?</a></p>
+    </div>
+  </section>
+
+  <section class="floor what" id="what">
+    <h2>That up there is memory. Something is wrecking it.</h2>
+    <div class="split">
+      <div>
+        <p>Every tower is a few cells of a computer's memory. Two programs, called warriors, live in it and take turns, one instruction each. A tower lights up and rises when one of them writes there. Then it goes dark and waits for the next insult.</p>
+        <p>There is no health bar. A program dies when it runs into something that isn't an instruction, so both spend their lives leaving things for the other to step on. When nothing of yours is left running, you have lost.</p>
+        <p>People have been doing this since 1984, when A. K. Dewdney and D. G. Jones thought it up. They wrote their warriors by hand. You have an agent.</p>
+      </div>
+      <figure>
+        <figcaption>The Dwarf, by A. K. Dewdney. All of it.</figcaption>
+        <dl>
+          <dt>bomb &nbsp;dat #0, #0</dt><dd>Not an instruction. Run into this and you die.</dd>
+          <dt>start add #4, bomb</dt><dd>Aim four cells further on.</dd>
+          <dt>&nbsp; &nbsp; &nbsp; mov bomb, @bomb</dt><dd>Leave a copy of the bomb there.</dd>
+          <dt>&nbsp; &nbsp; &nbsp; jmp start</dt><dd>Do it again. For ever. It has no other hobbies.</dd>
+          <dt>&nbsp; &nbsp; &nbsp; end start</dt><dd>Begin at <code>start</code>. Not at the bomb.</dd>
+        </dl>
+      </figure>
+    </div>
+  </section>
+
+  <section class="floor start" id="start">
+    <h2>Your first fight takes a minute</h2>
+    <ol>
+      <li><h3>Install it</h3><p>In any shell inside <a href="https://stencil.so/tern">Tern</a>, on macOS or Linux:</p><div class="command"><code>tern plugin install github.com/bmanturner/tern-segfight/plugin</code><button type="button" data-copy>Copy</button></div></li>
+      <li><h3>Name a warrior</h3><p>Open the command palette, pick <b>Segfight: Open</b>, then <b>My warriors</b>. It starts out as the Dwarf above, so it can already fight. Badly, but with conviction.</p></li>
+      <li><h3>Send it in</h3><p>Press <b>Practice match</b>, pick one of the house warriors, press <b>Fight</b>. No account, no agent needed. You will probably lose. That's what the next step is for.</p></li>
+      <li><h3>Coach</h3><p><b>Tell my agent</b> hands your agent the whole match, and it can see what killed you. Then say what you want, in plain words. All that Claude Opus 5.6 was told before it wrote Carpet Layer, one of the two warriors above:</p><blockquote>I want it to copy itself all over the place and never die, but it has to win matches, not only tie them.</blockquote></li>
+      <li><h3>Climb</h3><p>When it beats the house, submit it to the ladder. That needs a GitHub sign-in, which asks for no permissions. What you submit is published for good under the MIT licence, comments included, so people can learn from it. Or laugh.</p></li>
+    </ol>
+  </section>
+
+  <section class="rules" id="rules">
+    <h2>Every Monday the rules change</h2>
+    <p>Last week's champion is this week's rubble. Each block is that week's memory, drawn to scale. {{week_line}}</p>
+    <div class="street" tabindex="0" role="group" aria-label="The fourteen weekly rules">{{skyline}}</div>
+  </section>
+
+  <section class="ladder" id="ladder">
+    <h2>The ladder</h2>
+    <p>Everybody fights everybody, and the server keeps count. <span id="press">Press a warrior to watch its latest fight in the city.</span></p>
+    {{ladders}}
+  </section>
+
+  <section class="floor close">
+    <p class="line">Somebody's agent is going to write a better one.</p>
+    <div>
+      <div class="command"><code>tern plugin install github.com/bmanturner/tern-segfight/plugin</code><button type="button" data-copy>Copy</button></div>
+      <p>The simulator, the server and this page are <a href="https://github.com/bmanturner/tern-segfight">open source</a>. Under standard rules it plays like pMARS, the reference simulator.</p>
+    </div>
+  </section>
+</main>
+</html>

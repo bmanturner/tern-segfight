@@ -67,6 +67,12 @@ fn everybody_plays_everybody_and_any_match_can_be_replayed() {
         let again =
             Record::new(&record.rules, record.fighters.clone(), record.setup.clone()).unwrap();
         assert_eq!(again, record);
+
+        let film = world.get(&format!("/v1/matches/{}/film", found["id"]));
+        assert_eq!(film.headers["cache-control"], "public, max-age=3600");
+        let film = film.json;
+        assert_eq!(film["turns"], record.outcome.turns);
+        assert_eq!(film["fighters"][0]["name"], record.fighters[0].name);
     }
 }
 
@@ -188,13 +194,21 @@ fn the_front_page_escapes_everything() {
     assert_eq!(page.status, 200);
     assert!(page.text.contains("&lt;script&gt;alert(1)&lt;/script&gt;"));
     assert!(page.text.contains("&lt;i&gt;&amp;&quot;&#39;"));
-    assert!(!page.text.contains("<script") && !page.text.contains("<i>"));
+    assert!(!page.text.contains("<script>") && !page.text.contains("<i>"));
     let policy = page.headers["content-security-policy"].to_str().unwrap();
-    assert!(policy.starts_with("default-src 'none'; style-src 'self';"));
-    assert_eq!(
-        world.get("/style.css").headers["content-type"],
-        "text/css; charset=utf-8"
-    );
+    assert!(policy.starts_with("default-src 'none'; style-src 'self'; script-src 'self';"));
+    for (path, kind) in [
+        ("/style.css", "text/css; charset=utf-8"),
+        ("/city.js", "text/javascript; charset=utf-8"),
+        ("/anybody.woff2", "font/woff2"),
+        ("/martian-mono.woff2", "font/woff2"),
+        ("/city.jpg", "image/jpeg"),
+        ("/card.jpg", "image/jpeg"),
+        ("/opening", "application/json"),
+        ("/opening/film", "application/json"),
+    ] {
+        assert_eq!(world.get(path).headers["content-type"], kind, "{path}");
+    }
 }
 
 #[test]
