@@ -83,7 +83,7 @@ fn prepare(conn: &mut Connection, settings: &Settings, now: i64) -> Result<(), S
         )
         .map_err(broken)?;
     }
-    seasons::start(conn, now).map_err(broken)
+    seasons::start(conn, settings.house, now).map_err(broken)
 }
 
 impl Server {
@@ -100,10 +100,11 @@ impl Server {
             .block_on(TcpListener::bind(settings.listen))
             .map_err(cannot_listen)?;
         let address = listener.local_addr().map_err(cannot_listen)?;
-        let scheduler = scheduler::Running::start(settings.db.clone(), clock.clone())
-            .map_err(|error| format!("cannot start the scheduler: {error}"))?;
+        let scheduler =
+            scheduler::Running::start(settings.db.clone(), clock.clone(), settings.house)
+                .map_err(|error| format!("cannot start the scheduler: {error}"))?;
         let app = Arc::new(App {
-            db: Db::new(conn, clock.clone()),
+            db: Db::new(conn, clock.clone(), settings.house),
             clock,
             github: GitHub::new(settings.github_url.clone(), settings.github_api_url.clone()),
             flows: Flows::new(),

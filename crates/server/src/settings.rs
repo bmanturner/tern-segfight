@@ -10,6 +10,9 @@ pub enum SignIn {
     Limited(Vec<i64>),
 }
 
+/// Sources of house warriors.
+pub type House = &'static [&'static str];
+
 /// What the environment says. It has no `Debug` on purpose, since it holds the secret.
 #[derive(Clone)]
 pub struct Settings {
@@ -21,6 +24,8 @@ pub struct Settings {
     pub sign_in: SignIn,
     /// Every request comes through Fly's proxy, so `Fly-Client-IP` can be believed.
     pub behind_fly: bool,
+    /// Not from the environment; tests bring their own.
+    pub house: House,
 }
 
 impl Settings {
@@ -44,6 +49,7 @@ impl Settings {
                 Some("true") => true,
                 Some(_) => return Err("SEGFIGHT_BEHIND_FLY must be true or false".into()),
             },
+            house: segfight_core::house::SOURCES,
         })
     }
 }

@@ -9,13 +9,13 @@ mod weeks;
 
 use std::net::SocketAddr;
 use std::path::PathBuf;
-use std::process::Command;
 use std::sync::atomic::{AtomicU32, Ordering};
 use std::thread;
 use std::time::{Duration, Instant};
 
 use rusqlite::{Connection, OpenFlags};
 use segfight_server::Server;
+use segfight_server::admin::Place;
 use segfight_server::clock::Clock;
 use segfight_server::settings::{Settings, SignIn};
 use serde_json::{Value, json};
@@ -28,6 +28,14 @@ pub const DAY: i64 = 24 * 60 * 60;
 /// Wednesday 2026-12-23 12:00 UTC.
 pub const WEDNESDAY: i64 = 1_798_027_200;
 pub const MONDAY: i64 = 1_798_416_000;
+
+/// House warriors whose matches are short: two that stop by themselves after a while, and one that
+/// does not.
+const HOUSE: &[&str] = &[
+    ";name Walker\nmov 0, 1",
+    ";name Candle\ndjn 0, #200\ndat 0, 0",
+    ";name Match\ndjn 0, #20\ndat 0, 0",
+];
 
 /// Loses to anything that lives longer than a turn.
 pub const DUD: &str = "dat 0, 0";
@@ -59,6 +67,7 @@ pub fn world_at(now: i64) -> World {
         github_api_url: github.url.clone(),
         sign_in: SignIn::Limited((1..10).collect()),
         behind_fly: true,
+        house: HOUSE,
     };
     let mut world = World {
         dir,
@@ -233,27 +242,26 @@ impl World {
         })
     }
 
-    /// Runs an admin command as its own process.
+    /// Runs an admin command beside the server, with a connection of its own.
     pub fn admin(&self, args: &[&str]) -> Result<String, String> {
-        self.admin_with(args, "limited", SECRET)
+        self.admin_with(args, SignIn::Limited(Vec::new()), SECRET)
     }
 
-    pub fn admin_with(&self, args: &[&str], sign_in: &str, secret: &str) -> Result<String, String> {
-        let output = Command::new(env!("CARGO_BIN_EXE_segfight-server"))
-            .env_clear()
-            .env("SEGFIGHT_DB", &self.settings.db)
-            .env("SEGFIGHT_SECRET", secret)
-            .env("SEGFIGHT_SIGN_IN", sign_in)
-            .arg("admin")
-            .args(args)
-            .output()
-            .unwrap();
-        let text = |bytes| String::from_utf8(bytes).unwrap();
-        if output.status.success() {
-            Ok(text(output.stdout))
-        } else {
-            Err(text(output.stderr))
-        }
+    pub fn admin_with(
+        &self,
+        args: &[&str],
+        sign_in: SignIn,
+        secret: &str,
+    ) -> Result<String, String> {
+        let place = Place {
+            db: Ok(self.settings.db.clone()),
+            secret: Ok(secret.into()),
+            sign_in: Ok(sign_in),
+            house: HOUSE,
+        };
+        let mut out = Vec::new();
+        segfight_server::admin::run(args, &place, &mut out)?;
+        Ok(String::from_utf8(out).unwrap())
     }
 
     /// Looks into the database, behind the server's back.

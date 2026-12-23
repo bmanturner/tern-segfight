@@ -17,6 +17,7 @@ use segfight_core::{ENGINE_VERSION, Outcome, Setup, Warrior, assemble};
 use crate::clock::Clock;
 use crate::db;
 use crate::seasons::{self, Season};
+use crate::settings::House;
 use crate::sign_in;
 use crate::table::{Job, Standing, Table, random};
 
@@ -39,12 +40,12 @@ pub struct Running {
 }
 
 impl Running {
-    pub fn start(path: PathBuf, clock: Clock) -> std::io::Result<Running> {
+    pub fn start(path: PathBuf, clock: Clock, house: House) -> std::io::Result<Running> {
         let stop = Arc::new(AtomicBool::new(false));
         let told = stop.clone();
         let thread = thread::Builder::new()
             .name("scheduler".into())
-            .spawn(move || run(&path, &clock, &told))?;
+            .spawn(move || run(&path, &clock, house, &told))?;
         Ok(Running { stop, thread })
     }
 
@@ -56,12 +57,12 @@ impl Running {
     }
 }
 
-fn run(path: &Path, clock: &Clock, stop: &Arc<AtomicBool>) {
+fn run(path: &Path, clock: &Clock, house: House, stop: &Arc<AtomicBool>) {
     yield_to_requests();
     while !stop.load(Ordering::Relaxed) {
         // After any trouble it starts over from what the database says.
         let result = catch_unwind(AssertUnwindSafe(|| -> Result<(), String> {
-            let mut scheduler = Scheduler::open(path, clock.clone(), stop.clone())?;
+            let mut scheduler = Scheduler::open(path, clock.clone(), house, stop.clone())?;
             while !stop.load(Ordering::Relaxed) {
                 if !scheduler.step().map_err(|error| error.to_string())? {
                     thread::sleep(REST);
@@ -108,6 +109,7 @@ struct Play {
 pub struct Scheduler {
     conn: Connection,
     clock: Clock,
+    house: House,
     stop: Arc<AtomicBool>,
     /// SQLite's counter of changes by other connections, as of when `plays` was last checked.
     seen: Option<i64>,
@@ -119,7 +121,12 @@ pub struct Scheduler {
 }
 
 impl Scheduler {
-    pub fn open(path: &Path, clock: Clock, stop: Arc<AtomicBool>) -> Result<Scheduler, String> {
+    pub fn open(
+        path: &Path,
+        clock: Clock,
+        house: House,
+        stop: Arc<AtomicBool>,
+    ) -> Result<Scheduler, String> {
         let conn = db::open(path, false)?;
         // A match lost in a power cut is played again, so its transaction need not wait for the
         // disk.
@@ -128,6 +135,7 @@ impl Scheduler {
         Ok(Scheduler {
             conn,
             clock,
+            house,
             stop,
             seen: None,
             generation: None,
@@ -139,7 +147,7 @@ impl Scheduler {
     /// Does one small piece of work. Says whether there was any.
     pub fn step(&mut self) -> rusqlite::Result<bool> {
         let now = self.clock.now();
-        if seasons::change_week_if_due(&mut self.conn, now)? {
+        if seasons::change_week_if_due(&mut self.conn, self.house, now)? {
             self.seen = None;
         }
         if now >= self.tidied + TIDYING {
@@ -563,12 +571,11 @@ mod tests {
         conn: Connection,
     }
 
-    /// A database whose weekly ladder has these warriors, one player each, and no others.
+    /// A database whose weekly ladder has these warriors, one player each.
     fn world(sources: &[&str]) -> World {
         let dir = TempDir::new().unwrap();
         let mut conn = db::open(&dir.path().join("t.db"), true).unwrap();
-        seasons::start(&mut conn, NOW).unwrap();
-        conn.execute("UPDATE warriors SET active = 0", []).unwrap();
+        seasons::start(&mut conn, &[], NOW).unwrap();
         let world = World {
             dir,
             clock: Clock::set_to(NOW),
@@ -587,7 +594,7 @@ mod tests {
     impl World {
         fn scheduler(&self) -> Scheduler {
             let path = self.dir.path().join("t.db");
-            Scheduler::open(&path, self.clock.clone(), Arc::default()).unwrap()
+            Scheduler::open(&path, self.clock.clone(), &[], Arc::default()).unwrap()
         }
 
         fn enter(&self, player: i64, source: &str) -> i64 {
@@ -721,7 +728,7 @@ mod tests {
             .execute("UPDATE players SET blocked = 1 WHERE id = 2", [])
             .unwrap();
         finish(&mut scheduler);
-        seasons::start(&mut world.conn, world.clock.now()).unwrap();
+        seasons::start(&mut world.conn, &[], world.clock.now()).unwrap();
         finish(&mut world.scheduler());
         assert_eq!(world.standings("final"), last);
         assert_eq!(

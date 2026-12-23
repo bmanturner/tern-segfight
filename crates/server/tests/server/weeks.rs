@@ -90,7 +90,8 @@ fn the_clock_changes_the_week() {
     // The outstanding matches of the old week are still played, and then nothing changes any more.
     let last = frozen(&world, "week-1");
     let rows = last["standings"].as_array().unwrap();
-    assert_eq!(row(rows, late)["wins"], 10);
+    // It outlives the rival and the two house warriors that stop by themselves.
+    assert_eq!(row(rows, late)["wins"], 30);
     assert_eq!(row(rows, rival)["losses"], (rows.len() - 1) * 10);
     assert!(is_listed(&world.standings("weekly"), next) && !is_listed(rows, next));
     assert_eq!(world.read(&format!("/v1/warriors/{late}"))["standing"], {

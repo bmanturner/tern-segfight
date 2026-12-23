@@ -414,7 +414,7 @@ fn test_accounts_exist_only_while_sign_in_is_limited() {
     world.enter(&token, "classic", "Dud", DUD);
     world.admin(&["test-account", "bad\u{1b}name"]).unwrap_err();
     world
-        .admin_with(&["test-account", "Test Two"], "open", SECRET)
+        .admin_with(&["test-account", "Test Two"], SignIn::Open, SECRET)
         .unwrap_err();
 
     world.settings.sign_in = SignIn::Open;
@@ -539,7 +539,11 @@ fn a_secret_that_does_not_fit_is_refused() {
     world.admin(&["block", &id]).unwrap();
     let other = "another secret that is long enough for it";
     let refused = world
-        .admin_with(&["delete-account", &id, "--yes"], "limited", other)
+        .admin_with(
+            &["delete-account", &id, "--yes"],
+            SignIn::Limited(Vec::new()),
+            other,
+        )
         .unwrap_err();
     assert!(
         refused.contains("SEGFIGHT_SECRET is not the one"),

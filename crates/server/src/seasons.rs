@@ -4,6 +4,7 @@ use rusqlite::{Connection, OptionalExtension, Row, TransactionBehavior, params};
 use segfight_core::{Rules, rulesets};
 
 use crate::house;
+use crate::settings::House;
 
 const WEEK: i64 = 7 * 24 * 60 * 60;
 /// 1970-01-05, the first Monday there was.
@@ -89,23 +90,32 @@ pub fn next_monday(now: i64) -> i64 {
 }
 
 /// Opens the ladders that have no season yet and brings the house warriors up to date.
-pub fn start(conn: &mut Connection, now: i64) -> rusqlite::Result<()> {
-    change_week_if_due(conn, now)?;
+pub fn start(conn: &mut Connection, house: House, now: i64) -> rusqlite::Result<()> {
+    change_week_if_due(conn, house, now)?;
     let tx = conn.transaction_with_behavior(TransactionBehavior::Immediate)?;
-    open_ladders(&tx, now)?;
+    open_ladders(&tx, house, now)?;
     tx.commit()
 }
 
 /// The same inside the caller's transaction, without looking whether the week is over.
-pub fn open_ladders(tx: &Connection, now: i64) -> rusqlite::Result<()> {
+pub fn open_ladders(tx: &Connection, house: House, now: i64) -> rusqlite::Result<()> {
     let opened = open(tx)?;
     let missing = |ladder| !opened.iter().any(|season| season.ladder == ladder);
     if missing("classic") {
-        begin(tx, "classic", "classic", rulesets::classic(), now, None)?;
+        begin(
+            tx,
+            house,
+            "classic",
+            "classic",
+            rulesets::classic(),
+            now,
+            None,
+        )?;
     }
     if missing("experimental") {
         begin(
             tx,
+            house,
             "experimental",
             "experimental",
             rulesets::experimental(),
@@ -115,16 +125,25 @@ pub fn open_ladders(tx: &Connection, now: i64) -> rusqlite::Result<()> {
     }
     if missing("weekly") {
         let first = &rulesets::weekly()[0];
-        begin(tx, "week-1", "weekly", first, now, Some(next_monday(now)))?;
+        begin(
+            tx,
+            house,
+            "week-1",
+            "weekly",
+            first,
+            now,
+            Some(next_monday(now)),
+        )?;
     }
     for season in opened {
-        house::enter(tx, season.id, &season.rules, now)?;
+        house::enter(tx, house, season.id, &season.rules, now)?;
     }
     Ok(())
 }
 
 fn begin(
     conn: &Connection,
+    house: House,
     name: &str,
     ladder: &str,
     rules: &Rules,
@@ -136,11 +155,11 @@ fn begin(
         "INSERT INTO seasons (name, ladder, rules, started_at, ends_at) VALUES (?1, ?2, ?3, ?4, ?5)",
         params![name, ladder, text, now, ends_at],
     )?;
-    house::enter(conn, conn.last_insert_rowid(), rules, now)
+    house::enter(conn, house, conn.last_insert_rowid(), rules, now)
 }
 
 /// Changes the week if its time is up. Says whether it did.
-pub fn change_week_if_due(conn: &mut Connection, now: i64) -> rusqlite::Result<bool> {
+pub fn change_week_if_due(conn: &mut Connection, house: House, now: i64) -> rusqlite::Result<bool> {
     let due = |conn: &Connection| {
         conn.prepare_cached(
             "SELECT 1 FROM seasons WHERE ladder = 'weekly' AND closed_at IS NULL AND ends_at <= ?1",
@@ -154,7 +173,7 @@ pub fn change_week_if_due(conn: &mut Connection, now: i64) -> rusqlite::Result<b
     // Somebody else may have done it while this waited for the lock.
     let changes = due(&tx)?;
     if changes {
-        change_week(&tx, now)?;
+        change_week(&tx, house, now)?;
     }
     tx.commit()?;
     Ok(changes)
@@ -162,7 +181,7 @@ pub fn change_week_if_due(conn: &mut Connection, now: i64) -> rusqlite::Result<b
 
 /// Ends the current week and opens the next one, inside the caller's transaction. Returns the new
 /// one's name.
-pub fn change_week(conn: &Connection, now: i64) -> rusqlite::Result<String> {
+pub fn change_week(conn: &Connection, house: House, now: i64) -> rusqlite::Result<String> {
     let old = find(conn, "weekly")?.ok_or(rusqlite::Error::QueryReturnedNoRows)?;
     conn.execute(
         "UPDATE seasons SET closed_at = ?2 WHERE id = ?1",
@@ -181,7 +200,15 @@ pub fn change_week(conn: &Connection, now: i64) -> rusqlite::Result<String> {
     };
     let name = format!("week-{}", number + 1);
     let rules = &list[next % list.len()];
-    begin(conn, &name, "weekly", rules, now, Some(next_monday(now)))?;
+    begin(
+        conn,
+        house,
+        &name,
+        "weekly",
+        rules,
+        now,
+        Some(next_monday(now)),
+    )?;
     Ok(name)
 }
 
@@ -204,7 +231,7 @@ mod tests {
         conn.execute_batch(include_str!("schema.sql")).unwrap();
         let monday = 1_798_416_000;
         let mut now = monday - 5 * 24 * 60 * 60; // a Wednesday
-        start(&mut conn, now).unwrap();
+        start(&mut conn, &[], now).unwrap();
         let list = rulesets::weekly();
         for number in 1..=2 * list.len() + 1 {
             let week = find(&conn, "weekly").unwrap().unwrap();
@@ -212,13 +239,13 @@ mod tests {
             assert_eq!(week.rules, list[(number - 1) % list.len()]);
             assert_eq!(week.ends_at, Some(next_monday(now)));
             now = week.ends_at.unwrap();
-            assert!(!change_week_if_due(&mut conn, now - 1).unwrap());
-            assert!(change_week_if_due(&mut conn, now).unwrap());
-            assert!(!change_week_if_due(&mut conn, now).unwrap());
+            assert!(!change_week_if_due(&mut conn, &[], now - 1).unwrap());
+            assert!(change_week_if_due(&mut conn, &[], now).unwrap());
+            assert!(!change_week_if_due(&mut conn, &[], now).unwrap());
         }
         // Ending a week early leaves the next one short; it still ends on the coming Monday.
         let wednesday = now + 2 * 24 * 60 * 60;
-        change_week(&conn, wednesday).unwrap();
+        change_week(&conn, &[], wednesday).unwrap();
         let week = find(&conn, "weekly").unwrap().unwrap();
         assert_eq!(
             (week.started_at, week.ends_at),
@@ -230,7 +257,7 @@ mod tests {
     fn a_ruleset_that_left_the_list_does_not_stop_the_weeks() {
         let mut conn = Connection::open_in_memory().unwrap();
         conn.execute_batch(include_str!("schema.sql")).unwrap();
-        start(&mut conn, 0).unwrap();
+        start(&mut conn, &[], 0).unwrap();
         let gone = Rules {
             id: "gone".into(),
             ..rulesets::classic().clone()
@@ -241,9 +268,9 @@ mod tests {
         )
         .unwrap();
         // What a season began with is what it keeps.
-        start(&mut conn, 1).unwrap();
+        start(&mut conn, &[], 1).unwrap();
         assert_eq!(find(&conn, "weekly").unwrap().unwrap().rules, gone);
-        change_week(&conn, 2).unwrap();
+        change_week(&conn, &[], 2).unwrap();
         assert_eq!(
             find(&conn, "weekly").unwrap().unwrap().rules,
             rulesets::weekly()[1]

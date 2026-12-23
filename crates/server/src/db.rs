@@ -9,6 +9,7 @@ use rusqlite::{Connection, OpenFlags, OptionalExtension, Transaction, Transactio
 use crate::clock::Clock;
 use crate::keys;
 use crate::seasons;
+use crate::settings::House;
 
 const SCHEMA_VERSION: i64 = 2;
 
@@ -83,13 +84,15 @@ pub fn check_secret(conn: &Connection, secret: &str) -> Result<(), String> {
 pub struct Db {
     conn: Mutex<Connection>,
     clock: Clock,
+    house: House,
 }
 
 impl Db {
-    pub fn new(conn: Connection, clock: Clock) -> Db {
+    pub fn new(conn: Connection, clock: Clock, house: House) -> Db {
         Db {
             conn: Mutex::new(conn),
             clock,
+            house,
         }
     }
 
@@ -117,7 +120,7 @@ impl Db {
         // A panic while it was locked rolled its transaction back, so the connection is still good.
         let mut conn = self.conn.lock().unwrap_or_else(PoisonError::into_inner);
         // Nobody is shown a week that is over, even while the scheduler is busy.
-        seasons::change_week_if_due(&mut conn, self.clock.now())?;
+        seasons::change_week_if_due(&mut conn, self.house, self.clock.now())?;
         let tx = conn.transaction_with_behavior(behavior)?;
         let result = work(&tx, self.clock.now())?;
         tx.commit()?;

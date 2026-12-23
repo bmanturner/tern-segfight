@@ -1,17 +1,15 @@
 //! The ladder's own warriors. Their sources are in the core crate.
 
 use rusqlite::{Connection, OptionalExtension, params};
-use segfight_core::{Rules, assemble, house};
+use segfight_core::{Rules, assemble};
+
+use crate::settings::House;
 
 /// Enters every house warrior that assembles under a season's rules, replaces those whose source
 /// has changed since, and takes out those that no longer belong. Their names tell them apart.
-pub fn enter(conn: &Connection, season: i64, rules: &Rules, now: i64) -> rusqlite::Result<()> {
-    enter_these(conn, house::SOURCES, season, rules, now)
-}
-
-fn enter_these(
+pub fn enter(
     conn: &Connection,
-    sources: &[&str],
+    sources: House,
     season: i64,
     rules: &Rules,
     now: i64,
@@ -55,7 +53,7 @@ fn enter_these(
 
 #[cfg(test)]
 mod tests {
-    use segfight_core::rulesets;
+    use segfight_core::{house, rulesets};
 
     use super::*;
     use crate::{names, seasons};
@@ -64,7 +62,7 @@ mod tests {
     fn a_changed_source_replaces_the_earlier_version() {
         let mut conn = Connection::open_in_memory().unwrap();
         conn.execute_batch(include_str!("schema.sql")).unwrap();
-        seasons::start(&mut conn, 0).unwrap();
+        seasons::start(&mut conn, &[], 0).unwrap();
         let entered = |conn: &Connection| -> Vec<(i64, String)> {
             conn.prepare(
                 "SELECT id, source FROM warriors WHERE season_id = 1 AND active = 1 ORDER BY id",
@@ -76,18 +74,19 @@ mod tests {
             .unwrap()
         };
         let rules = rulesets::classic();
-        let (one, two) = (";name One\nmov 0, 1", ";name Two\nmov 0, 1");
-        enter_these(&conn, &[one, two], 1, rules, 5).unwrap();
+        const ONE: &str = ";name One\nmov 0, 1";
+        const TWO: &str = ";name Two\nmov 0, 1";
+        enter(&conn, &[ONE, TWO], 1, rules, 5).unwrap();
         let before = entered(&conn);
         assert_eq!(before.len(), 2);
-        enter_these(&conn, &[one, two], 1, rules, 6).unwrap();
+        enter(&conn, &[ONE, TWO], 1, rules, 6).unwrap();
         assert_eq!(entered(&conn), before);
 
-        let changed = ";name Two\nmov 0, 2";
-        enter_these(&conn, &[one, changed, ";name Three\nnonsense"], 1, rules, 7).unwrap();
+        const CHANGED: &str = ";name Two\nmov 0, 2";
+        enter(&conn, &[ONE, CHANGED, ";name Three\nnonsense"], 1, rules, 7).unwrap();
         let after = entered(&conn);
         assert_eq!(after[0], before[0]);
-        assert_eq!(after[1].1, changed);
+        assert_eq!(after[1].1, CHANGED);
         assert!(after.len() == 2 && after[1].0 > before[1].0);
     }
 
@@ -98,6 +97,30 @@ mod tests {
             let warrior = assemble(source, rulesets::experimental()).unwrap();
             assert_eq!(names::check(&warrior.name), Ok(&*warrior.name));
             assert!(seen.insert(warrior.name));
+        }
+    }
+
+    #[test]
+    fn the_real_ones_enter_every_season_they_fit() {
+        let mut conn = Connection::open_in_memory().unwrap();
+        conn.execute_batch(include_str!("schema.sql")).unwrap();
+        seasons::start(&mut conn, house::SOURCES, 0).unwrap();
+        for now in 1..rulesets::weekly().len() {
+            seasons::change_week(&conn, house::SOURCES, now as i64).unwrap();
+        }
+        let all = seasons::all(&conn).unwrap();
+        assert_eq!(all.len(), 2 + rulesets::weekly().len());
+        for season in all {
+            let fits = |source: &&&str| assemble(source, &season.rules).is_ok();
+            let expected = house::SOURCES.iter().filter(fits).count();
+            let entered: usize = conn
+                .query_row(
+                    "SELECT count(*) FROM warriors WHERE season_id = ?1 AND active = 1",
+                    [season.id],
+                    |row| row.get::<_, u32>(0),
+                )
+                .unwrap() as usize;
+            assert_eq!(entered, expected, "{}", season.rules.name);
         }
     }
 }

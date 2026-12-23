@@ -2,7 +2,7 @@
 //! runs, which notices by itself.
 
 use std::io::Write;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 
 use rusqlite::{
     Connection, OpenFlags, OptionalExtension, Transaction, TransactionBehavior, params,
@@ -13,7 +13,7 @@ use crate::db;
 use crate::keys;
 use crate::names;
 use crate::seasons;
-use crate::settings::{SignIn, db_from_env, secret_from_env, sign_in_from_env};
+use crate::settings::{House, SignIn, db_from_env, secret_from_env, sign_in_from_env};
 use crate::sign_in::{delete_account, issue_token};
 use crate::table::random;
 use crate::views;
@@ -35,12 +35,31 @@ segfight-server admin check-db PATH              examine a copy without changing
 
 type Outcome = Result<(), String>;
 
+/// Where commands work. A setting that is missing or wrong matters only to commands that need it.
+pub struct Place {
+    pub db: Result<PathBuf, String>,
+    pub secret: Result<String, String>,
+    pub sign_in: Result<SignIn, String>,
+    pub house: House,
+}
+
+impl Place {
+    pub fn from_env() -> Place {
+        Place {
+            db: db_from_env(),
+            secret: secret_from_env(),
+            sign_in: sign_in_from_env(),
+            house: segfight_core::house::SOURCES,
+        }
+    }
+}
+
 /// Runs one command. What it has to say goes to `out`.
-pub fn run(args: &[&str], out: &mut dyn Write) -> Outcome {
+pub fn run(args: &[&str], place: &Place, out: &mut dyn Write) -> Outcome {
     if let ["check-db", path] = args {
         return check_db(Path::new(path), out).map_err(|error| error.to_string())?;
     }
-    let mut conn = db::open(&db_from_env()?, false)?;
+    let mut conn = db::open(place.db.as_ref().map_err(String::clone)?, false)?;
     let clock = Clock::system();
     if let ["backup", path] = args {
         return conn
@@ -52,15 +71,21 @@ pub fn run(args: &[&str], out: &mut dyn Write) -> Outcome {
     let tx = conn
         .transaction_with_behavior(TransactionBehavior::Immediate)
         .map_err(database)?;
-    command(&tx, args, clock.now(), out)?;
+    command(&tx, args, place, clock.now(), out)?;
     tx.commit().map_err(database)
 }
 
 /// A command inside one transaction: it happens whole or not at all.
-fn command(tx: &Transaction, args: &[&str], now: i64, out: &mut dyn Write) -> Outcome {
+fn command(
+    tx: &Transaction,
+    args: &[&str],
+    place: &Place,
+    now: i64,
+    out: &mut dyn Write,
+) -> Outcome {
     match args {
         ["test-account", name] => {
-            refuse_if_open(tx)?;
+            refuse_if_open(tx, place)?;
             let name = names::check(name)?;
             say(
                 out,
@@ -137,21 +162,21 @@ fn command(tx: &Transaction, args: &[&str], now: i64, out: &mut dyn Write) -> Ou
                 .ok_or_else(|| format!("there is no player {id}"))?;
             let key = match github_id {
                 Some(github_id) => {
-                    let secret = secret_from_env()?;
-                    db::check_secret(tx, &secret)?;
-                    Some(keys::github_key(&secret, github_id))
+                    let secret = place.secret.as_ref().map_err(String::clone)?;
+                    db::check_secret(tx, secret)?;
+                    Some(keys::github_key(secret, github_id))
                 }
                 None => None,
             };
             delete_account(tx, id, key, now).map_err(text)
         }
         ["next-week"] => {
-            let name = seasons::change_week(tx, now).map_err(text)?;
+            let name = seasons::change_week(tx, place.house, now).map_err(text)?;
             say(out, format_args!("{name} has begun."))
         }
         ["clear-test-data", "--yes"] => {
-            refuse_if_open(tx)?;
-            clear_test_data(tx, now).map_err(text)
+            refuse_if_open(tx, place)?;
+            clear_test_data(tx, place.house, now).map_err(text)
         }
         ["list", "players"] => list(
             tx,
@@ -195,9 +220,9 @@ fn say(out: &mut dyn Write, line: std::fmt::Arguments) -> Outcome {
 }
 
 /// Refuses if either this command's environment or the running server says sign-in is open.
-fn refuse_if_open(tx: &Transaction) -> Outcome {
+fn refuse_if_open(tx: &Transaction, place: &Place) -> Outcome {
     let open = db::get_meta(tx, "sign_in").map_err(text)?.as_deref() != Some("limited");
-    if open || sign_in_from_env()? == SignIn::Open {
+    if open || *place.sign_in.as_ref().map_err(String::clone)? == SignIn::Open {
         return Err("this works only while sign-in is limited".into());
     }
     Ok(())
@@ -242,7 +267,7 @@ fn change(tx: &Transaction, sql: &str, id: &str, what: &str) -> Outcome {
     }
 }
 
-fn clear_test_data(tx: &Transaction, now: i64) -> rusqlite::Result<()> {
+fn clear_test_data(tx: &Transaction, house: House, now: i64) -> rusqlite::Result<()> {
     tx.execute_batch(
         "DELETE FROM final_standings;
          DELETE FROM matches;
@@ -253,7 +278,7 @@ fn clear_test_data(tx: &Transaction, now: i64) -> rusqlite::Result<()> {
          DELETE FROM seasons WHERE ladder = 'weekly';",
     )?;
     // The weeks begin again at the first.
-    seasons::open_ladders(tx, now)?;
+    seasons::open_ladders(tx, house, now)?;
     // Tells the scheduler that matches it remembers are gone.
     db::set_meta(tx, "generation", &format!("{:016x}", random()))
 }

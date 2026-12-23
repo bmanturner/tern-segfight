@@ -1,3 +1,5 @@
+use std::process::Command;
+
 use serde_json::json;
 
 use super::*;
@@ -138,5 +140,49 @@ fn lists() {
             .admin(&["dance"])
             .unwrap_err()
             .contains("admin next-week")
+    );
+}
+
+#[test]
+fn the_commands_take_their_settings_from_the_environment() {
+    let world = world();
+    let run = |args: &[&str], settings: &[(&str, &str)]| {
+        Command::new(env!("CARGO_BIN_EXE_segfight-server"))
+            .env_clear()
+            .envs(settings.iter().copied())
+            .args(args)
+            .output()
+            .unwrap()
+    };
+    let db = ("SEGFIGHT_DB", world.settings.db.to_str().unwrap());
+    let account = ["admin", "test-account", "Anna"];
+    let made = run(&account, &[db]);
+    assert!(made.status.success());
+    let token = String::from_utf8(made.stdout).unwrap();
+    assert_eq!(world.me(token.trim()).json["player"]["name"], "Anna");
+    for (settings, complaint) in [
+        (vec![], "SEGFIGHT_DB must"),
+        (
+            vec![db, ("SEGFIGHT_SIGN_IN", "open")],
+            "while sign-in is limited",
+        ),
+        (
+            vec![db, ("SEGFIGHT_SIGN_IN", "ajar")],
+            "SEGFIGHT_SIGN_IN must",
+        ),
+    ] {
+        let failed = run(&account, &settings);
+        assert_eq!(failed.status.code(), Some(1));
+        assert!(
+            String::from_utf8(failed.stderr)
+                .unwrap()
+                .contains(complaint)
+        );
+    }
+    let failed = run(&["serve"], &[db]);
+    assert!(
+        String::from_utf8(failed.stderr)
+            .unwrap()
+            .contains("SEGFIGHT_SECRET must")
     );
 }
