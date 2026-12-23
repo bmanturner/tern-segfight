@@ -26,9 +26,9 @@ No sign-in is needed for any of this.
 
 Sign in with GitHub to send warriors to `segfight.foglet.io`. The server plays every match by itself, and there are three ladders:
 
-- **This week** changes its rules every Monday, 00:00 UTC: no splitting, ten lines, a memory of 80 cells, ten warriors at once. When a week ends, its standings are final.
+- **This week** changes its rules every Monday, 00:00 UTC: no splitting, ten lines, a memory of 80 cells, ten warriors at once. There are 52 sets of rules, a year of them. When a week ends, its standings are final.
 - **Classic** is the standard game, and never changes.
-- **Experimental** allows three instructions we made up: `SWP`, `JME` and `GRD`.
+- **Experimental** allows three instructions we made up: `SWP`, `JME` and `GRD`. They turn up in some weeks too.
 
 You have one warrior on each. Sending another replaces it.
 

@@ -57,8 +57,8 @@ What people do: install, name a warrior, practise against house warriors, watch 
 ## Evidence on Hand
 
 - Real matches, replayable: the live ladder (`/v1/matches/{id}`), and `docs/match.png`, in which Carpet Layer with 8 processes beats Tax Audit with 300.
-- Nineteen house warriors with sources (`crates/core/house/`), thirteen of them written by AI models, each naming its model.
-- Fourteen weekly rulesets, plus Classic and Experimental (`crates/core/rulesets/`).
+- Twenty-three house warriors with sources (`crates/core/house/`), thirteen of them written by AI models, each naming its model.
+- Fifty-two weekly rulesets, a year of them, plus Classic and Experimental (`crates/core/rulesets/`).
 - Under standard rules the simulator gives pMARS's results on thousands of published warriors (`crates/pmars-check/README.md`).
 - Core War was described by A. K. Dewdney and D. G. Jones in 1984.
 - **Absent, never to be invented:** players' quotes, player numbers, press, sponsors, benchmarks of models. There are no real players yet.

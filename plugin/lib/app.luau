@@ -829,6 +829,30 @@ function app.new(out: Outside)
 	}
 
 	-- What each screen shows.
+
+	-- This week's rules, the permanent ones, then the weeks to come, as they follow each other.
+	local function rules_in_order(): { any }
+		local first, permanent, weeks = {}, {}, {}
+		local week = season_of("weekly")
+		local at = nil
+		for _, item in if home then home.rules else {} do
+			if item.id == "classic" or item.id == "experimental" then
+				table.insert(permanent, item)
+			else
+				table.insert(weeks, item)
+				if week and week.rules.id == item.id then
+					at = #weeks
+					first = { item }
+				end
+			end
+		end
+		local list = table.move(permanent, 1, #permanent, #first + 1, first)
+		for step = 1, if at then #weeks - 1 else #weeks do
+			table.insert(list, weeks[((at or 0) + step - 1) % #weeks + 1])
+		end
+		return list
+	end
+
 	local function rank_line(): string
 		if not token then
 			return "not signed in"
@@ -928,7 +952,7 @@ function app.new(out: Outside)
 			local about = pane.about
 			local rules = {}
 			local week = season_of("weekly")
-			for _, item in if home then home.rules else {} do
+			for _, item in rules_in_order() do
 				table.insert(rules, {
 					id = item.id,
 					label = if week and week.rules.id == item.id then `{item.name} (this week)` else item.name,
@@ -1117,7 +1141,7 @@ function app.new(out: Outside)
 		rules = function()
 			local list = {}
 			local week = season_of("weekly")
-			for _, item in if home then home.rules else {} do
+			for _, item in rules_in_order() do
 				table.insert(list, {
 					name = item.name,
 					summary = item.summary,

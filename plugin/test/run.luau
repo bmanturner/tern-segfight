@@ -226,6 +226,28 @@ do
 	)
 end
 
+-- With a year of rules, this week's come first and the others follow as they will be played.
+do
+	local before = world.home.rules
+	local make = table.clone(before[1])
+	local list = {}
+	for _, id in { "classic", "experimental", "one", "crowd", "three", "four" } do
+		local rules = table.clone(make)
+		rules.id, rules.name = id, id
+		table.insert(list, rules)
+	end
+	world.home.rules = list
+	local w = signed_in()
+	w.send("rules")
+	local names = {}
+	for _, item in w.view().list do
+		table.insert(names, item.name)
+	end
+	check.is("rules in order", table.concat(names, " "), "crowd classic experimental three four one")
+	check.is("the first is now", w.view().list[1].now, true)
+	world.home.rules = before
+end
+
 -- Offline, practice still works and the ladder says why it does not.
 do
 	local w = world.new()
