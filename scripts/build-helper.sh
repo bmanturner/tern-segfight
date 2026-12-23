@@ -4,6 +4,9 @@
 set -eu
 cd "$(dirname "$0")/.."
 
+# Without this, the programs would name folders on the computer that built them.
+export RUSTFLAGS="--remap-path-prefix=${CARGO_HOME:-$HOME/.cargo}=cargo --remap-path-prefix=$PWD=segfight"
+
 mac() {
 	cargo build --release --quiet -p segfight-helper --target "$1-apple-darwin"
 	cp "target/$1-apple-darwin/release/segfight" "plugin/bin/segfight-Darwin-$2"
