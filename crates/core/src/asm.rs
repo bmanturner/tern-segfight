@@ -21,6 +21,12 @@ const MAX_WORK: usize = 16 << 20;
 /// Tokens in one operand or condition.
 const MAX_EXPRESSION: usize = 20_000;
 const MAX_NESTED_EQU: u32 = 32;
+/// `FOR` blocks with a counter inside each other. Every name used in them is looked for in all.
+const MAX_NESTED_FOR: u32 = 32;
+/// What an entry in a list costs besides its text: the text can be empty or shared.
+const ENTRY: usize = 48;
+/// Characters of a message; it may quote the source.
+const MAX_MESSAGE: usize = 200;
 const MAX_PROBLEMS: usize = 20;
 
 /// A warrior ready to fight.
@@ -77,17 +83,18 @@ struct Line {
 type Loops = Option<Rc<Loop>>;
 
 struct Loop {
-    counter: String,
+    counter: Rc<str>,
     /// As it is joined to names: 01, 02, and so on.
     number: String,
     outer: Loops,
+    depth: u32,
 }
 
 /// What `name` counts, if it is the counter of one of `loops`.
 fn counted<'l>(loops: &'l Loops, name: &str) -> Option<&'l str> {
     let mut next = loops.as_ref();
     while let Some(this) = next {
-        if this.counter == name {
+        if *this.counter == *name {
             return Some(&this.number);
         }
         next = this.outer.as_ref();
@@ -228,10 +235,12 @@ impl<'r> Assembler<'r> {
 
     fn problem(&mut self, line: u32, message: impl Into<String>) {
         if self.problems.len() < MAX_PROBLEMS {
-            self.problems.push(Problem {
-                line,
-                message: message.into(),
-            });
+            let mut message = message.into();
+            if let Some((end, _)) = message.char_indices().nth(MAX_MESSAGE) {
+                message.truncate(end);
+                message.push('…');
+            }
+            self.problems.push(Problem { line, message });
         }
     }
 
@@ -411,6 +420,8 @@ impl<'r> Assembler<'r> {
     }
 
     fn equ(&mut self, text: &str) -> Result<(), String> {
+        let names = self.pending.len().max(self.open_equ.len());
+        self.charge(text.len() + names * ENTRY)?;
         let text: Rc<str> = text.into();
         if self.pending.is_empty() {
             if self.open_equ.is_empty() {
@@ -434,7 +445,7 @@ impl<'r> Assembler<'r> {
 
     /// Unrolls a `FOR` block.
     fn repeat(&mut self, line: &Line, count: &str) -> Result<(), String> {
-        let counter = self.pending.pop();
+        let counter: Option<Rc<str>> = self.pending.pop().map(Into::into);
         let here = self.statements.len() as u32;
         self.place_labels(line.number, here);
         let count = self.evaluate(count, &line.loops, here);
@@ -458,8 +469,13 @@ impl<'r> Assembler<'r> {
         if count == 0 || body.is_empty() {
             return Ok(());
         }
-        let bytes: usize = body.iter().map(|line| line.text.len()).sum();
-        self.charge(bytes.saturating_mul(count))?;
+        let depth = 1 + line.loops.as_ref().map_or(0, |outer| outer.depth);
+        if counter.is_some() && depth > MAX_NESTED_FOR {
+            self.given_up = true;
+            return Err("too many FOR blocks inside each other".into());
+        }
+        let bytes: usize = body.iter().map(|line| line.text.len() + ENTRY).sum();
+        self.charge((bytes + ENTRY).saturating_mul(count))?;
         if count.saturating_mul(body.len()) > MAX_LINES {
             return Err(self.too_long());
         }
@@ -471,6 +487,7 @@ impl<'r> Assembler<'r> {
                     counter: counter.clone(),
                     number: format!("{i:02}"),
                     outer: line.loops.clone(),
+                    depth,
                 })),
                 None => line.loops.clone(),
             };

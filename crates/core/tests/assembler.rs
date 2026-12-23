@@ -159,6 +159,9 @@ fn hostile_sources_are_refused_quickly() {
         .map(|i| format!("e{i} equ e{}\n", i + 1))
         .collect();
     let sum = |bytes: usize| "1+".repeat(bytes / 2) + "1";
+    let names = |count: usize, joined: &str| -> String {
+        (0..count).map(|i| format!("n{i}{joined}\n")).collect()
+    };
     let sources = [
         format!("e0 equ 1\n{doubling} dat e59"),
         "a equ b\nb equ a\n dat a".into(),
@@ -176,6 +179,18 @@ fn hostile_sources_are_refused_quickly() {
         format!("e0 equ i\n{doubling}i for 9\n dat e59\n rof"),
         "a equ b+i\nb equ a+i\ni for 9\n dat a, b\n rof".into(),
         format!("{chain}e4000 equ i\nfor 40000\ni for 1\nrof\nrof"),
+        // Loops opened by the text of an EQU around itself.
+        "x equ j for 1\n equ x\n equ rof\nx\n dat 0".into(),
+        format!(
+            "x equ j for 1{}\n equ x\n equ rof\nx\n dat 0",
+            "+a".repeat(150)
+        ),
+        format!("{} equ 1\n{} dat 0", names(4000, ""), " equ\n".repeat(6000)),
+        format!(
+            "i for 6\n{} equ 1\n{} rof\n dat 0",
+            names(3000, "&i"),
+            " equ\n".repeat(6000)
+        ),
         format!("dat {}1{}", "(".repeat(30_000), ")".repeat(30_000)),
         format!("dat {}1", "a=".repeat(30_000)),
         format!("dat {}1", "-".repeat(60_000)),
@@ -184,6 +199,7 @@ fn hostile_sources_are_refused_quickly() {
         "dat 99999999999999999999".into(),
         "dat 1/0".into(),
         "for 99999999999\n dat 0\n rof".into(),
+        format!("for 20\n dat {}\n rof", "9".repeat(60_000)),
         "for 5\n dat 0".into(),
         "é dat 0".into(),
         "n for 2\n dat 0, &é\n rof".into(),
@@ -191,13 +207,21 @@ fn hostile_sources_are_refused_quickly() {
         String::new(),
     ];
     // Only odd, not wrong.
-    let odd = "for 9223372036854775807\n rof\n dat 0".to_owned();
+    let odd = [
+        "for 9223372036854775807\n rof\n dat 0".to_owned(),
+        format!("{} for 99000\n\n rof\n dat 0", "n".repeat(60_000)),
+    ];
     let refused = sources.iter().map(|source| (source, false));
-    for (source, fine) in refused.chain([(&odd, true)]) {
+    for (source, fine) in refused.chain(odd.iter().map(|source| (source, true))) {
+        let shown: String = source.chars().take(60).collect();
+        // Refused for what is in it, not for its size; one is too long on purpose.
+        assert!(source.len() <= MAX_SOURCE + 1, "{shown}");
         let begun = Instant::now();
         let result = assemble(source, &Rules::classic());
-        let shown: String = source.chars().take(60).collect();
         assert_eq!(result.is_ok(), fine, "{shown}");
+        for problem in result.err().into_iter().flatten() {
+            assert!(problem.message.len() < 1000, "{shown}");
+        }
         let took = begun.elapsed();
         assert!(took < Duration::from_secs(2), "{shown}: {took:?}");
     }
