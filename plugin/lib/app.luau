@@ -24,7 +24,8 @@ export type Outside = {
 	now: () -> number, -- Unix seconds
 	encode: (value: any) -> string,
 	render: () -> (),
-	open_agent: (dir: string, say: string?) -> (),
+	-- `ticket` is a random word nobody else can know; see host.luau.
+	open_agent: (ticket: string, dir: string, say: string?) -> (),
 	open: (what: string) -> (),
 	browse: (url: string) -> (),
 	copy: (text: string) -> (),
@@ -54,6 +55,8 @@ local PAGE = 50
 local FRESH = 30
 -- Between two looks at standings that are still moving, in milliseconds.
 local BUSY = 3000
+-- Never taken from the server: whoever controlled that could send players to a page of their own.
+local GITHUB = "https://github.com/login/device"
 local OFFLINE = "The ladder cannot be reached. Practice works without it."
 local LADDERS = {
 	{ id = "weekly", label = "This week" },
@@ -337,7 +340,8 @@ function app.new(out: Outside)
 		end
 	end
 
-	local function poll_sign_in(this: any)
+	local poll_sign_in: (this: any) -> ()
+	function poll_sign_in(this)
 		if flow ~= this or this.over then
 			return
 		end
@@ -357,7 +361,7 @@ function app.new(out: Outside)
 			elseif status ~= 200 then
 				finish_sign_in("failed", complaint(status, answer))
 			elseif answer.status == "pending" then
-				this.interval = math.max(answer.interval or this.interval, 1)
+				this.interval = math.clamp(tonumber(answer.interval) or this.interval, 1, 60)
 				out.after(this.interval * 1000, function()
 					poll_sign_in(this)
 				end)
@@ -372,6 +376,9 @@ function app.new(out: Outside)
 					end
 				end)
 				load_me()
+			elseif answer.status == "deleted" then
+				local days = words.left((tonumber(answer["until"]) or 0) - out.now())
+				finish_sign_in("deleted", `You deleted your account not long ago. You can come back in {days}.`)
 			else
 				finish_sign_in(answer.status)
 			end
@@ -397,10 +404,27 @@ function app.new(out: Outside)
 					pane.bad = complaint(status, answer)
 					return
 				end
-				answer.ends = out.now() + answer.expires_in
-				flow = answer
-				local this = answer
-				out.after(answer.interval * 1000, function()
+				local sound = type(answer) == "table"
+					and type(answer.user_code) == "string"
+					and answer.user_code:match("^[%w%-]+$") ~= nil
+					and #answer.user_code <= 20
+					and type(answer.flow) == "string"
+					and answer.flow:match("^%w+$") ~= nil
+					and #answer.flow <= 100
+					and type(answer.expires_in) == "number"
+					and type(answer.interval) == "number"
+				if not sound then
+					pane.bad = complaint(status, nil)
+					return
+				end
+				local this: any = {
+					flow = answer.flow,
+					user_code = answer.user_code,
+					interval = math.clamp(answer.interval, 1, 60),
+					ends = out.now() + math.clamp(answer.expires_in, 0, 3600),
+				}
+				flow = this
+				out.after(this.interval * 1000, function()
 					poll_sign_in(this)
 				end)
 			end)
@@ -455,7 +479,7 @@ function app.new(out: Outside)
 			nil,
 			waiting(pane, "Opening your agent.", function(ok, answer)
 				if ok then
-					out.open_agent(answer.dir, say)
+					out.open_agent(answer.ticket, answer.dir, say)
 				else
 					pane.bad = answer
 				end
@@ -736,7 +760,7 @@ function app.new(out: Outside)
 		end,
 		open_github = function()
 			if flow then
-				out.browse(flow.verification_uri)
+				out.browse(GITHUB)
 			end
 		end,
 		sign_out = function(pane)
@@ -744,6 +768,23 @@ function app.new(out: Outside)
 			forget_me()
 			flow = nil
 			pane.note = "You are signed out on this computer."
+		end,
+		sign_out_all = function(pane)
+			out.ask(
+				"POST",
+				"/v1/sign-out/all",
+				token,
+				nil,
+				waiting(pane, "Signing out everywhere.", function(status: number, answer: any)
+					if status == 200 or status == 401 then
+						forget_me()
+						flow = nil
+						pane.note = "You are signed out on every computer."
+					else
+						pane.bad = complaint(status, answer)
+					end
+				end)
+			)
 		end,
 		delete_account = function(pane)
 			out.ask(
@@ -755,7 +796,8 @@ function app.new(out: Outside)
 					if status == 200 then
 						forget_me()
 						flow = nil
-						pane.note = "Your account is deleted. Your warriors play on under \"deleted player\"."
+						pane.note =
+							"Your account is deleted. Your warriors play on under \"deleted player\". You can sign in again after 30 days."
 					else
 						pane.bad = complaint(status, answer)
 					end
@@ -1035,14 +1077,15 @@ function app.new(out: Outside)
 		account = function()
 			if token then
 				return {
-					player = if me then me.player.name else nil,
+					player = if me then me.player.name else "Account",
+					others = if me then me.other_sign_ins else nil,
 					message = flow and flow.message,
 				}
 			end
 			if flow and not flow.over then
 				return {
 					code = flow.user_code,
-					url = flow.verification_uri,
+					url = GITHUB,
 					left = words.left(flow.ends - out.now()),
 				}
 			end

@@ -6,7 +6,10 @@ local app = require("./lib/app")
 
 local HELPER = "bin/segfight"
 local LINUX = tern.runtime.os == "linux"
-local SCHEME = "segfight://"
+-- What the window half may ask for once, by ticket: opening an agent somewhere, with something to say.
+-- Any page or terminal can hold a `segfight://` link, so a link carries nothing but the ticket, which
+-- only the pane that was just clicked can know.
+local tickets: { [string]: { dir: string, say: string? } } = {}
 -- Tests point this elsewhere through the environment.
 local SERVER = tern.getenv("SEGFIGHT_SERVER") or "https://segfight.foglet.io"
 
@@ -22,12 +25,6 @@ local function on_behalf(fn: (...any) -> ()): (...any) -> ()
 		acting, acting_window = cx, window
 		fn(...)
 	end
-end
-
-local function encoded(text: string): string
-	return (text:gsub("[^%w%-%._~]", function(char: string): string
-		return string.format("%%%02X", char:byte())
-	end))
 end
 
 local function run(argv: { string }, stdin: string?, done: (result: any) -> ())
@@ -70,7 +67,8 @@ local game = app.new({
 				method = method,
 				headers = headers,
 				body = if body then tern.json.encode(body) elseif method == "GET" then nil else "",
-				timeout_ms = 15_000,
+				-- Longer than the server takes at most, or the answer that ends a sign-in could get lost.
+				timeout_ms = 25_000,
 			},
 			on_behalf(function(result)
 				local ok, answer = pcall(tern.json.decode, result.body)
@@ -94,10 +92,12 @@ local game = app.new({
 	end,
 
 	-- Only the window half can open agents.
-	open_agent = function(dir, say)
-		local cx = acting :: BlockCx
-		local message = if say then `&say={encoded(say)}` else ""
-		cx:open(`{SCHEME}agent/{cx.pane}?dir={encoded(dir)}{message}`, { window = acting_window })
+	open_agent = function(ticket, dir, say)
+		tickets[ticket] = { dir = dir, say = say }
+		tern.timer(30_000, function()
+			tickets[ticket] = nil
+		end)
+		;(acting :: BlockCx):open(`segfight://agent/{ticket}`, { window = acting_window })
 	end,
 	open = function(path)
 		(acting :: BlockCx):open(path, { window = acting_window })
@@ -113,6 +113,15 @@ local game = app.new({
 	recall = tern.kv.get,
 })
 game.start()
+
+tern.on("message", function(ev: HostMessage): any
+	local ticket = ev.data.ticket
+	local wanted = if type(ticket) == "string" then tickets[ticket] else nil
+	if wanted then
+		tickets[ticket] = nil
+	end
+	return wanted or {}
+end)
 
 tern.block.define("game", {
 	init = function(cx, _args, saved)

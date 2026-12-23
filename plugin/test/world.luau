@@ -93,8 +93,8 @@ function world.new()
 			return value
 		end,
 		render = function() end,
-		open_agent = function(dir, say)
-			table.insert(self.told, { dir = dir, say = say })
+		open_agent = function(ticket, dir, say)
+			table.insert(self.told, { ticket = ticket, dir = dir, say = say })
 		end,
 		open = function() end,
 		browse = function(url)

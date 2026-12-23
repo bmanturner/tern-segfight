@@ -400,7 +400,7 @@ fn plugin(options: &Options, words: &[&str]) -> Result<Value, String> {
         ["guide", name] => {
             let dir = home.warriors_dir().join(name);
             home.write_guide(&dir)?;
-            Ok(json!({ "dir": dir }))
+            Ok(json!({ "dir": dir, "ticket": ticket()? }))
         }
         ["source", name] => {
             let entry = home.find(name)?;
@@ -429,6 +429,15 @@ fn plugin(options: &Options, words: &[&str]) -> Result<Value, String> {
         ["token", "clear"] => home.clear_token().map(|()| json!({})),
         _ => Err("The plugin and its program do not fit together. Install Segfight again.".into()),
     }
+}
+
+/// A random word that lets the plugin's two halves recognise each other's request.
+fn ticket() -> Result<String, String> {
+    let mut bytes = [0; 16];
+    std::fs::File::open("/dev/urandom")
+        .and_then(|mut source| source.read_exact(&mut bytes))
+        .map_err(|e| format!("Could not read random numbers: {e}."))?;
+    Ok(bytes.iter().map(|byte| format!("{byte:02x}")).collect())
 }
 
 fn stdin() -> Result<String, String> {

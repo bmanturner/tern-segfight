@@ -285,17 +285,27 @@ end
 function pages.account(page, view, model, tools)
 	if view.player then
 		parts.heading(page, view.player)
-		el(page, "state", "p", "sg-dim", "Signed in with GitHub.")
+		local others = view.others or 0
+		el(
+			page,
+			"state",
+			"p",
+			"sg-dim",
+			if others == 0
+				then "Signed in with GitHub."
+				else `Signed in with GitHub, here and in {others} other {if others == 1 then "place" else "places"}.`
+		)
 		if view.message then
 			el(page, "message", "p", "", view.message)
 		end
 		parts.notes(page, model)
 		local bar = el(page, "actions", "div", "sg-bar")
 		button(bar, "out", "Sign out", "sign_out")
+		button(bar, "all", "Sign out everywhere", "sign_out_all")
 		parts.act(bar, "delete", "Delete account", function(ui, ev)
 			tools.confirm(ui, ev.key, {
 				title = "Delete your account?",
-				detail = "Your GitHub name and id go. Your warriors stay on the ladder under \"deleted player\", with their programs as you published them.",
+				detail = "Your GitHub name and id go. Your warriors stay on the ladder under \"deleted player\", with their programs as you published them. You can sign in again after 30 days; until then a scrambled form of your id is kept, so that nobody can leave and enter twice.",
 				confirm = "Delete account",
 				destructive = true,
 				default = "cancel",
@@ -308,6 +318,7 @@ function pages.account(page, view, model, tools)
 		el(page, "how", "p", "", "Open GitHub and type this code. Segfight learns your GitHub name and id, and nothing else.")
 		el(page, "code", "p", "sg-code", view.code)
 		el(page, "url", "p", "sg-mono", view.url)
+		el(page, "trust", "p", "sg-dim", "Only ever type a code you see here. One that somebody sends you would let them in as you.")
 		local bar = el(page, "actions", "div", "sg-bar")
 		button(bar, "open", "Open GitHub", "open_github", "", "sg-go")
 		button(bar, "copy", "Copy the code", "copy_code")

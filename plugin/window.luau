@@ -1,6 +1,6 @@
 --!strict
 -- Window half: the palette command, and opening the player's agent. Only this half can open panes,
--- so the host half asks through a `segfight://` link.
+-- so the host half asks through a `segfight://` link; see `tickets` in host.luau.
 
 local GAME = tern.plugin.id .. ".game"
 
@@ -63,29 +63,21 @@ local function show_agent(cx: WindowCx, pane: number, dir: string, say: string?)
 	end
 end
 
-local function decoded(text: string): string
-	return (text:gsub("%%(%x%x)", function(hex: string): string
-		return string.char(tonumber(hex, 16) :: number)
-	end))
-end
-
 tern.route.link(function(link: LinkRequest, cx: WindowCx): RouteDecision?
 	local request = link.url:match("^segfight://(.*)$")
 	if not request then
 		return nil
 	end
-	local pane, dir, rest = request:match("^agent/(%d+)%?dir=([^&]+)(.*)$")
-	if pane and dir then
-		-- Any page or terminal can hold such a link, so only one that comes from an open game counts. A
-		-- remote host numbers its panes differently; there the pane the link came from decides.
-		local named = tonumber(pane)
-		local game = if is_game(cx, named) then named elseif is_game(cx, link.pane) then link.pane else nil
-		if game then
-			local say = rest:match("^&say=(.+)$")
-			show_agent(cx, game, decoded(dir), if say then decoded(say) else nil)
-		else
-			cx:toast("error", "Your agent could not be opened", "Its Segfight pane is not in this window.")
-		end
+	local ticket = request:match("^agent/(%x+)$")
+	local pane = link.pane
+	if ticket and pane and is_game(cx, pane) then
+		cx.hosts:send(nil, { ticket = ticket }):next(function(wanted: any, why: string?, later: WindowCx?)
+			if later and wanted and type(wanted.dir) == "string" then
+				show_agent(later, pane, wanted.dir, wanted.say)
+			elseif later and why then
+				later:toast("error", "Your agent could not be opened", why)
+			end
+		end)
 	end
 	return { handled = true }
 end)
