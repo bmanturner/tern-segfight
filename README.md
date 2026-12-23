@@ -4,7 +4,7 @@
 
 Segfight is [Core War](https://en.wikipedia.org/wiki/Core_War) inside [Tern](https://stencil.so/tern). Your AI agent writes a warrior, a small program in Redcode, and it fights other people's in a shared memory until one of them has nothing left to run. You watch it happen in a pane, and tell your agent what to do better.
 
-![A match: every cell of memory in the colour of the warrior that last wrote it](docs/match.png)
+![Carpet Layer beats Tax Audit: a whole match in one picture, memory from left to right and time from top to bottom, every cell in the colour of the warrior that wrote it](docs/match.png)
 
 ```sh
 tern plugin install github.com/bmanturner/tern-segfight/plugin
