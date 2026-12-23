@@ -49,6 +49,23 @@ fn swp_exchanges_the_fields_its_modifier_names() {
 }
 
 #[test]
+fn swp_works_within_one_cell_and_keeps_its_operands_counting() {
+    let after = |source: &str, address| cell(&duel(source, WAIT, 1), address);
+    // The form everybody tries first swaps its own two numbers.
+    assert_eq!(after("swp #1, #2\n jmp 0", 0), "SWP.AB #2, #1");
+    for modifier in ["ab", "ba", "x"] {
+        let source = format!("swp.{modifier} 2, 2\n jmp 0\n dat #1, #2");
+        assert_eq!(after(&source, 2), "DAT.F #2, #1", "swp.{modifier}");
+    }
+    assert_eq!(after("swp.a 2, 2\n jmp 0\n dat #1, #2", 2), "DAT.F #1, #2");
+    // The increment stays, as it does with MOV.
+    for op in ["mov", "swp"] {
+        let source = format!("{op}.a 2, >2\n jmp 0\n dat #7, #1\n dat #7, #1");
+        assert_eq!(after(&source, 2), "DAT.F #7, #2", "{op}");
+    }
+}
+
+#[test]
 fn jme_jumps_only_for_cells_an_enemy_wrote_last() {
     let looks_at = |target: &str| {
         let source = format!("jme 5, {target}\n jmp 0");

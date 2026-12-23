@@ -461,24 +461,30 @@ impl Match {
                 self.skip_if(who, next, less);
             }
             Op::Swp => {
-                let (mut to_a, mut to_b) = (a, b);
+                // Only the named fields change, and B's cell is read again after A's was written:
+                // both may be the same cell, and the operands may just have counted in them.
+                let mut cell = self.core[a_at as usize];
                 match modifier {
-                    Modifier::A => (to_a.a, to_b.a) = (b.a, a.a),
-                    Modifier::B => (to_a.b, to_b.b) = (b.b, a.b),
-                    Modifier::AB => (to_a.a, to_b.b) = (b.b, a.a),
-                    Modifier::BA => (to_a.b, to_b.a) = (b.a, a.b),
-                    Modifier::F => {
-                        (to_a.a, to_b.a) = (b.a, a.a);
-                        (to_a.b, to_b.b) = (b.b, a.b);
-                    }
-                    Modifier::X => {
-                        (to_a.a, to_b.b) = (b.b, a.a);
-                        (to_a.b, to_b.a) = (b.a, a.b);
-                    }
-                    Modifier::I => (to_a, to_b) = (b, a),
+                    Modifier::A => cell.a = b.a,
+                    Modifier::B => cell.b = b.b,
+                    Modifier::AB => cell.a = b.b,
+                    Modifier::BA => cell.b = b.a,
+                    Modifier::F => (cell.a, cell.b) = (b.a, b.b),
+                    Modifier::X => (cell.a, cell.b) = (b.b, b.a),
+                    Modifier::I => cell = b,
                 }
-                self.store::<EXT, W>(who, a_at, to_a, watch);
-                self.store::<EXT, W>(who, b_at, to_b, watch);
+                self.store::<EXT, W>(who, a_at, cell, watch);
+                let mut cell = self.core[b_at as usize];
+                match modifier {
+                    Modifier::A => cell.a = a.a,
+                    Modifier::B => cell.b = a.b,
+                    Modifier::AB => cell.b = a.a,
+                    Modifier::BA => cell.a = a.b,
+                    Modifier::F => (cell.a, cell.b) = (a.a, a.b),
+                    Modifier::X => (cell.a, cell.b) = (a.b, a.a),
+                    Modifier::I => cell = a,
+                }
+                self.store::<EXT, W>(who, b_at, cell, watch);
                 self.queues[who].push(next);
             }
             Op::Jme => {

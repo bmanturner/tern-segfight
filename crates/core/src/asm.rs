@@ -14,7 +14,8 @@ pub const MAX_SOURCE: usize = 64 * 1024;
 
 // Strangers' source runs through here on the server, so nothing may grow without end.
 const MAX_LINES: usize = 100_000;
-const MAX_TOKENS: usize = 1_000_000;
+/// Bytes of text that `FOR` and `EQU` may copy or search, all together.
+const MAX_WORK: usize = 16 << 20;
 /// Tokens in one operand or condition.
 const MAX_EXPRESSION: usize = 20_000;
 const MAX_NESTED_EQU: u32 = 32;
@@ -86,8 +87,9 @@ struct Assembler<'r> {
     queue: VecDeque<Line>,
     /// Lines ever put in the queue.
     lines: usize,
-    /// Tokens ever produced by replacing `EQU` names.
-    expanded: usize,
+    /// What is left of [`MAX_WORK`]. Once it is gone, the source is given up.
+    work_left: usize,
+    given_up: bool,
     equs: HashMap<String, Vec<String>>,
     /// The names the last statement defined, if it was an `EQU` that the next line may continue.
     open_equ: Vec<String>,
@@ -112,27 +114,15 @@ struct Scope<'a> {
 
 impl Names for Scope<'_> {
     fn value(&self, name: &str) -> Result<i64, String> {
-        let rules = self.rules;
-        Ok(match name {
-            "CORESIZE" | "READLIMIT" | "WRITELIMIT" => rules.core_size.into(),
-            "MAXPROCESSES" => rules.max_processes.into(),
-            "MAXCYCLES" => rules.max_turns.into(),
-            "MAXLENGTH" => rules.max_length.into(),
-            "MINDISTANCE" => rules.min_distance.into(),
-            "PSPACESIZE" => (rules.core_size / 16).into(),
-            "WARRIORS" => rules.fighters.into(),
-            "ROUNDS" => 1,
-            "VERSION" => 96,
-            "CURLINE" => self.here.into(),
-            _ => {
-                if let Some(&address) = self.labels.get(name) {
-                    return Ok(i64::from(address) - i64::from(self.here));
-                }
-                return register(name)
-                    .map(|i| self.registers[i])
-                    .ok_or_else(|| format!("nothing is called '{name}'"));
-            }
-        })
+        if let Some(value) = constant(name, self.rules, self.here) {
+            return Ok(value);
+        }
+        if let Some(&address) = self.labels.get(name) {
+            return Ok(i64::from(address) - i64::from(self.here));
+        }
+        register(name)
+            .map(|i| self.registers[i])
+            .ok_or_else(|| format!("nothing is called '{name}'"))
     }
 
     fn assign(&mut self, name: &str, value: i64) -> Result<(), String> {
@@ -141,6 +131,23 @@ impl Names for Scope<'_> {
         self.registers[register] = value;
         Ok(())
     }
+}
+
+/// The names every warrior can use.
+fn constant(name: &str, rules: &Rules, here: u32) -> Option<i64> {
+    Some(match name {
+        "CORESIZE" | "READLIMIT" | "WRITELIMIT" => rules.core_size.into(),
+        "MAXPROCESSES" => rules.max_processes.into(),
+        "MAXCYCLES" => rules.max_turns.into(),
+        "MAXLENGTH" => rules.max_length.into(),
+        "MINDISTANCE" => rules.min_distance.into(),
+        "PSPACESIZE" => (rules.core_size / 16).into(),
+        "WARRIORS" => rules.fighters.into(),
+        "ROUNDS" => 1,
+        "VERSION" => 96,
+        "CURLINE" => here.into(),
+        _ => return None,
+    })
 }
 
 /// Single letters nobody defined are variables, in either case, and 0 until assigned.
@@ -163,7 +170,8 @@ impl<'r> Assembler<'r> {
             asserts: Vec::new(),
             queue: VecDeque::new(),
             lines: 0,
-            expanded: 0,
+            work_left: MAX_WORK,
+            given_up: false,
             equs: HashMap::new(),
             open_equ: Vec::new(),
             labels: HashMap::new(),
@@ -174,6 +182,22 @@ impl<'r> Assembler<'r> {
             end: None,
             problems: Vec::new(),
         }
+    }
+
+    /// Pays for copying or searching `bytes` of text.
+    fn charge(&mut self, bytes: usize) -> Result<(), String> {
+        match self.work_left.checked_sub(bytes) {
+            Some(left) => {
+                self.work_left = left;
+                Ok(())
+            }
+            None => Err(self.too_long()),
+        }
+    }
+
+    fn too_long(&mut self) -> String {
+        self.given_up = true;
+        "FOR and EQU make this source far too long".into()
     }
 
     fn problem(&mut self, line: u32, message: impl Into<String>) {
@@ -213,6 +237,10 @@ impl<'r> Assembler<'r> {
                 number,
                 text: text[..at].to_owned(),
             });
+            // After an instruction they are ordinary comments.
+            if !text[..at].trim().is_empty() {
+                continue;
+            }
             match word.to_ascii_lowercase().as_str() {
                 "name" => self.name = said.to_owned(),
                 "author" => self.author = said.to_owned(),
@@ -243,8 +271,7 @@ impl<'r> Assembler<'r> {
                     self.problem(line.number, message);
                 }
             }
-            if self.lines > MAX_LINES {
-                self.problem(line.number, "FOR and EQU make this source far too long");
+            if self.given_up {
                 break;
             }
         }
@@ -326,7 +353,9 @@ impl<'r> Assembler<'r> {
                 if after[..name_length(after)].eq_ignore_ascii_case("EQU") {
                     return Err(format!("'{word}' is already defined"));
                 }
-                let mut lines: Vec<Line> = texts
+                let bytes: usize = texts.iter().map(String::len).sum();
+                self.charge(bytes + after.len())?;
+                let mut lines: Vec<Line> = self.equs[word]
                     .iter()
                     .map(|text| Line {
                         number: line.number,
@@ -337,7 +366,7 @@ impl<'r> Assembler<'r> {
                     last.text.push(' ');
                     last.text.push_str(after);
                 }
-                self.requeue(lines);
+                self.requeue(lines)?;
                 return Ok(true);
             }
             self.pending.push(word.to_owned());
@@ -347,14 +376,19 @@ impl<'r> Assembler<'r> {
     }
 
     /// Puts lines in front of the ones still to be read.
-    fn requeue(&mut self, lines: Vec<Line>) {
+    fn requeue(&mut self, lines: Vec<Line>) -> Result<(), String> {
         self.lines += lines.len();
+        if self.lines > MAX_LINES {
+            return Err(self.too_long());
+        }
         for line in lines.into_iter().rev() {
             self.queue.push_front(line);
         }
+        Ok(())
     }
 
     fn equ(&mut self, text: &str) -> Result<(), String> {
+        self.charge(text.len() * self.pending.len().max(self.open_equ.len()))?;
         if self.pending.is_empty() {
             if self.open_equ.is_empty() {
                 return Err("EQU needs a name before it".into());
@@ -368,9 +402,7 @@ impl<'r> Assembler<'r> {
         }
         let names = std::mem::take(&mut self.pending);
         for name in &names {
-            if self.equs.contains_key(name) || self.labels.contains_key(name) {
-                return Err(format!("'{name}' is already defined"));
-            }
+            self.check_new(name)?;
             self.equs.insert(name.clone(), vec![text.to_owned()]);
         }
         self.open_equ = names;
@@ -400,52 +432,61 @@ impl<'r> Assembler<'r> {
             body.push(next);
         }
         let count = usize::try_from(count?.max(0)).unwrap_or(usize::MAX);
-        if count.saturating_mul(body.len()) > MAX_LINES {
-            self.problem(line, format!("FOR {count} makes this source far too long"));
+        if count == 0 || body.is_empty() {
             return Ok(());
         }
-        let inside = index
-            .as_ref()
-            .map_or_else(HashSet::new, |index| self.equs_with(index));
+        if count.saturating_mul(body.len()) > MAX_LINES {
+            return Err(self.too_long());
+        }
         let mut lines = Vec::with_capacity(count * body.len());
+        let Some(index) = index else {
+            let bytes: usize = body.iter().map(|line| line.text.len()).sum();
+            self.charge(bytes.saturating_mul(count))?;
+            for _ in 0..count {
+                lines.extend_from_slice(&body);
+            }
+            return self.requeue(lines);
+        };
+        let inside = self.equs_with(&index)?;
         for i in 1..=count {
             let number = format!("{i:02}");
             for line in &body {
-                let Some(index) = &index else {
-                    lines.push(line.clone());
-                    continue;
-                };
-                let mut text = String::with_capacity(line.text.len());
-                self.substitute(&line.text, index, &number, &inside, 0, &mut text)?;
+                // An EQU keeps its text as written; the counter goes in where the EQU is used.
+                let (text, kept) = line.text.split_at(equ_text(&line.text));
+                let mut out = String::with_capacity(line.text.len());
+                self.substitute(text, &index, &number, &inside, 0, &mut out)?;
+                out.push_str(kept);
+                self.charge(out.len())?;
                 // An EQU of several lines becomes several lines here.
-                lines.extend(text.split('\n').map(|text| Line {
+                lines.extend(out.split('\n').map(|text| Line {
                     number: line.number,
                     text: text.to_owned(),
                 }));
             }
         }
-        self.requeue(lines);
-        Ok(())
+        self.requeue(lines)
     }
 
     /// The `EQU` names whose text mentions `index`, directly or through others.
-    fn equs_with(&self, index: &str) -> HashSet<String> {
-        let mut found = HashSet::new();
-        loop {
-            let before = found.len();
-            for (name, texts) in &self.equs {
-                if !found.contains(name)
-                    && texts
-                        .iter()
-                        .any(|text| words(text).any(|word| word == index || found.contains(word)))
-                {
-                    found.insert(name.clone());
-                }
-            }
-            if found.len() == before {
-                return found;
+    fn equs_with(&mut self, index: &str) -> Result<HashSet<String>, String> {
+        let bytes = self.equs.values().flatten().map(String::len).sum();
+        self.charge(bytes)?;
+        let mut mentioned_by: HashMap<&str, Vec<&str>> = HashMap::new();
+        for (name, texts) in &self.equs {
+            for word in texts.iter().flat_map(|text| words(text)) {
+                mentioned_by.entry(word).or_default().push(name);
             }
         }
+        let mut found = HashSet::new();
+        let mut next = vec![index];
+        while let Some(word) = next.pop() {
+            for &name in mentioned_by.get(word).into_iter().flatten() {
+                if found.insert(name.to_owned()) {
+                    next.push(name);
+                }
+            }
+        }
+        Ok(found)
     }
 
     /// Replaces the name `index`, and `&index` at the end of a longer name, by `number`, and does so
@@ -460,12 +501,12 @@ impl<'r> Assembler<'r> {
         depth: u32,
         out: &mut String,
     ) -> Result<(), String> {
-        self.expanded += 1;
         if depth > MAX_NESTED_EQU {
             return Err("an EQU here is defined by itself".into());
         }
-        if self.expanded > MAX_TOKENS || out.len() > MAX_SOURCE {
-            return Err("EQU makes this source far too long".into());
+        self.charge(text.len())?;
+        if out.len() > MAX_SOURCE {
+            return Err(self.too_long());
         }
         let mut rest = text;
         while let Some(c) = rest.chars().next() {
@@ -518,28 +559,44 @@ impl<'r> Assembler<'r> {
             line,
             op,
             modifier,
-            operands: operands.to_owned(),
+            // Past the limit only the number of instructions still matters.
+            operands: if address < self.rules.max_length {
+                operands.to_owned()
+            } else {
+                String::new()
+            },
         });
         Ok(())
     }
 
+    /// Refuses a second meaning. pMARS drops such a line, instruction and all; nobody means that.
+    fn check_new(&self, name: &str) -> Result<(), String> {
+        if constant(name, self.rules, 0).is_some() {
+            Err(format!("'{name}' already means something in every warrior"))
+        } else if self.equs.contains_key(name) || self.labels.contains_key(name) {
+            Err(format!("'{name}' is already defined"))
+        } else {
+            Ok(())
+        }
+    }
+
     fn place_labels(&mut self, line: u32, address: u32) {
         for label in std::mem::take(&mut self.pending) {
-            // pMARS warns here and drops the whole line, instruction and all. Nobody means that.
-            if self.equs.contains_key(&label) || self.labels.contains_key(&label) {
-                self.problem(line, format!("'{label}' is already defined"));
-            } else {
-                self.labels.insert(label, address);
+            match self.check_new(&label) {
+                Ok(()) => {
+                    self.labels.insert(label, address);
+                }
+                Err(message) => self.problem(line, message),
             }
         }
     }
 
     /// The tokens of `text` with every `EQU` name replaced.
     fn expand(&mut self, text: &str, depth: u32, out: &mut Vec<Token>) -> Result<(), String> {
+        self.charge(text.len())?;
         for token in tokens(text)? {
-            self.expanded += 1;
-            if self.expanded > MAX_TOKENS || out.len() > MAX_EXPRESSION {
-                return Err("EQU makes this source far too long".into());
+            if out.len() > MAX_EXPRESSION {
+                return Err(self.too_long());
             }
             let Token::Name(name) = &token else {
                 out.push(token);
@@ -723,6 +780,27 @@ fn block_word(text: &str) -> Option<Block> {
         }
         let after = after.trim_start();
         rest = after.strip_prefix(':').unwrap_or(after).trim_start();
+    }
+}
+
+/// Where the text of an `EQU` begins in a line that defines one; the line's length in any other.
+fn equ_text(line: &str) -> usize {
+    let mut at = 0;
+    loop {
+        let rest = &line[at..];
+        let start = at + rest.len() - rest.trim_start_matches([' ', '\t', ':']).len();
+        let rest = &line[start..];
+        let length = rest
+            .find(|c| !(expr::is_name_part(c) || c == '&'))
+            .unwrap_or(rest.len());
+        let word = &rest[..length];
+        at = start + length;
+        if word.eq_ignore_ascii_case("EQU") {
+            return at;
+        }
+        if !word.starts_with(expr::is_name_start) || Op::parse(word).is_some() {
+            return line.len();
+        }
     }
 }
 

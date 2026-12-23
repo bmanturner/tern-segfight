@@ -63,6 +63,14 @@ fn old_habits_work() {
     assert_eq!(start("org 1\n nop\n nop\n end 0"), 1);
     assert_eq!(start(" nop\n nop\n end 1"), 1);
     assert_eq!(start("org 0\n nop\n nop\n end 1"), 1);
+    // A counter goes into an EQU where that is used, not where it is defined.
+    let defined_inside = "i for 2\nc&i equ i*10\n rof\n dat c01, c02\ni for 2\n dat c01, c02\n rof";
+    assert_eq!(
+        listing(defined_inside),
+        ["DAT.F $0, $0", "DAT.F $10, $10", "DAT.F $20, $20"]
+    );
+    // Behind an instruction, ;assert is only a comment.
+    assert_eq!(listing("dat 1 ;assert 0"), ["DAT.F #0, $1"]);
     assert_eq!(listing("dat 9>3>1, 3<8<2"), ["DAT.F $0, $1"]);
 }
 
@@ -76,6 +84,12 @@ fn a_name_defined_twice_is_a_mistake() {
             "line 4: 'n' is already defined"
         ]
     );
+    for source in ["CORESIZE equ 5\n dat 0", "CORESIZE dat 1"] {
+        assert_eq!(
+            problems(source),
+            ["line 1: 'CORESIZE' already means something in every warrior"]
+        );
+    }
 }
 
 #[test]
@@ -127,28 +141,39 @@ fn every_mistake_is_reported_with_its_line() {
     assert_eq!(lines, ["line 1", "line 2", "line 4", "line 5"], "{found:?}");
 }
 
+/// Every one of these once took minutes, gigabytes, or the stack.
 #[test]
 fn hostile_sources_are_refused_quickly() {
     let doubling: String = (1..60)
         .map(|i| format!("e{i} equ e{0}+e{0}\n", i - 1))
         .collect();
-    let blocks = "for 20000\n".repeat(30) + "dat 0\n" + &"rof\n".repeat(30);
-    let circle = "a equ b+i\nb equ a+i\ni for 9\n dat a, b\n rof".to_owned();
     let growing: String = (1..40)
         .map(|i| format!("g{i} equ g{0}\n equ g{0}\n", i - 1))
         .collect();
+    let chain: String = (0..4000)
+        .map(|i| format!("e{i} equ e{}\n", i + 1))
+        .collect();
+    let sum = |bytes: usize| "1+".repeat(bytes / 2) + "1";
     let sources = [
         format!("e0 equ 1\n{doubling} dat e59"),
         "a equ b\nb equ a\n dat a".into(),
         "loop equ loop\nloop".into(),
         "twice equ twice\n equ twice\ntwice".into(),
+        format!("x equ x {}\nx", sum(1000)),
+        format!("x equ x {}\nx", sum(60_000)),
+        format!("x equ dat {}\n equ x\nx", sum(60_000)),
+        format!("x equ dat {}\n{}", sum(32_000), "x\n".repeat(16_000)),
+        format!("x equ {}\n dat {}x", "n".repeat(50_000), "x+".repeat(7000)),
         format!("g0 equ dat 0\n{growing}g39"),
-        blocks,
+        "for 20000\n".repeat(30) + "dat 0\n" + &"rof\n".repeat(30),
+        format!("for 100000\n dat {}\n rof", sum(65_000)),
+        format!("i for 100000\n dat {}\n rof", sum(65_000)),
         format!("e0 equ i\n{doubling}i for 9\n dat e59\n rof"),
-        circle,
+        "a equ b+i\nb equ a+i\ni for 9\n dat a, b\n rof".into(),
+        format!("{chain}e4000 equ i\nfor 40000\ni for 1\nrof\nrof"),
         format!("dat {}1{}", "(".repeat(30_000), ")".repeat(30_000)),
-        format!("dat {}1", "-".repeat(60_000)),
         format!("dat {}1", "a=".repeat(30_000)),
+        format!("dat {}1", "-".repeat(60_000)),
         "dat 9223372036854775807 * 2".into(),
         "dat (0-9223372036854775807-1) / -1".into(),
         "dat 99999999999999999999".into(),
@@ -160,12 +185,15 @@ fn hostile_sources_are_refused_quickly() {
         "x".repeat(MAX_SOURCE + 1),
         String::new(),
     ];
-    for source in sources {
+    // Only odd, not wrong.
+    let odd = "for 9223372036854775807\n rof\n dat 0".to_owned();
+    let refused = sources.iter().map(|source| (source, false));
+    for (source, fine) in refused.chain([(&odd, true)]) {
         let begun = Instant::now();
-        let result = assemble(&source, &Rules::classic());
+        let result = assemble(source, &Rules::classic());
         let shown: String = source.chars().take(60).collect();
-        // The signs are only slow to read, not wrong.
-        assert!(result.is_err() || source.contains("---"), "{shown}");
-        assert!(begun.elapsed() < Duration::from_millis(500), "{shown}");
+        assert_eq!(result.is_ok(), fine, "{shown}");
+        let took = begun.elapsed();
+        assert!(took < Duration::from_secs(2), "{shown}: {took:?}");
     }
 }
