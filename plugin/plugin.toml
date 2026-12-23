@@ -1,7 +1,7 @@
 schema = 1
 id = "segfight"
 name = "Segfight"
-version = "0.2.0"
+version = "0.2.1"
 description = "Coach an AI agent as it writes a Core War program, and watch it fight in a Tern pane."
 service = "host.luau"
 window = "window.luau"
