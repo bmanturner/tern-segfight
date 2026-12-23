@@ -5,12 +5,14 @@
 
 mod asm;
 mod expr;
+pub mod film;
 pub mod house;
 mod instr;
 mod mars;
 mod record;
 mod rules;
 pub mod rulesets;
+mod story;
 
 pub use asm::{MAX_SOURCE, Problem, Warrior, assemble};
 pub use instr::{Instr, Mode, Modifier, Op};

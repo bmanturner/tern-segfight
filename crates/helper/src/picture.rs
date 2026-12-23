@@ -3,7 +3,7 @@
 use ab_glyph::{Font, FontRef, GlyphId, PxScale, point};
 use segfight_core::Record;
 
-use crate::film::Film;
+use segfight_core::film::Film;
 
 type Colour = [u8; 3];
 
@@ -15,29 +15,32 @@ const RIGHT: i32 = WIDTH - LEFT;
 const PANEL_WIDTH: i32 = RIGHT - LEFT;
 const PANEL_HEIGHT: i32 = 600;
 
-const BACKGROUND: Colour = [0x28, 0x28, 0x28];
-const PANEL: Colour = [0x32, 0x30, 0x2f];
-const TEXT: Colour = [0xeb, 0xdb, 0xb2];
-const DIM: Colour = [0xa8, 0x99, 0x84];
-/// The player's colour, then the rivals'. The last eight were searched for: the closest two of all
-/// ten are as far apart as possible, also as colour-blind people see them. The first ones differ most.
+/// The website's colours: ink on a lime building front, and the match behind a dark window.
+const BACKGROUND: Colour = [0xd4, 0xff, 0x3a];
+const PANEL: Colour = [0x00, 0x30, 0x3a];
+const TEXT: Colour = PANEL;
+const DIM: Colour = [0x2a, 0x5c, 0x3a];
+/// The player's colour, then the rivals': the city's hues (`web/city.js`), stronger, as a cell is
+/// only a few pixels here.
 const FIGHTERS: [Colour; 10] = [
-    [0x83, 0xa5, 0x98],
-    [0xfe, 0x80, 0x19],
-    [0xff, 0xff, 0x88],
-    [0xdd, 0x88, 0xff],
-    [0xaa, 0xff, 0xff],
-    [0xcc, 0x22, 0xff],
-    [0x22, 0xdd, 0xaa],
-    [0xbb, 0xdd, 0x00],
-    [0x11, 0x88, 0xaa],
-    [0xff, 0x00, 0x00],
+    [0xff, 0x4a, 0xa6],
+    [0xe8, 0xf6, 0xff],
+    [0xff, 0xd9, 0x3a],
+    [0xb0, 0x7c, 0xff],
+    [0xff, 0x8a, 0x3a],
+    [0x3f, 0xe0, 0xb0],
+    [0xd9, 0xb9, 0x8a],
+    [0xff, 0x3a, 0x2a],
+    [0x9a, 0xd6, 0x00],
+    [0x8a, 0x97, 0xad],
 ];
 
 const SITE: &str = "segfight.foglet.io";
 
 const HEADLINE: f32 = 120.0;
 const SMALLEST_HEADLINE: f32 = 64.0;
+/// How far the headline stands out, in the winner's colour.
+const DEPTH: i32 = 14;
 const REASON: f32 = 34.0;
 const SMALLEST_REASON: f32 = 24.0;
 const SMALL: f32 = 24.0;
@@ -47,8 +50,8 @@ const BETWEEN: i32 = 36;
 
 /// The picture as a PNG, with `side` as the player.
 pub fn draw(film: &Film, side: usize) -> Vec<u8> {
-    let bold = Face::new(include_bytes!("../fonts/Geist-ExtraBold.ttf"), -0.01);
-    let plain = Face::new(include_bytes!("../fonts/Geist-Regular.ttf"), 0.0);
+    let bold = Face::new(include_bytes!("../fonts/Anybody-Wide-Black.ttf"), -0.01);
+    let plain = Face::new(include_bytes!("../fonts/Anybody-SemiBold.ttf"), 0.0);
     let colour = |who: usize| match who {
         _ if who == side => FIGHTERS[0],
         _ if who < side => FIGHTERS[who + 1],
@@ -120,8 +123,20 @@ pub fn draw(film: &Film, side: usize) -> Vec<u8> {
 
     let mut canvas = Canvas::new();
     let mut baseline = top - above + headline_height;
-    let ink = film.winner.map_or(TEXT, colour);
-    canvas.text(&bold, headline_size, LEFT, baseline, ink, &headline);
+    if let Some(winner) = film.winner {
+        for far in (1..=DEPTH).rev() {
+            let up = baseline - far / 2;
+            canvas.text(
+                &bold,
+                headline_size,
+                LEFT + far,
+                up,
+                colour(winner),
+                &headline,
+            );
+        }
+    }
+    canvas.text(&bold, headline_size, LEFT, baseline, TEXT, &headline);
     baseline += 24;
     for line in &reason {
         baseline += reason_step;
@@ -160,7 +175,7 @@ pub fn draw(film: &Film, side: usize) -> Vec<u8> {
         let sign_top = baseline - plain.capital(SMALL) as i32 + down;
         canvas.fill(x, sign_top, SIGN - 10, height, colour(who));
         let name = plain.cut(name, "", SMALL, (room - SIGN - BETWEEN / 2) as f32);
-        canvas.text(&plain, SMALL, x + SIGN, baseline, colour(who), &name);
+        canvas.text(&plain, SMALL, x + SIGN, baseline, TEXT, &name);
         x += widths[who];
     }
     baseline = top + PANEL_HEIGHT + below;
@@ -300,7 +315,7 @@ impl Face {
 
     /// How tall a capital letter is.
     fn capital(&self, size: f32) -> f32 {
-        0.71 * size
+        0.675 * size
     }
 
     /// The size at which `text` fits the picture's width, within limits.

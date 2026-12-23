@@ -5,8 +5,8 @@ use std::fmt::Write;
 
 use segfight_core::{Instr, Match, Record, Warrior, Watch};
 
-use crate::film::Film;
-use crate::story::thousands;
+use segfight_core::film::Film;
+use segfight_core::film::thousands;
 
 /// Instructions shown before a warrior's death.
 const LAST_STEPS: usize = 12;

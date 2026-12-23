@@ -2,7 +2,7 @@
 
 use std::collections::HashMap;
 
-use segfight_core::Match;
+use crate::Match;
 
 /// How long the opening is studied for, in turns.
 const OPENING: u32 = 1500;
@@ -128,7 +128,7 @@ impl Story {
             let text = if processes >= actor.told.saturating_mul(4) {
                 actor.told = processes;
                 format!(
-                    "{} is up to {} processes.",
+                    "{} has passed {} processes.",
                     actor.name,
                     thousands(processes)
                 )
@@ -142,12 +142,11 @@ impl Story {
             } else if !actor.faded && actor.peak >= 12 && processes * 4 <= actor.peak {
                 actor.faded = true;
                 if processes == 1 {
-                    format!("{} is down to its last process.", actor.name)
+                    format!("{} fell to its last process.", actor.name)
                 } else {
                     format!(
-                        "{} is down to {} processes from {}.",
+                        "{} has lost most of its {} processes.",
                         actor.name,
-                        processes,
                         thousands(actor.peak)
                     )
                 }

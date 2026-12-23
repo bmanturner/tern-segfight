@@ -3,10 +3,8 @@
 //! Commands for people and agents print text. Those under `plugin` serve the Tern plugin and print
 //! JSON. A failure is one or more sentences on stderr and exit code 1.
 
-mod film;
 mod home;
 mod picture;
-mod story;
 mod tell;
 
 use std::ffi::OsString;
@@ -15,15 +13,14 @@ use std::io::{self, Read, Write as _};
 use std::process::ExitCode;
 
 use lexopt::prelude::*;
+use segfight_core::film::{Film, thousands};
 use segfight_core::{
     Fighter, MAX_SOURCE, Op, Outcome, Problem, Record, Rules, Setup, Warrior, assemble, play,
     rulesets,
 };
 use serde_json::{Value, json};
 
-use film::Film;
 use home::{Entry, Home, SOURCE_FILE};
-use story::thousands;
 
 const HELP: &str = "\
 segfight: Core War for you and your agent

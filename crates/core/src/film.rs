@@ -5,10 +5,11 @@
 //! printable, never escaped in JSON, and quick to read in Luau. A *run* is five digits: three for its
 //! first cell, one for its length, one for the owner (0 for nobody, else the fighter's index plus one).
 
-use segfight_core::{Outcome, Record, RecordError, Rules, Watch};
+use crate::{Outcome, Record, RecordError, Rules, Watch};
 use serde::Serialize;
 
 use crate::story::Story;
+pub use crate::story::thousands;
 
 /// Frame 0 is the start, so a film has one frame more: as many as Tern's slider has steps.
 const MAX_FRAMES: u32 = 1000;
@@ -316,7 +317,7 @@ fn shoot(record: &Record, most: u32) -> Result<Film, RecordError> {
 
 #[cfg(test)]
 mod tests {
-    use segfight_core::{Fighter, Setup, rulesets};
+    use crate::{Fighter, Setup, rulesets};
 
     use super::*;
 

@@ -8,7 +8,7 @@ cargo about generate --config about.toml --manifest-path crates/helper/Cargo.tom
 {
 	cat "$out.new"
 	printf '\n------------------------------------------------------------------------\n'
-	printf 'The typeface Geist, in the pictures of matches:\n\n'
+	printf 'The typeface Anybody, in the pane and in the pictures of matches:\n\n'
 	cat crates/helper/fonts/OFL.txt
 } > "$out"
 rm "$out.new"
