@@ -11,7 +11,7 @@ mod tell;
 
 use std::ffi::OsString;
 use std::fmt::Write;
-use std::io::Read;
+use std::io::{self, Read, Write as _};
 use std::process::ExitCode;
 
 use lexopt::prelude::*;
@@ -66,15 +66,18 @@ struct Options {
 }
 
 fn main() -> ExitCode {
-    match options().and_then(|options| run(&options)) {
+    let (told, code) = match options().and_then(|options| run(&options)) {
         Ok(text) => {
-            print!("{text}");
-            ExitCode::SUCCESS
+            let mut out = io::stdout().lock();
+            let told = out.write_all(text.as_bytes()).and_then(|()| out.flush());
+            (told, ExitCode::SUCCESS)
         }
-        Err(why) => {
-            eprintln!("{why}");
-            ExitCode::FAILURE
-        }
+        Err(why) => (writeln!(io::stderr(), "{why}"), ExitCode::FAILURE),
+    };
+    match told {
+        // Whoever asked has left, such as `| head -1`; `print!` would panic.
+        Err(e) if e.kind() != io::ErrorKind::BrokenPipe => ExitCode::FAILURE,
+        _ => code,
     }
 }
 
@@ -348,7 +351,7 @@ fn one_match(options: &Options, what: &[&str]) -> Result<Record, String> {
 fn opponents(options: &Options) -> Result<String, String> {
     let mut out = String::from("Practice warriors:\n");
     for entry in home::practice() {
-        let strategy = home::comment(&entry.source, "strategy").unwrap_or_default();
+        let strategy = home::strategy(&entry.source);
         let _ = writeln!(out, "  {:<24} {strategy}", entry.name);
     }
     let own = options.home.warriors().map_err(|e| e.to_string())?;
@@ -482,9 +485,7 @@ fn state(home: &Home) -> Result<Value, String> {
             Err(why) => value["problems"] = json!([why]),
             Ok(entry) => {
                 let fits = home::fits(&entry.source, &known);
-                if let Some(strategy) = home::comment(&entry.source, "strategy") {
-                    value["strategy"] = strategy.into();
-                }
+                value["strategy"] = home::strategy(&entry.source).into();
                 // The rules it was made for decide what to report.
                 let rules = known.iter().find(|rules| fits.contains(&rules.id.as_str()));
                 match assemble(&entry.source, rules.unwrap_or(rulesets::classic())) {
@@ -524,7 +525,7 @@ fn state(home: &Home) -> Result<Value, String> {
     let opponent = |entry: &Entry| {
         json!({
             "name": entry.name,
-            "strategy": home::comment(&entry.source, "strategy").unwrap_or_default(),
+            "strategy": home::strategy(&entry.source),
             "fits": home::fits(&entry.source, &known),
         })
     };

@@ -355,6 +355,14 @@ pub fn comment<'s>(source: &'s str, word: &str) -> Option<&'s str> {
         .map(str::trim)
 }
 
+/// The `;strategy` lines as one.
+pub fn strategy(source: &str) -> String {
+    let lines = source
+        .lines()
+        .filter_map(|line| line.strip_prefix(";strategy "));
+    lines.map(str::trim).collect::<Vec<_>>().join(" ")
+}
+
 /// Which of `known` let `source` fight.
 pub fn fits<'r>(source: &str, known: &'r [Rules]) -> Vec<&'r str> {
     known

@@ -70,7 +70,7 @@ function pages.warrior(page, view, model)
 		empty(page, "Its folder is gone.")
 		return
 	end
-	if view.strategy then
+	if view.strategy and view.strategy ~= "" then
 		el(page, "strategy", "p", "", view.strategy)
 	end
 	if view.problems then
@@ -305,7 +305,7 @@ function pages.account(page, view, model, tools)
 		parts.act(bar, "delete", "Delete account", function(ui, ev)
 			tools.confirm(ui, ev.key, {
 				title = "Delete your account?",
-				detail = "Your GitHub name and id go. Your warriors stay on the ladder under \"deleted player\", with their programs as you published them. You can sign in again after 30 days; until then a scrambled form of your id is kept, so that nobody can leave and enter twice.",
+				message = "Your GitHub name and id go. Your warriors stay on the ladder under \"deleted player\", with their programs as you published them. You can sign in again after 30 days; until then a scrambled form of your id is kept, so that nobody can leave and enter twice.",
 				confirm = "Delete account",
 				destructive = true,
 				default = "cancel",
