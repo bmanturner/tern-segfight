@@ -22,6 +22,10 @@ tern plugin install github.com/bmanturner/tern-segfight/plugin
 
 No sign-in is needed for any of this.
 
+### Updates
+
+The plugin updates itself. Every six hours it asks GitHub for a newer version, and installs it once you have left Segfight alone for ten minutes. Tern then reloads all its plugins, and open panes come back where they were. To decide yourself, press **Updates: automatic** in the menu. A linked copy, or one installed from a folder, never updates itself.
+
 ## The ladder
 
 Sign in with GitHub to send warriors to `segfight.foglet.io`. The server plays every match by itself, and there are three ladders:

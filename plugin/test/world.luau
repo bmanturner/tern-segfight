@@ -93,6 +93,9 @@ function world.new()
 			return value
 		end,
 		render = function() end,
+		updates = function()
+			return self.updates
+		end,
 		open_agent = function(ticket, dir, say)
 			table.insert(self.told, { ticket = ticket, dir = dir, say = say })
 		end,

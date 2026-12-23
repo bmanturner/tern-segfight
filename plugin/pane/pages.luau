@@ -48,6 +48,20 @@ function pages.menu(page, view, model)
 	button(foot, "rules", "Rules", "rules")
 	button(foot, "account", view.account, "account")
 	button(foot, "calm", if model.calm then "Motion: calm" else "Motion: full", "calm")
+	local update = view.update
+	if update then
+		button(foot, "updates", if update.by_hand then "Updates: by hand" else "Updates: automatic", "updates")
+		if update.text then
+			el(page, "update", "p", "sg-dim", update.text)
+			local bar = el(page, "update_bar", "div", "sg-bar")
+			if update.offer then
+				button(bar, "update_now", "Update now", "update_now")
+			end
+			if update.offer or update.news then
+				button(bar, "changes", "What changed", "changes")
+			end
+		end
+	end
 end
 
 function pages.warriors(page, view, model)

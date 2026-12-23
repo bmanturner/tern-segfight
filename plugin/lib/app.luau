@@ -24,6 +24,8 @@ export type Outside = {
 	now: () -> number, -- Unix seconds
 	encode: (value: any) -> string,
 	render: () -> (),
+	-- Keeps this copy up to date (lib/update); nil for a copy that cannot be.
+	updates: () -> any,
 	-- `ticket` is a random word nobody else can know; see host.luau.
 	open_agent: (ticket: string, dir: string, say: string?) -> (),
 	open: (what: string) -> (),
@@ -826,6 +828,24 @@ function app.new(out: Outside)
 			calm = not calm
 			out.remember("calm", calm)
 		end,
+		updates = function()
+			local updates = out.updates()
+			if updates then
+				updates.switch()
+			end
+		end,
+		update_now = function()
+			local updates = out.updates()
+			if updates then
+				updates.install_now()
+			end
+		end,
+		changes = function()
+			local updates = out.updates()
+			if updates then
+				out.browse(updates.view().changes)
+			end
+		end,
 	}
 
 	-- What each screen shows.
@@ -877,6 +897,7 @@ function app.new(out: Outside)
 			local count = if home then #home.warriors else 0
 			local first = home and home.warriors[1]
 			local week = season_of("weekly")
+			local updates = out.updates()
 			return {
 				items = {
 					{
@@ -900,6 +921,7 @@ function app.new(out: Outside)
 				cells = if week then week.rules.core_size else nil,
 				week = if week then `This week: {week.rules.name}. {week.rules.summary} {ends(week)}` else ladders_bad,
 				account = if me then me.player.name elseif token then "Account" else "Sign in",
+				update = if updates then updates.view() else nil,
 			}
 		end,
 
@@ -1184,6 +1206,10 @@ function app.new(out: Outside)
 			screen = pane.screen,
 			about = if pane.screen == "match" then { id = about.id, score = about.score } else about,
 		}
+	end
+
+	function self.signing_in(): boolean
+		return flow ~= nil and not flow.over
 	end
 
 	-- Reads the token stored by an earlier session.

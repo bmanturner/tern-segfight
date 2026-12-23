@@ -3,8 +3,12 @@
 -- everything.
 
 local app = require("./lib/app")
+local update = require("./lib/update")
 
 local HELPER = "bin/segfight"
+local VERSION = update.version(tern.fs.read(tern.plugin.dir .. "/plugin.toml")) or "0.0.0"
+-- How long nobody has touched a pane before one may be interrupted.
+local QUIET = 10 * 60 -- s
 local LINUX = tern.runtime.os == "linux"
 -- What the window half may ask for once, by ticket: opening an agent somewhere, with something to say.
 -- Any page or terminal can hold a `segfight://` link, so a link carries nothing but the ticket, which
@@ -17,6 +21,7 @@ local blocks: { [any]: BlockCx } = {}
 local open: { [any]: boolean } = {} -- the states of open panes
 local acting: BlockCx? = nil -- the pane whose event is being handled
 local acting_window: string? = nil -- the window that sent it
+local touched = os.time() -- when a player last did something in a pane
 
 -- Runs `fn` later on behalf of the pane that is acting now.
 local function on_behalf(fn: (...any) -> ()): (...any) -> ()
@@ -34,6 +39,15 @@ local function run(argv: { string }, stdin: string?, done: (result: any) -> ())
 		done({ status = -1, stdout = "", stderr = tostring(why) })
 	end
 end
+
+local function render()
+	for _, cx in blocks do
+		cx:render()
+	end
+end
+
+-- Set below, when this copy can be updated.
+local updates: any = nil
 
 local game = app.new({
 	helper = function(args, stdin, done)
@@ -54,7 +68,7 @@ local game = app.new({
 	end,
 
 	ask = function(method, path, token, body, done)
-		local headers: { [string]: string } = { ["User-Agent"] = "segfight-plugin/0.1.0" }
+		local headers: { [string]: string } = { ["User-Agent"] = `segfight-plugin/{VERSION}` }
 		if token then
 			headers.Authorization = `Bearer {token}`
 		end
@@ -85,10 +99,9 @@ local game = app.new({
 	end,
 	now = os.time,
 	encode = tern.json.encode,
-	render = function()
-		for _, cx in blocks do
-			cx:render()
-		end
+	render = render,
+	updates = function()
+		return updates
 	end,
 
 	-- Only the window half can open agents.
@@ -113,6 +126,64 @@ local game = app.new({
 	recall = tern.kv.get,
 })
 game.start()
+
+local function origin(): update.Origin?
+	local record = tern.plugin.dir .. "/.tern-origin.json"
+	if not tern.fs.exists(record) then
+		return nil
+	end
+	local ok, parsed = pcall(tern.json.decode, tern.fs.read(record))
+	return if ok then update.origin(parsed) else nil
+end
+
+local from = origin()
+if from then
+	updates = update.new({
+		own = VERSION,
+		origin = from,
+		look = function(address, done)
+			tern.fetch(address, { timeout_ms = 15_000 }, function(result)
+				done(if result.status == 200 then result.body else nil)
+			end)
+		end,
+		install = function(source, done)
+			-- The daemon's PATH may lack `tern`; these are where Tern puts it.
+			local home = tern.getenv("HOME") or ""
+			local path = `{tern.getenv("PATH") or "/usr/bin:/bin"}:/Applications/Tern.app/Contents/MacOS:{home}/.local/bin:/usr/local/bin:/opt/homebrew/bin`
+			local ok, why = pcall(
+				tern.process.run,
+				{ "/usr/bin/env", "tern", "plugin", "install", source, "--force" },
+				-- Nobody is there to type a password.
+				{ env = { PATH = path, GIT_TERMINAL_PROMPT = "0" }, timeout_ms = 180_000 },
+				function(result)
+					done(
+						result.status == 0,
+						if result.timed_out then "it took too long." else result.stderr:match("[^\n]+") or "nobody said why."
+					)
+				end
+			)
+			if not ok then
+				done(false, tostring(why))
+			end
+		end,
+		quiet = function()
+			for state in open do
+				if state.busy or os.time() - touched < QUIET then
+					return false
+				end
+			end
+			return not game.signing_in()
+		end,
+		after = function(ms, fn)
+			tern.timer(ms, fn)
+		end,
+		now = os.time,
+		remember = tern.kv.set,
+		recall = tern.kv.get,
+		render = render,
+	})
+	updates.start()
+end
 
 tern.on("message", function(ev: HostMessage): any
 	local ticket = ev.data.ticket
@@ -139,10 +210,9 @@ tern.block.define("game", {
 	end,
 	event = function(state, ev, cx)
 		acting, acting_window = cx, ev.window
+		touched = os.time()
 		game.event(state, ev.ev, ev.value or "")
-		for _, block in blocks do
-			block:render()
-		end
+		render()
 	end,
 	resize = function(state, cols, rows, cx)
 		state.size = `{cols}x{rows}`

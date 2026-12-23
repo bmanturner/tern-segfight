@@ -20,7 +20,8 @@ Rules:
 - pMARS is a test tool under the GPL: never read or copy its code here. Published warriors belong to their authors: commit names, links, checksums and results, never sources. House warriors are our own work.
 - A ruleset that has been played on the ladder never changes; add another. New fields need a new `RULES_VERSION`, so that old programs refuse them instead of playing something else.
 - A change to the helper's commands also updates `crates/helper/templates/AGENTS.md`, the guide players' agents work from.
-- After changing Rust, `./scripts/build-helper.sh` puts the helper for this computer into `plugin/bin`; before a release, `--all` builds all four.
+- **Installed copies update themselves** (`plugin/lib/update.luau`): when the version in `plugin/plugin.toml` on main goes up, whatever main holds then runs on every player's computer within hours. So only `./scripts/release.sh VERSION` changes the version, after `CHANGELOG.md` has a section for it. It builds all helpers, runs every check, and loads the plugin in a Tern of its own (`./scripts/try-plugin.sh`). New installs get main as it is, so keep it working between releases too.
+- After changing Rust, `./scripts/build-helper.sh` puts the helper for this computer into `plugin/bin` (`--all`: for all four systems).
 - JSON for the plugin never contains `null`; leave the field out.
 - The website is `crates/server/web/`, built into the server: no build step, and nothing loaded from elsewhere. `src/page.rs` fills the template.
 - `plugin/pane/glyphs.luau` is made by `scripts/lettering.py`. A path in a pane's canvas counts in hundredths of a pixel (Tern 1.0.3), a rectangle in pixels.

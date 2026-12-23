@@ -256,6 +256,121 @@ do
 	check.is("offline", w.pane.bad, "The ladder cannot be reached. Practice works without it.")
 end
 
+-- Updates: where from, and when.
+do
+	local update = require("../lib/update")
+	local ORIGIN = { url = "https://github.com/bmanturner/tern-segfight", path = "plugin", commit = "abc" }
+	local from = update.origin(ORIGIN) :: any
+	check.is("what is installed", from.source, "github.com/bmanturner/tern-segfight/plugin")
+	check.is(
+		"where the newest version stands",
+		from.manifest,
+		"https://raw.githubusercontent.com/bmanturner/tern-segfight/HEAD/plugin/plugin.toml"
+	)
+	for _, url in { "https://example.com/a/b", "https://github.com/a/b/c", "http://github.com/a/b", "https://github.com/a b/c" } do
+		check.is(`not from {url}`, update.origin({ url = url, path = "plugin" }), nil)
+	end
+	check.is("no way out of the repository", update.origin({ url = ORIGIN.url, path = "../x" }), nil)
+	check.is("no origin", update.origin(nil), nil)
+	check.is("ten comes after nine", update.newer("0.10.0", "0.9.9"), true)
+	check.is("the same is not newer", update.newer("0.2.0", "0.2.0"), false)
+	check.is("an odd version is none", update.version('schema = 1\nversion = "soon"'), nil)
+
+	local HOUR = 3600
+	local function copy(own: string, kept: any?)
+		local w = { clock = 1e6, kept = kept or {}, looks = {}, installs = {}, quiet = true } :: any
+		w.updates = update.new({
+			own = own,
+			origin = from,
+			look = function(_, done)
+				table.insert(w.looks, done)
+			end,
+			install = function(source, done)
+				table.insert(w.installs, { source = source, done = done })
+			end,
+			quiet = function()
+				return w.quiet
+			end,
+			after = function(_, fn)
+				w.beat = fn
+			end,
+			now = function()
+				return w.clock
+			end,
+			remember = function(key, value)
+				w.kept[key] = value
+			end,
+			recall = function(key)
+				return w.kept[key]
+			end,
+			render = function() end,
+		})
+		w.updates.start()
+		return w
+	end
+	local NEW = 'schema = 1\nversion = "0.3.0"\n'
+
+	local w = copy("0.2.0")
+	check.is("nothing at once", #w.looks, 0)
+	w.beat()
+	w.quiet = false
+	w.looks[1](NEW)
+	check.is("not while somebody plays", #w.installs, 0)
+	check.is("but the menu says so", w.updates.view().text:find("0.3.0 is out", 1, true) ~= nil, true)
+	w.quiet = true
+	w.beat()
+	check.is("once it is quiet", w.installs[1].source, from.source)
+	w.beat()
+	check.is("only one at a time", #w.installs, 1)
+	check.is("GitHub is not asked again so soon", #w.looks, 1)
+
+	-- The install replaced the program; the new one starts with what the old one kept.
+	local after = copy("0.3.0", w.kept)
+	after.beat()
+	check.is("nothing left to do", #after.installs, 0)
+	check.is("and says what happened", after.updates.view().text, "Updated to version 0.3.0.")
+	after.clock += 25 * HOUR
+	check.is("for a day", after.updates.view().text, nil)
+
+	-- An install that fails is not tried every ten minutes.
+	w = copy("0.2.0")
+	w.beat()
+	w.looks[1](NEW)
+	w.installs[1].done(false, "no git.")
+	w.beat()
+	check.is("no second try at once", #w.installs, 1)
+	check.is("the reason is shown", w.updates.view().text, "Version 0.3.0 could not be installed: no git.")
+	w.updates.install_now()
+	check.is("but the player may", #w.installs, 2)
+	w.installs[2].done(false, "no git.")
+	w.clock += 25 * HOUR
+	w.beat()
+	w.looks[2](NEW)
+	check.is("again a day later", #w.installs, 3)
+
+	-- Killed in the middle of an install: the same guard holds in the next program.
+	local again = copy("0.2.0", w.kept)
+	again.beat()
+	check.is("no loop of installs", #again.installs, 0)
+
+	w = copy("0.2.0")
+	w.updates.switch()
+	w.beat()
+	w.looks[1](NEW)
+	check.is("by hand means by hand", #w.installs, 0)
+	check.is("and offers it", w.updates.view().offer, true)
+
+	w = copy("0.4.0")
+	w.beat()
+	w.looks[1](NEW)
+	check.is("never back to an older one", #w.installs, 0)
+	w.clock += 7 * HOUR
+	w.beat()
+	w.looks[2](nil)
+	w.beat()
+	check.is("GitHub out of reach is asked again", #w.looks, 3)
+end
+
 print(`{check.passes} passed, {check.failures} failed`)
 if check.failures > 0 then
 	error("tests failed", 0)
