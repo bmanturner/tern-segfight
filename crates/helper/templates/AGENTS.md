@@ -76,7 +76,7 @@ A warrior's processes take turns: with ten processes, each runs every tenth turn
 
 Write the modifier out: the defaults are easy to get wrong. The assembler also knows `EQU`, `FOR`/`ROF`, `ORG`, `END start` and expressions with `CORESIZE`, `MAXLENGTH`, `MAXPROCESSES`, `MAXCYCLES`, `MINDISTANCE` and `CURLINE`. There is no P-space (`LDP`, `STP`).
 
-### Only in the experimental rules
+### Only in the experimental rules, and in some weeks
 
 | Opcode | Does |
 |---|---|

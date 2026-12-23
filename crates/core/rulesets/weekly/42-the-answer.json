@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "the-answer",
+  "name": "The Answer",
+  "summary": "42 instructions in 4,242 cells. Nobody recalls the question.",
+  "core_size": 4242,
+  "max_length": 42,
+  "max_turns": 42420,
+  "max_processes": 4242,
+  "min_distance": 100,
+  "fighters": 2
+}

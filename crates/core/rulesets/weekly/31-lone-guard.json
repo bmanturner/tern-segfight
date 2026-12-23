@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "id": "lone-guard",
+  "name": "Lone Guard",
+  "summary": "SPL is banned and GRD is allowed. One process, one shield.",
+  "core_size": 8000,
+  "max_length": 100,
+  "max_turns": 80000,
+  "max_processes": 8000,
+  "min_distance": 100,
+  "fighters": 2,
+  "banned": ["SPL", "SWP", "JME"],
+  "extensions": true
+}

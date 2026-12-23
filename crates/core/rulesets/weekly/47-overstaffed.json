@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "overstaffed",
+  "name": "Overstaffed",
+  "summary": "1,000 cells, and up to 20,000 processes to fall over each other.",
+  "core_size": 1000,
+  "max_length": 20,
+  "max_turns": 20000,
+  "max_processes": 20000,
+  "min_distance": 100,
+  "fighters": 2
+}

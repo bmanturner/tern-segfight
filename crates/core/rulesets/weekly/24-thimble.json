@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "thimble",
+  "name": "Thimble",
+  "summary": "200 cells and eight instructions.",
+  "core_size": 200,
+  "max_length": 8,
+  "max_turns": 2000,
+  "max_processes": 200,
+  "min_distance": 20,
+  "fighters": 2
+}

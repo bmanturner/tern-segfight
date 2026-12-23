@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "two-hands",
+  "name": "Two Hands",
+  "summary": "Two processes at most. One of them should probably shoot.",
+  "core_size": 8000,
+  "max_length": 100,
+  "max_turns": 80000,
+  "max_processes": 2,
+  "min_distance": 100,
+  "fighters": 2
+}

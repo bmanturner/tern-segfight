@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "id": "barter",
+  "name": "Barter",
+  "summary": "MOV and all sums are banned. SWP, JME and GRD are not.",
+  "core_size": 8000,
+  "max_length": 100,
+  "max_turns": 80000,
+  "max_processes": 8000,
+  "min_distance": 100,
+  "fighters": 2,
+  "banned": ["MOV", "ADD", "SUB", "MUL", "DIV", "MOD"],
+  "extensions": true
+}

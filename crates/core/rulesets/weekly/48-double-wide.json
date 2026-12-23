@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "double-wide",
+  "name": "Double Wide",
+  "summary": "16,000 cells, twice the usual walk.",
+  "core_size": 16000,
+  "max_length": 100,
+  "max_turns": 160000,
+  "max_processes": 8000,
+  "min_distance": 100,
+  "fighters": 2
+}

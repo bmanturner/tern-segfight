@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "face-to-face",
+  "name": "Face to Face",
+  "summary": "You start about 4,000 cells apart, always. Aim accordingly.",
+  "core_size": 8000,
+  "max_length": 100,
+  "max_turns": 80000,
+  "max_processes": 8000,
+  "min_distance": 3900,
+  "fighters": 2
+}

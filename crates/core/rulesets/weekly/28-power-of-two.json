@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "power-of-two",
+  "name": "Power of Two",
+  "summary": "8,192 cells. Any odd step size reaches every one of them.",
+  "core_size": 8192,
+  "max_length": 100,
+  "max_turns": 80000,
+  "max_processes": 8000,
+  "min_distance": 100,
+  "fighters": 2
+}

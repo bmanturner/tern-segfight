@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "prime-time",
+  "name": "Prime Time",
+  "summary": "797 cells, a prime number, and 20 instructions.",
+  "core_size": 797,
+  "max_length": 20,
+  "max_turns": 8000,
+  "max_processes": 797,
+  "min_distance": 20,
+  "fighters": 2
+}

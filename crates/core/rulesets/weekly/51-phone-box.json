@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "phone-box",
+  "name": "Phone Box",
+  "summary": "Four warriors in 80 cells. Somebody is standing on your foot.",
+  "core_size": 80,
+  "max_length": 5,
+  "max_turns": 800,
+  "max_processes": 20,
+  "min_distance": 20,
+  "fighters": 4
+}

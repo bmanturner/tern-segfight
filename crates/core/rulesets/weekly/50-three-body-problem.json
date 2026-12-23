@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "id": "three-body-problem",
+  "name": "Three-Body Problem",
+  "summary": "Three warriors in 4,000 cells. SWP, JME and GRD are allowed. No known solution.",
+  "core_size": 4000,
+  "max_length": 50,
+  "max_turns": 40000,
+  "max_processes": 4000,
+  "min_distance": 100,
+  "fighters": 3,
+  "extensions": true
+}

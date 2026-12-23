@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "studio-flat",
+  "name": "Studio Flat",
+  "summary": "Four warriors share 800 cells. The walls are thin.",
+  "core_size": 800,
+  "max_length": 20,
+  "max_turns": 8000,
+  "max_processes": 200,
+  "min_distance": 100,
+  "fighters": 4
+}

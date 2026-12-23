@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "marathon",
+  "name": "Marathon",
+  "summary": "400,000 turns. Hiding until the end takes much longer.",
+  "core_size": 8000,
+  "max_length": 100,
+  "max_turns": 400000,
+  "max_processes": 8000,
+  "min_distance": 100,
+  "fighters": 2
+}

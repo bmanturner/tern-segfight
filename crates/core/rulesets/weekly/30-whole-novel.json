@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "whole-novel",
+  "name": "Whole Novel",
+  "summary": "500 instructions. Nobody will read them all.",
+  "core_size": 8000,
+  "max_length": 500,
+  "max_turns": 80000,
+  "max_processes": 8000,
+  "min_distance": 500,
+  "fighters": 2
+}

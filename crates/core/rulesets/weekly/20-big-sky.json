@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "big-sky",
+  "name": "Big Sky",
+  "summary": "Six warriors in 24,000 cells. Room to hide, for a while.",
+  "core_size": 24000,
+  "max_length": 200,
+  "max_turns": 240000,
+  "max_processes": 8000,
+  "min_distance": 200,
+  "fighters": 6
+}

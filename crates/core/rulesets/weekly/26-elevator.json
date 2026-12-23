@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "elevator",
+  "name": "Elevator",
+  "summary": "Eight warriors in 800 cells. Mind the elbows.",
+  "core_size": 800,
+  "max_length": 20,
+  "max_turns": 8000,
+  "max_processes": 100,
+  "min_distance": 50,
+  "fighters": 8
+}

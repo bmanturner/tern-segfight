@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "id": "everything-at-once",
+  "name": "Everything at Once",
+  "summary": "Ten warriors, 20,000 cells, and every instruction there is.",
+  "core_size": 20000,
+  "max_length": 200,
+  "max_turns": 200000,
+  "max_processes": 8000,
+  "min_distance": 500,
+  "fighters": 10,
+  "extensions": true
+}

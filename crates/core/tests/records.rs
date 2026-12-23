@@ -95,7 +95,8 @@ fn built_in_rulesets_are_playable_and_distinct() {
             .or_else(|_| assemble("nop >1, >1", rules))
             .unwrap();
     }
-    assert!(rulesets::weekly().len() >= 12);
+    // A year.
+    assert_eq!(rulesets::weekly().len(), 52);
     assert_eq!(rulesets::classic(), &Rules::classic());
 }
 

@@ -111,7 +111,10 @@ impl Rules {
         if self.banned.contains(&op) {
             Some(format!("{op} is banned under these rules ({})", self.name))
         } else if op.is_extension() && !self.extensions {
-            Some(format!("{op} exists only under experimental rules"))
+            Some(format!(
+                "{op} is not allowed under these rules ({})",
+                self.name
+            ))
         } else {
             None
         }

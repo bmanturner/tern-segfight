@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "rush-hour",
+  "name": "Rush Hour",
+  "summary": "Ten warriors in 2,000 cells, 32 processes each. Nobody gets through.",
+  "core_size": 2000,
+  "max_length": 30,
+  "max_turns": 20000,
+  "max_processes": 32,
+  "min_distance": 100,
+  "fighters": 10
+}

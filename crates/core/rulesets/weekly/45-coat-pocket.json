@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "coat-pocket",
+  "name": "Coat Pocket",
+  "summary": "Three warriors in 400 cells, ten instructions each.",
+  "core_size": 400,
+  "max_length": 10,
+  "max_turns": 4000,
+  "max_processes": 400,
+  "min_distance": 50,
+  "fighters": 3
+}

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "id": "toy-box",
+  "name": "Toy Box",
+  "summary": "800 cells, 20 instructions, and SWP, JME and GRD are allowed.",
+  "core_size": 800,
+  "max_length": 20,
+  "max_turns": 8000,
+  "max_processes": 800,
+  "min_distance": 20,
+  "fighters": 2,
+  "extensions": true
+}

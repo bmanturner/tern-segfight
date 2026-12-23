@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "haiku",
+  "name": "Haiku",
+  "summary": "Three instructions. It need not rhyme.",
+  "core_size": 8000,
+  "max_length": 3,
+  "max_turns": 80000,
+  "max_processes": 8000,
+  "min_distance": 100,
+  "fighters": 2
+}

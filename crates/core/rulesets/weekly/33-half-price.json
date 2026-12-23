@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "half-price",
+  "name": "Half Price",
+  "summary": "Half of everything: 4,000 cells, 50 instructions, 40,000 turns.",
+  "core_size": 4000,
+  "max_length": 50,
+  "max_turns": 40000,
+  "max_processes": 4000,
+  "min_distance": 50,
+  "fighters": 2
+}
