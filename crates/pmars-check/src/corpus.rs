@@ -1,11 +1,11 @@
 //! The published warriors that `scripts/fetch-warriors.sh` downloads, and the list of those we check.
 
-use std::collections::HashSet;
+use std::collections::{BTreeMap, HashSet};
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
-use segfight_core::Rules;
+use segfight_core::{Rules, assemble, rulesets};
 
 use crate::pmars::{Assembled, Pmars};
 use crate::util::{ext, parallel, root};
@@ -22,6 +22,9 @@ const HILLS: &[(&str, &str, usize)] = &[
     ("icws", "ICWS/HILL32", 0),
     ("icws64", "ICWS64/HILL", 0),
 ];
+
+/// How many listed warriors should fit each ruleset that bans instructions, if there are as many.
+const FITTING: usize = 60;
 
 /// The games warriors are listed for.
 pub const CATEGORIES: &[&str] = &["94nop", "88", "tiny", "nano", "large", "lp", "multi"];
@@ -148,34 +151,53 @@ pub fn write_manifest(pmars: &Pmars) -> Result<(), String> {
         }
     });
 
-    let mut rows = Vec::new();
+    // Ordering by checksum mixes authors, ages and strengths, and stays the same next time.
+    let mut candidates: Vec<usize> = (0..all.len()).filter(|&at| found[at].is_some()).collect();
+    candidates.sort_by_key(|&at| &sums[at]);
+    let assembled = |at: usize| found[at].as_ref().expect("only these are candidates");
+    let mut chosen = Vec::new();
     let mut seen = HashSet::new();
-    for &(hill, address, wanted) in HILLS {
-        let mut candidates: Vec<usize> = (0..all.len())
-            .filter(|&at| all[at].category == hill && found[at].is_some())
-            .collect();
-        // Ordering by checksum mixes authors, ages and strengths, and stays the same next time.
-        candidates.sort_by_key(|&at| &sums[at]);
+    for &(hill, _, wanted) in HILLS {
         let mut taken = 0;
-        for at in candidates {
-            let (category, source, code) = found[at].as_ref().expect("only these are candidates");
+        for &at in candidates.iter().filter(|&&at| all[at].category == hill) {
+            let (category, _, code) = assembled(at);
             let multi = *category == "multi";
             if (taken == wanted && !multi) || !seen.insert(code) {
                 continue;
             }
             taken += usize::from(!multi);
-            let file = &all[at].file;
-            let link = format!(
-                "https://asdflkj.net/COREWAR/{address}/{}",
-                &file[hill.len() + 1..]
-            );
-            let (name, author) = (comment(source, "name"), comment(source, "author"));
-            rows.push(format!(
-                "{file}\t{category}\t{name}\t{author}\t{link}\t{}\n",
-                sums[at]
-            ));
+            chosen.push(at);
         }
     }
+    // Few warriors do without what a ruleset bans, so look for them on every hill.
+    for rules in rulesets::all().filter(|rules| !rules.banned.is_empty()) {
+        let fits = |at: usize| assemble(&assembled(at).1, rules).is_ok();
+        let mut fitting = chosen.iter().filter(|&&at| fits(at)).count();
+        for &at in &candidates {
+            if fitting < FITTING && fits(at) && seen.insert(&assembled(at).2) {
+                chosen.push(at);
+                fitting += 1;
+            }
+        }
+    }
+    let mut rows: Vec<String> = chosen
+        .into_iter()
+        .map(|at| {
+            let (category, source, _) = assembled(at);
+            let (hill, name) = all[at].file.split_once('/').expect("files lie in hills");
+            let (_, address, _) = HILLS
+                .iter()
+                .find(|entry| entry.0 == hill)
+                .expect("it is a hill");
+            format!(
+                "{}\t{category}\t{}\t{}\thttps://asdflkj.net/COREWAR/{address}/{name}\t{}\n",
+                all[at].file,
+                comment(source, "name"),
+                comment(source, "author"),
+                sums[at]
+            )
+        })
+        .collect();
     rows.sort();
     let text = format!(
         "# file\tcategory\tname\tauthor\tlink\tsha256\n{}",
@@ -183,13 +205,11 @@ pub fn write_manifest(pmars: &Pmars) -> Result<(), String> {
     );
     fs::write(manifest(), text).map_err(|e| e.to_string())?;
     println!("listed {} of {} warriors", rows.len(), all.len());
-    for category in CATEGORIES {
-        let mark = format!("\t{category}\t");
-        println!(
-            "  {category}: {}",
-            rows.iter().filter(|row| row.contains(&mark)).count()
-        );
+    let mut counts: BTreeMap<&str, u32> = BTreeMap::new();
+    for category in rows.iter().filter_map(|row| row.split('\t').nth(1)) {
+        *counts.entry(category).or_default() += 1;
     }
+    println!("{counts:?}");
     Ok(())
 }
 

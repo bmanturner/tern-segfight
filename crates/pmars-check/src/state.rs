@@ -11,7 +11,7 @@ use crate::simulate::{Agreed, Case, Mismatch};
 use crate::util::{Random, parallel};
 
 /// The instruction kinds seen running: opcode, modifier and both modes.
-type Kinds = HashSet<[u8; 4]>;
+pub type Kinds = HashSet<[u8; 4]>;
 
 pub fn run(pmars: &Pmars, seed: u64, first: usize, count: usize) -> bool {
     let shown = AtomicUsize::new(0);
@@ -63,7 +63,6 @@ pub fn run(pmars: &Pmars, seed: u64, first: usize, count: usize) -> bool {
     failed == 0
 }
 
-/// Fails with a report, except once enough were `shown`.
 fn check(
     pmars: &Pmars,
     dir: &Path,
@@ -72,12 +71,24 @@ fn check(
     shown: &AtomicUsize,
 ) -> Result<(Agreed, Kinds), Option<String>> {
     let mut random = Random::new(seed, number);
-    let case = invent(&mut random, number);
+    let rules = invent(&mut random);
+    let case = arm(&mut random, rules, number);
     let turns = if random.chance(40) {
         case.rules.max_turns
     } else {
         random.within(1, case.rules.max_turns)
     };
+    settle(pmars, dir, case, turns, shown)
+}
+
+/// Compares after at most `turns` turns. Fails with a report, except once enough were `shown`.
+pub fn settle(
+    pmars: &Pmars,
+    dir: &Path,
+    case: Case,
+    turns: u32,
+    shown: &AtomicUsize,
+) -> Result<(Agreed, Kinds), Option<String>> {
     match case.compare(pmars, dir, turns) {
         Ok(agreed) => {
             let mut kinds = Kinds::new();
@@ -161,6 +172,7 @@ fn codes(case: &Case) -> Vec<(Vec<Instr>, u32)> {
         .collect()
 }
 
+/// The opcodes that pMARS has too.
 fn ops() -> Vec<Op> {
     Op::ALL
         .iter()
@@ -192,7 +204,7 @@ fn build(rules: Rules, codes: &[(Vec<Instr>, u32)], place: u32) -> Case {
     }
 }
 
-fn invent(random: &mut Random, number: usize) -> Case {
+fn invent(random: &mut Random) -> Rules {
     let core_size = match random.within(0, 9) {
         0..=2 => random.within(20, 60),
         3 | 4 => random.within(61, 300),
@@ -209,7 +221,7 @@ fn invent(random: &mut Random, number: usize) -> Case {
         1..=4 => 2,
         _ => random.within(2, most),
     };
-    let rules = Rules {
+    Rules {
         core_size,
         max_length,
         min_distance,
@@ -226,14 +238,23 @@ fn invent(random: &mut Random, number: usize) -> Case {
         },
         fighters,
         ..Rules::classic()
-    };
-    let place = random.within(min_distance, core_size - min_distance);
+    }
+}
+
+/// Makes up warriors that keep to the rules, bans included, but use none of Segfight's own instructions.
+pub fn arm(random: &mut Random, rules: Rules, number: usize) -> Case {
+    let core_size = rules.core_size;
+    let place = random.within(rules.min_distance, core_size - rules.min_distance);
+    let mut ops = ops();
+    ops.retain(|op| !rules.banned.contains(op));
+    let mut loops = vec![Op::Jmp, Op::Jmp, Op::Spl, Op::Djn];
+    loops.retain(|op| !rules.banned.contains(op));
 
     // Over many battles, every kind of instruction is some warrior's first.
-    let kinds = ops().len() * Modifier::ALL.len() * Mode::ALL.len() * Mode::ALL.len();
+    let kinds = ops.len() * Modifier::ALL.len() * Mode::ALL.len() * Mode::ALL.len();
     let mut codes = Vec::new();
-    for who in 0..fighters as usize {
-        let length = random.within(1, max_length);
+    for who in 0..rules.fighters as usize {
+        let length = random.within(1, rules.max_length);
         let start = random.within(0, length - 1);
         let mut code: Vec<Instr> = (0..length)
             .map(|at| instruction(random, &rules, at, length, place))
@@ -241,7 +262,7 @@ fn invent(random: &mut Random, number: usize) -> Case {
         // Keeps processes from running off the end.
         if length > 1 && random.chance(60) {
             code[length as usize - 1] = Instr {
-                op: random.choose(&[Op::Jmp, Op::Jmp, Op::Spl, Op::Djn]),
+                op: random.choose(&loops),
                 modifier: Modifier::B,
                 a_mode: Mode::Direct,
                 b_mode: random.choose(Mode::ALL),
@@ -259,7 +280,7 @@ fn invent(random: &mut Random, number: usize) -> Case {
         forced.a_mode = Mode::ALL[digit(8)];
         forced.b_mode = Mode::ALL[digit(8)];
         forced.modifier = Modifier::ALL[digit(7)];
-        forced.op = ops()[digit(16)];
+        forced.op = ops[digit(ops.len())];
         codes.push((code, start));
     }
     build(rules, &codes, place)
@@ -267,10 +288,12 @@ fn invent(random: &mut Random, number: usize) -> Case {
 
 fn instruction(random: &mut Random, rules: &Rules, at: u32, length: u32, place: u32) -> Instr {
     use Op::*;
-    let op = random.choose(&[
+    let mut ops = vec![
         Mov, Mov, Mov, Mov, Mov, Spl, Spl, Spl, Add, Add, Sub, Sub, Mul, Div, Mod, Jmp, Jmz, Jmn,
         Djn, Djn, Slt, Seq, Sne, Nop, Dat,
-    ]);
+    ];
+    ops.retain(|op| !rules.banned.contains(op));
+    let op = random.choose(&ops);
     Instr {
         op,
         modifier: if op == Mov && random.chance(50) {

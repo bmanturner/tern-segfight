@@ -4,6 +4,7 @@ mod asm;
 mod battle;
 mod corpus;
 mod pmars;
+mod rulesets;
 mod simulate;
 mod source;
 mod state;
@@ -25,11 +26,15 @@ commands
   battle     compare battles between published warriors
                --positions N   places tried for each matchup (4)
                --record        write the results to expected.tsv
+  rulesets   do both under the exact rules of every built-in ruleset, --count battles each
+               --only ID       just this ruleset
+               --positions N   as above
+               --record        write some of the results to expected.tsv
   expected   replay the battles in expected.tsv; needs the warriors but not pMARS
   manifest   choose warriors among the downloaded ones and write warriors.tsv
 
 options
-  --count N  how many cases (asm 5000, state 3000, battle 400)
+  --count N  how many cases (asm 5000, state 3000, battle 400, rulesets 400)
   --seed N   repeat an earlier run
   --first N  skip the cases before this one
 
@@ -50,7 +55,7 @@ fn main() -> ExitCode {
 fn run(args: &[String]) -> Result<bool, String> {
     let (mut seed, mut count, mut first, mut positions) = (None, None, 0, 4);
     let (mut all, mut record) = (false, false);
-    let mut files = None;
+    let (mut files, mut only) = (None, None);
     let mut rest = args.iter().skip(1);
     while let Some(arg) = rest.next() {
         let mut number = || {
@@ -65,6 +70,7 @@ fn run(args: &[String]) -> Result<bool, String> {
             "--positions" => positions = number()?.max(1) as usize,
             "--all" => all = true,
             "--record" => record = true,
+            "--only" => only = Some(rest.next().ok_or("--only needs a ruleset's id")?.clone()),
             "--files" => files = Some(rest.by_ref().cloned().collect::<Vec<_>>()),
             _ => return Err(format!("unknown option {arg}\n\n{USAGE}")),
         }
@@ -86,6 +92,17 @@ fn run(args: &[String]) -> Result<bool, String> {
                 first,
                 count: count.unwrap_or(400),
                 positions,
+                record,
+            },
+        ),
+        Some("rulesets") => rulesets::run(
+            &pmars()?,
+            &rulesets::Options {
+                seed,
+                first,
+                count: count.unwrap_or(400),
+                positions,
+                only,
                 record,
             },
         ),

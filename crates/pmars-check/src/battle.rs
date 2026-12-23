@@ -5,7 +5,7 @@ use std::fmt::Write as _;
 use std::fs;
 use std::path::{Path, PathBuf};
 
-use segfight_core::{Rules, Setup, assemble};
+use segfight_core::{Rules, Setup, assemble, rulesets};
 
 use crate::corpus::{self, CATEGORIES, Entry};
 use crate::pmars::{Battle, Pmars};
@@ -16,20 +16,41 @@ pub struct Options {
     pub seed: u64,
     pub first: usize,
     pub count: usize,
-    /// Places tried for each pair; at the first, memory and processes are compared too.
+    /// Places tried for each matchup, as in [`contest`].
     pub positions: usize,
     pub record: bool,
 }
 
-struct Report {
-    category: &'static str,
+pub struct Report {
     /// Wins, losses and ties of the first warrior.
-    results: [u32; 3],
-    recorded: Option<String>,
+    pub results: [u32; 3],
+    /// A row for `expected.tsv`.
+    pub recorded: String,
 }
 
-pub fn expected_file() -> PathBuf {
+/// Comes before the id of a built-in ruleset in `expected.tsv`.
+pub const RULESET: &str = "ruleset:";
+
+fn expected_file() -> PathBuf {
     root().join("crates/pmars-check/expected.tsv")
+}
+
+/// Replaces the recorded battles under rulesets, or else all the others.
+pub fn record(rows: &str, rulesets: bool) -> Result<(), String> {
+    let old = fs::read_to_string(expected_file()).unwrap_or_default();
+    let kept: String = old
+        .lines()
+        .filter(|line| !line.starts_with('#') && line.starts_with(RULESET) != rulesets)
+        .map(|line| format!("{line}\n"))
+        .collect();
+    let (others, of_rulesets) = if rulesets {
+        (&*kept, rows)
+    } else {
+        (rows, &*kept)
+    };
+    let text =
+        format!("# rules\twarriors\tpositions\tsurvivors\tturns\tmemory\n{others}{of_rulesets}");
+    fs::write(expected_file(), text).map_err(|e| e.to_string())
 }
 
 pub fn run(pmars: &Pmars, options: &Options) -> Result<bool, String> {
@@ -39,16 +60,16 @@ pub fn run(pmars: &Pmars, options: &Options) -> Result<bool, String> {
     });
     let mut totals: BTreeMap<&str, (u32, [u32; 3])> = BTreeMap::new();
     let mut failed = 0;
-    let mut expected = String::from("# rules\twarriors\tpositions\tsurvivors\tturns\tmemory\n");
+    let mut expected = String::new();
     for (case, report) in reports.into_iter().enumerate() {
         match report {
-            Ok(report) => {
-                let (battles, results) = totals.entry(report.category).or_default();
+            Ok((category, report)) => {
+                let (battles, results) = totals.entry(category).or_default();
                 *battles += 1;
                 for (total, result) in results.iter_mut().zip(report.results) {
                     *total += result;
                 }
-                expected += &report.recorded.unwrap_or_default();
+                expected += &report.recorded;
             }
             Err(text) => {
                 failed += 1;
@@ -73,7 +94,7 @@ pub fn run(pmars: &Pmars, options: &Options) -> Result<bool, String> {
         options.seed
     );
     if options.record && failed == 0 {
-        fs::write(expected_file(), expected).map_err(|e| e.to_string())?;
+        record(&expected, false)?;
     }
     Ok(failed == 0)
 }
@@ -84,7 +105,7 @@ fn check(
     entries: &[Entry],
     options: &Options,
     number: usize,
-) -> Result<Report, String> {
+) -> Result<(&'static str, Report), String> {
     let mut random = Random::new(options.seed, number);
     let category = CATEGORIES[number % CATEGORIES.len()];
     let pool: Vec<&Entry> = entries
@@ -116,11 +137,34 @@ fn check(
         })
         .collect();
     let names: Vec<&str> = fighters.iter().map(|entry| entry.file.as_str()).collect();
-    let matchup = format!("{category}: {}", names.join(" against "));
-    let mut case = load(rules, &names)?;
+    let report = contest(
+        pmars,
+        dir,
+        category,
+        rules,
+        &names,
+        options.positions,
+        &mut random,
+    )?;
+    Ok((category, report))
+}
+
+/// Compares a matchup at some random places: at the first also memory and processes, at every place who
+/// survives.
+pub fn contest(
+    pmars: &Pmars,
+    dir: &Path,
+    label: &str,
+    rules: Rules,
+    names: &[&str],
+    positions: usize,
+    random: &mut Random,
+) -> Result<Report, String> {
+    let matchup = format!("{label}: {}", names.join(" against "));
+    let mut case = load(rules, names)?;
     let mut results = [0; 3];
-    let mut recorded = None;
-    for nth in 0..options.positions {
+    let mut recorded = String::new();
+    for nth in 0..positions {
         let rules = &case.rules;
         case.place = random.within(rules.min_distance, rules.core_size - rules.min_distance);
         let (survivors, cut) = if nth == 0 || names.len() > 2 {
@@ -129,16 +173,16 @@ fn check(
                 let (turn, mismatch) = case.first_mismatch(pmars, dir, turns, found);
                 format!("{matchup}\nturn {turn}: {}", case.describe(&mismatch))
             })?;
-            if nth == 0 && options.record {
-                recorded = Some(row(
-                    category,
-                    &names,
+            if nth == 0 {
+                recorded = row(
+                    label,
+                    names,
                     &agreed.setup,
                     &agreed.survivors,
                     agreed.turns,
                     agreed.cut,
                     agreed.fingerprint,
-                ));
+                );
             }
             (agreed.survivors, agreed.cut)
         } else {
@@ -175,11 +219,7 @@ fn check(
         };
         results[result] += 1;
     }
-    Ok(Report {
-        category,
-        results,
-        recorded,
-    })
+    Ok(Report { results, recorded })
 }
 
 fn load(rules: Rules, names: &[&str]) -> Result<Case, String> {
@@ -241,8 +281,15 @@ pub fn replay() -> Result<bool, String> {
             .map(str::parse)
             .collect::<Result<_, std::num::ParseIntError>>()
             .map_err(|e| e.to_string())?;
-        let mut rules = corpus::rules(category);
-        rules.fighters = names.len() as u32;
+        let rules = match category.strip_prefix(RULESET) {
+            Some(id) => rulesets::find(id)
+                .ok_or("there is no such ruleset any more")?
+                .clone(),
+            None => Rules {
+                fighters: names.len() as u32,
+                ..corpus::rules(category)
+            },
+        };
         let case = load(rules, &names)?;
         let setup = Setup {
             positions,
