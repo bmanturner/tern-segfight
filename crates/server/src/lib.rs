@@ -27,7 +27,7 @@ use std::time::Duration;
 use rusqlite::Connection;
 use tokio::net::TcpListener;
 use tokio::runtime::{Builder, Runtime};
-use tokio::sync::oneshot;
+use tokio::sync::{Semaphore, oneshot};
 use tokio::task::JoinHandle;
 
 use clock::Clock;
@@ -40,6 +40,9 @@ use submit::Failures;
 /// How long requests under way may take to end when the server stops.
 const LAST_REQUESTS: Duration = Duration::from_secs(5);
 
+/// Submissions handled at one time. A hostile source can cost the assembler many megabytes.
+const ASSEMBLING: usize = 2;
+
 /// What every request can use.
 struct App {
     db: Db,
@@ -48,6 +51,8 @@ struct App {
     github: GitHub,
     flows: Flows,
     failures: Failures,
+    /// Lets a few submissions assemble at a time; the others wait without holding a thread.
+    assembling: Arc<Semaphore>,
 }
 
 /// A running server.
@@ -103,6 +108,7 @@ impl Server {
             github: GitHub::new(settings.github_url.clone(), settings.github_api_url.clone()),
             flows: Flows::new(),
             failures: Failures::default(),
+            assembling: Arc::new(Semaphore::new(ASSEMBLING)),
             settings,
         });
         let service = api::router(app).into_make_service_with_connect_info::<SocketAddr>();

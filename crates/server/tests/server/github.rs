@@ -24,7 +24,8 @@ pub struct State {
     asking: usize,
     /// The most polls there were at one time.
     pub at_once: usize,
-    codes: usize,
+    /// Requests for a device code.
+    pub codes: usize,
 }
 
 pub struct GitHub {

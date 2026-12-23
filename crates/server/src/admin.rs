@@ -26,6 +26,7 @@ segfight-server admin hide-name PLAYER_ID        show \"hidden name\" instead; u
 segfight-server admin hide-warrior WARRIOR_ID    take a warrior out of sight; undo with show-warrior
 segfight-server admin block PLAYER_ID            keep a player out; undo with unblock
 segfight-server admin delete-account PLAYER_ID --yes
+segfight-server admin let-back PLAYER_ID         let a deleted player sign in before the 30 days end
 segfight-server admin next-week                  end the current week now
 segfight-server admin clear-test-data --yes      delete all players and start again at week 1
 segfight-server admin backup PATH                copy the database, also while the server runs
@@ -78,6 +79,7 @@ fn command(tx: &Transaction, args: &[&str], now: i64, out: &mut dyn Write) -> Ou
             id,
             "player",
         ),
+        ["let-back", id] => let_back(tx, id),
         ["hide-warrior", id] => change(
             tx,
             "UPDATE warriors SET hidden = 1 WHERE id = ?1",
@@ -207,6 +209,29 @@ fn test_account(tx: &Transaction, name: &str, now: i64) -> rusqlite::Result<Stri
         params![name, now],
     )?;
     issue_token(tx, tx.last_insert_rowid(), now)
+}
+
+/// Ends the time a deleted player has to wait before signing in again.
+fn let_back(tx: &Transaction, id: &str) -> Outcome {
+    let (blocked, waiting) = tx
+        .query_row(
+            "SELECT blocked, github_key IS NOT NULL FROM players WHERE id = ?1",
+            [id],
+            |row| Ok((row.get(0)?, row.get(1)?)),
+        )
+        .optional()
+        .map_err(text)?
+        .ok_or_else(|| format!("there is no player {id}"))?;
+    match (blocked, waiting) {
+        (true, _) => Err(format!("player {id} is blocked; unblock them first")),
+        (false, false) => Err(format!("player {id} is not waiting to come back")),
+        (false, true) => change(
+            tx,
+            "UPDATE players SET github_key = NULL WHERE id = ?1",
+            id,
+            "player",
+        ),
+    }
 }
 
 /// Runs an update that must hit one row.

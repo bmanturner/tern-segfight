@@ -23,6 +23,11 @@ const STARTS_PER_ADDRESS: usize = 10;
 const STARTS: usize = 200;
 /// Starts to remember. Beyond this, the oldest that GitHub did not answer are forgotten.
 const REMEMBERED: usize = 10_000;
+/// Starts GitHub may refuse in a row before it gets a rest, and the shortest and longest rest in
+/// milliseconds. Each further refusal doubles it.
+const REFUSALS: u32 = 5;
+const SHORT_REST: i64 = 30 * 1000;
+const LONG_REST: i64 = 10 * 60 * 1000;
 /// Requests to GitHub at one time.
 const AT_ONCE: usize = 8;
 
@@ -43,6 +48,31 @@ struct State {
     flows: HashMap<String, Flow>,
     /// Sign-ins started in the last hour.
     starts: VecDeque<Start>,
+    /// Starts in a row that GitHub refused or did not answer.
+    refusals: u32,
+    /// GitHub is not asked for new codes until then.
+    rest_until: i64,
+}
+
+impl State {
+    fn check_rest(&self, now: i64) -> Result<(), Error> {
+        if now < self.rest_until {
+            return Err(Error::github_unavailable());
+        }
+        Ok(())
+    }
+
+    fn refused(&mut self, now: i64) {
+        // Of several under way at the same time, only the first counts.
+        if now < self.rest_until {
+            return;
+        }
+        self.refusals += 1;
+        if let Some(doublings) = self.refusals.checked_sub(REFUSALS) {
+            // Five doublings already pass the longest.
+            self.rest_until = now + (SHORT_REST << doublings.min(5)).min(LONG_REST);
+        }
+    }
 }
 
 #[derive(Clone, PartialEq)]
@@ -139,6 +169,7 @@ impl Flows {
     /// Notes that `address` starts a sign-in, unless there have been too many.
     fn admit(&self, address: IpAddr, now: i64) -> Result<Start, Error> {
         let mut state = self.lock();
+        state.check_rest(now)?;
         while state
             .starts
             .front()
@@ -187,7 +218,13 @@ pub async fn start(app: Arc<App>, address: IpAddr) -> Result<Started, Error> {
         .await
         .map_err(|_| Error::internal())?;
     tokio::task::spawn_blocking(move || {
-        let code = app.github.device_code().map_err(Error::github)?;
+        // GitHub may have begun its rest while this waited its turn.
+        app.flows.lock().check_rest(app.clock.millis())?;
+        let code = app.github.device_code().map_err(|why| {
+            app.flows.lock().refused(app.clock.millis());
+            Error::github(why)
+        })?;
+        app.flows.lock().refusals = 0;
         waiting.answered();
         drop(permit);
         let now = app.clock.millis();

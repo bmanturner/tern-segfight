@@ -264,8 +264,10 @@ fn github_failing_or_talking_nonsense() {
         let reply = world.send("POST", "/v1/sign-in", "", &format!("10.9.9.{i}"), "");
         reply.fails(502, "github_unavailable");
         assert!(!reply.text.contains("evil"), "{answer:?}");
+        // One that works, so that the server does not give GitHub a rest.
+        world.github.state.lock().unwrap().device_code = None;
+        world.start_sign_in();
     }
-    world.github.state.lock().unwrap().device_code = None;
 
     // While it waits for the player, trouble passes.
     let flow = world.start_sign_in();
@@ -513,13 +515,19 @@ fn web_pages_cannot_sign_in() {
 fn starts_that_github_refused_do_not_count_for_everybody() {
     let world = world();
     let start = |from: &str| world.send("POST", "/v1/sign-in", "", from, "");
-    world.github.state.lock().unwrap().device_code = Some((500, String::new()));
+    let refuse = |answer| world.github.state.lock().unwrap().device_code = answer;
     for i in 0..210 {
+        if i % 4 == 0 {
+            // Now and then one works, so that the server does not give GitHub a rest.
+            refuse(None);
+            assert_eq!(start(&format!("10.1.{i}.1")).status, 200);
+            refuse(Some((500, String::new())));
+        }
         start(&format!("10.0.{}.1", i / 10)).fails(502, "github_unavailable");
     }
     // They do for the address.
     start("10.0.0.1").fails(429, "too_many");
-    world.github.state.lock().unwrap().device_code = None;
+    refuse(None);
     assert_eq!(start("10.0.99.1").status, 200);
 }
 
@@ -627,4 +635,84 @@ fn a_deleted_test_account_has_nothing_to_wait_for() {
     let token = world.test_account("Test");
     let reply = world.send("DELETE", "/v1/me", &token, "", r#"{"confirm":"delete"}"#);
     assert_eq!((reply.status, reply.json), (200, json!({})));
+}
+
+#[test]
+fn github_gets_a_rest_when_it_keeps_refusing() {
+    let world = world();
+    let refuse = |answer| world.github.state.lock().unwrap().device_code = answer;
+    let asked = || world.github.state.lock().unwrap().codes;
+    let addresses = AtomicU32::new(0);
+    let start = || {
+        let n = addresses.fetch_add(1, Ordering::Relaxed);
+        world.send("POST", "/v1/sign-in", "", &format!("10.2.{n}.1"), "")
+    };
+    refuse(Some((403, String::new())));
+    for _ in 0..5 {
+        start().fails(502, "github_unavailable");
+    }
+    assert_eq!(asked(), 5);
+    let mut expected = 5;
+    for wait in [30, 60, 120, 240, 480, 600, 600] {
+        start().fails(502, "github_unavailable");
+        world.clock.advance(wait - 1);
+        start().fails(502, "github_unavailable");
+        assert_eq!(asked(), expected, "within {wait} s");
+        world.clock.advance(1);
+        start().fails(502, "github_unavailable");
+        expected += 1;
+        assert_eq!(asked(), expected, "after {wait} s");
+    }
+    // Nobody's own limit is used up while GitHub is not even asked.
+    for _ in 0..11 {
+        let reply = world.send("POST", "/v1/sign-in", "", "10.3.0.1", "");
+        reply.fails(502, "github_unavailable");
+    }
+    world.clock.advance(600);
+    refuse(None);
+    assert_eq!(
+        world.send("POST", "/v1/sign-in", "", "10.3.0.1", "").status,
+        200
+    );
+    // One success, and it starts from the beginning.
+    refuse(Some((403, String::new())));
+    let before = asked();
+    for _ in 0..7 {
+        start().fails(502, "github_unavailable");
+    }
+    assert_eq!(asked(), before + 5);
+    refuse(None);
+    world.clock.advance(30);
+    assert_eq!(start().status, 200);
+}
+
+#[test]
+fn an_admin_lets_a_deleted_player_back() {
+    let world = world();
+    let token = world.token(1, "victim");
+    let id = world.player_id("victim");
+    let refused = world.admin(&["let-back", &id]).unwrap_err();
+    assert!(refused.contains("is not waiting"), "{refused}");
+    world.send("DELETE", "/v1/me", &token, "", r#"{"confirm":"delete"}"#);
+    assert_eq!(world.sign_in(1, "victim")["status"], "deleted");
+
+    // It is not a way around a block.
+    world.admin(&["block", &id]).unwrap();
+    assert!(
+        world
+            .admin(&["let-back", &id])
+            .unwrap_err()
+            .contains("blocked")
+    );
+    assert_eq!(world.sign_in(1, "victim")["status"], "not_allowed");
+    world.admin(&["unblock", &id]).unwrap();
+
+    world.admin(&["let-back", &id]).unwrap();
+    assert_eq!(world.sign_in(1, "victim")["status"], "done");
+    assert!(
+        world
+            .admin(&["let-back", "99"])
+            .unwrap_err()
+            .contains("no player 99")
+    );
 }

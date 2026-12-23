@@ -407,6 +407,17 @@ async fn submit(
 ) -> Result<(StatusCode, Json<Entered>), Error> {
     let token = token(&headers)?;
     let wanted: Submission = body(bytes)?;
-    let entered = blocking(move || submit::submit(&app, token, wanted)).await?;
+    let turn = app
+        .assembling
+        .clone()
+        .acquire_owned()
+        .await
+        .map_err(|_| Error::internal())?;
+    let entered = blocking(move || {
+        let entered = submit::submit(&app, token, wanted);
+        drop(turn);
+        entered
+    });
+    let entered = entered.await?;
     Ok((StatusCode::CREATED, Json(entered)))
 }

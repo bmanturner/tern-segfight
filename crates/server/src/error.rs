@@ -45,6 +45,10 @@ impl Error {
 
     pub fn github(what: &str) -> Error {
         eprintln!("GitHub: {what}");
+        Error::github_unavailable()
+    }
+
+    pub fn github_unavailable() -> Error {
         Error::new(
             StatusCode::BAD_GATEWAY,
             "github_unavailable",
