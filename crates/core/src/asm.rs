@@ -3,7 +3,9 @@
 //! The first pass goes through the lines in order: it collects labels and `EQU` texts and unrolls
 //! `FOR` blocks. The second works out the operands, which may name labels from anywhere.
 
-use std::collections::{HashMap, HashSet, VecDeque};
+use std::borrow::Cow;
+use std::collections::{HashMap, VecDeque};
+use std::rc::Rc;
 
 use crate::expr::{self, Names, Parser, Token, name_length, tokens};
 use crate::instr::{Instr, Mode, Modifier, Op};
@@ -14,7 +16,7 @@ pub const MAX_SOURCE: usize = 64 * 1024;
 
 // Strangers' source runs through here on the server, so nothing may grow without end.
 const MAX_LINES: usize = 100_000;
-/// Bytes of text that `FOR` and `EQU` may copy or search, all together.
+/// Bytes of text that `FOR` and `EQU` may repeat, all together.
 const MAX_WORK: usize = 16 << 20;
 /// Tokens in one operand or condition.
 const MAX_EXPRESSION: usize = 20_000;
@@ -67,14 +69,38 @@ pub fn assemble(source: &str, rules: &Rules) -> Result<Warrior, Vec<Problem>> {
 #[derive(Clone)]
 struct Line {
     number: u32,
-    text: String,
+    text: Rc<str>,
+    loops: Loops,
+}
+
+/// The `FOR` blocks with a counter that a line stands in, innermost first.
+type Loops = Option<Rc<Loop>>;
+
+struct Loop {
+    counter: String,
+    /// As it is joined to names: 01, 02, and so on.
+    number: String,
+    outer: Loops,
+}
+
+/// What `name` counts, if it is the counter of one of `loops`.
+fn counted<'l>(loops: &'l Loops, name: &str) -> Option<&'l str> {
+    let mut next = loops.as_ref();
+    while let Some(this) = next {
+        if this.counter == name {
+            return Some(&this.number);
+        }
+        next = this.outer.as_ref();
+    }
+    None
 }
 
 struct Statement {
     line: u32,
     op: Op,
     modifier: Option<Modifier>,
-    operands: String,
+    operands: Rc<str>,
+    loops: Loops,
 }
 
 struct Assembler<'r> {
@@ -90,7 +116,7 @@ struct Assembler<'r> {
     /// What is left of [`MAX_WORK`]. Once it is gone, the source is given up.
     work_left: usize,
     given_up: bool,
-    equs: HashMap<String, Vec<String>>,
+    equs: HashMap<String, Vec<Rc<str>>>,
     /// The names the last statement defined, if it was an `EQU` that the next line may continue.
     open_equ: Vec<String>,
     labels: HashMap<String, u32>,
@@ -214,11 +240,13 @@ impl<'r> Assembler<'r> {
         let mut begun = false;
         for (i, text) in source.lines().enumerate() {
             let number = i as u32 + 1;
+            let line = |text: &str| Line {
+                number,
+                text: text.into(),
+                loops: None,
+            };
             let Some(at) = text.find(';') else {
-                self.queue.push_back(Line {
-                    number,
-                    text: text.to_owned(),
-                });
+                self.queue.push_back(line(text));
                 continue;
             };
             let comment = &text[at + 1..];
@@ -233,10 +261,7 @@ impl<'r> Assembler<'r> {
                 self.queue.clear();
                 continue;
             }
-            self.queue.push_back(Line {
-                number,
-                text: text[..at].to_owned(),
-            });
+            self.queue.push_back(line(&text[..at]));
             // After an instruction they are ordinary comments.
             if !text[..at].trim().is_empty() {
                 continue;
@@ -251,10 +276,10 @@ impl<'r> Assembler<'r> {
                     self.strategy.push_str(said);
                 }
                 // Stays among the lines, so that one inside `FOR 0` does not count.
-                "assert" => self.queue.push_back(Line {
-                    number,
-                    text: format!(";{}", said.split(';').next().unwrap_or("")),
-                }),
+                "assert" => {
+                    let condition = said.split(';').next().unwrap_or("");
+                    self.queue.push_back(line(&format!(";{condition}")));
+                }
                 _ => {}
             }
         }
@@ -281,11 +306,12 @@ impl<'r> Assembler<'r> {
 
     /// Reads one line. Answers whether the source goes on after it.
     fn statement(&mut self, line: &Line) -> Result<bool, String> {
+        let part = |text: &str| Line {
+            text: text.into(),
+            ..line.clone()
+        };
         if let Some(assert) = line.text.strip_prefix(';') {
-            self.asserts.push(Line {
-                number: line.number,
-                text: assert.to_owned(),
-            });
+            self.asserts.push(part(assert));
             return Ok(true);
         }
         // Old files may end in Ctrl-Z or a zero byte.
@@ -293,11 +319,7 @@ impl<'r> Assembler<'r> {
             .text
             .trim_matches(|c: char| c.is_whitespace() || c.is_control());
         while !rest.is_empty() {
-            let (word, after) = rest.split_at(name_length(rest));
-            if word.is_empty() {
-                let c = rest.chars().next().unwrap_or(' ');
-                return Err(format!("expected a label or an instruction, not '{c}'"));
-            }
+            let (word, after) = joined_name(rest, &line.loops)?;
             let after = after.trim_start();
             let keyword = word.to_ascii_uppercase();
             if keyword != "EQU" {
@@ -311,20 +333,16 @@ impl<'r> Assembler<'r> {
                 "ORG" | "END" => {
                     let goes_on = keyword == "ORG";
                     if !after.is_empty() {
-                        let start = Line {
-                            number: line.number,
-                            text: after.to_owned(),
-                        };
                         *(if goes_on {
                             &mut self.org
                         } else {
                             &mut self.end
-                        }) = Some(start);
+                        }) = Some(part(after));
                     }
                     return Ok(goes_on);
                 }
                 "FOR" => {
-                    self.repeat(line.number, after)?;
+                    self.repeat(line, after)?;
                     return Ok(true);
                 }
                 "ROF" => return Err("ROF without a FOR".into()),
@@ -338,7 +356,7 @@ impl<'r> Assembler<'r> {
             let op = if keyword == "CMP" {
                 Some(Op::Seq)
             } else {
-                Op::parse(word)
+                Op::parse(&word)
             };
             if let Some(op) = op.filter(|op| {
                 // Older warriors use our invented names as labels.
@@ -346,30 +364,35 @@ impl<'r> Assembler<'r> {
                     || self.rules.extensions
                     || !(after.is_empty() || after.starts_with(':') || name_length(after) > 0)
             }) {
-                self.instruction(line.number, op, after)?;
+                self.instruction(line, op, after)?;
                 return Ok(true);
             }
-            if let Some(texts) = self.equs.get(word) {
+            if let Some(texts) = self.equs.get(word.as_ref()) {
                 if after[..name_length(after)].eq_ignore_ascii_case("EQU") {
                     return Err(format!("'{word}' is already defined"));
                 }
-                let bytes: usize = texts.iter().map(String::len).sum();
-                self.charge(bytes + after.len())?;
-                let mut lines: Vec<Line> = self.equs[word]
+                // What follows the name belongs to the last line of its text.
+                let mut lines: Vec<Line> = texts
                     .iter()
                     .map(|text| Line {
-                        number: line.number,
                         text: text.clone(),
+                        ..line.clone()
                     })
                     .collect();
-                if let Some(last) = lines.last_mut() {
-                    last.text.push(' ');
-                    last.text.push_str(after);
+                let mut bytes: usize = texts.iter().map(|text| text.len()).sum();
+                if let Some(last) = lines.last_mut()
+                    && !after.is_empty()
+                {
+                    bytes += after.len();
+                    self.charge(bytes)?;
+                    last.text = format!("{} {after}", last.text).into();
+                } else {
+                    self.charge(bytes)?;
                 }
                 self.requeue(lines)?;
                 return Ok(true);
             }
-            self.pending.push(word.to_owned());
+            self.pending.push(word.into_owned());
             rest = after.strip_prefix(':').unwrap_or(after).trim_start();
         }
         Ok(true)
@@ -388,14 +411,14 @@ impl<'r> Assembler<'r> {
     }
 
     fn equ(&mut self, text: &str) -> Result<(), String> {
-        self.charge(text.len() * self.pending.len().max(self.open_equ.len()))?;
+        let text: Rc<str> = text.into();
         if self.pending.is_empty() {
             if self.open_equ.is_empty() {
                 return Err("EQU needs a name before it".into());
             }
             for name in &self.open_equ {
                 if let Some(texts) = self.equs.get_mut(name) {
-                    texts.push(text.to_owned());
+                    texts.push(text.clone());
                 }
             }
             return Ok(());
@@ -403,18 +426,18 @@ impl<'r> Assembler<'r> {
         let names = std::mem::take(&mut self.pending);
         for name in &names {
             self.check_new(name)?;
-            self.equs.insert(name.clone(), vec![text.to_owned()]);
+            self.equs.insert(name.clone(), vec![text.clone()]);
         }
         self.open_equ = names;
         Ok(())
     }
 
     /// Unrolls a `FOR` block.
-    fn repeat(&mut self, line: u32, count: &str) -> Result<(), String> {
-        let index = self.pending.pop();
+    fn repeat(&mut self, line: &Line, count: &str) -> Result<(), String> {
+        let counter = self.pending.pop();
         let here = self.statements.len() as u32;
-        self.place_labels(line, here);
-        let count = self.evaluate(count, here);
+        self.place_labels(line.number, here);
+        let count = self.evaluate(count, &line.loops, here);
         let mut body = Vec::new();
         let mut depth = 1;
         loop {
@@ -435,112 +458,33 @@ impl<'r> Assembler<'r> {
         if count == 0 || body.is_empty() {
             return Ok(());
         }
+        let bytes: usize = body.iter().map(|line| line.text.len()).sum();
+        self.charge(bytes.saturating_mul(count))?;
         if count.saturating_mul(body.len()) > MAX_LINES {
             return Err(self.too_long());
         }
         let mut lines = Vec::with_capacity(count * body.len());
-        let Some(index) = index else {
-            let bytes: usize = body.iter().map(|line| line.text.len()).sum();
-            self.charge(bytes.saturating_mul(count))?;
-            for _ in 0..count {
-                lines.extend_from_slice(&body);
-            }
-            return self.requeue(lines);
-        };
-        let inside = self.equs_with(&index)?;
         for i in 1..=count {
-            let number = format!("{i:02}");
-            for line in &body {
-                // An EQU keeps its text as written; the counter goes in where the EQU is used.
-                let (text, kept) = line.text.split_at(equ_text(&line.text));
-                let mut out = String::with_capacity(line.text.len());
-                self.substitute(text, &index, &number, &inside, 0, &mut out)?;
-                out.push_str(kept);
-                self.charge(out.len())?;
-                // An EQU of several lines becomes several lines here.
-                lines.extend(out.split('\n').map(|text| Line {
-                    number: line.number,
-                    text: text.to_owned(),
-                }));
-            }
+            // Every line of the body stood in the same loops as the FOR itself.
+            let loops = match &counter {
+                Some(counter) => Some(Rc::new(Loop {
+                    counter: counter.clone(),
+                    number: format!("{i:02}"),
+                    outer: line.loops.clone(),
+                })),
+                None => line.loops.clone(),
+            };
+            lines.extend(body.iter().map(|line| Line {
+                loops: loops.clone(),
+                ..line.clone()
+            }));
         }
         self.requeue(lines)
     }
 
-    /// The `EQU` names whose text mentions `index`, directly or through others.
-    fn equs_with(&mut self, index: &str) -> Result<HashSet<String>, String> {
-        let bytes = self.equs.values().flatten().map(String::len).sum();
-        self.charge(bytes)?;
-        let mut mentioned_by: HashMap<&str, Vec<&str>> = HashMap::new();
-        for (name, texts) in &self.equs {
-            for word in texts.iter().flat_map(|text| words(text)) {
-                mentioned_by.entry(word).or_default().push(name);
-            }
-        }
-        let mut found = HashSet::new();
-        let mut next = vec![index];
-        while let Some(word) = next.pop() {
-            for &name in mentioned_by.get(word).into_iter().flatten() {
-                if found.insert(name.to_owned()) {
-                    next.push(name);
-                }
-            }
-        }
-        Ok(found)
-    }
-
-    /// Replaces the name `index`, and `&index` at the end of a longer name, by `number`, and does so
-    /// in the `EQU` texts `inside` as well. Leaves what follows a dot alone: in `mov.i i, i` the
-    /// first is a modifier.
-    fn substitute(
-        &mut self,
-        text: &str,
-        index: &str,
-        number: &str,
-        inside: &HashSet<String>,
-        depth: u32,
-        out: &mut String,
-    ) -> Result<(), String> {
-        if depth > MAX_NESTED_EQU {
-            return Err("an EQU here is defined by itself".into());
-        }
-        self.charge(text.len())?;
-        if out.len() > MAX_SOURCE {
-            return Err(self.too_long());
-        }
-        let mut rest = text;
-        while let Some(c) = rest.chars().next() {
-            if rest.starts_with("&&") {
-                out.push_str("&&");
-                rest = &rest[2..];
-            } else if c == '&' && &rest[1..1 + name_length(&rest[1..])] == index {
-                out.push_str(number);
-                rest = &rest[1 + index.len()..];
-            } else if expr::is_name_part(c) {
-                let length = rest.find(|c| !expr::is_name_part(c)).unwrap_or(rest.len());
-                let word = &rest[..length];
-                rest = &rest[length..];
-                if out.ends_with('.') {
-                    out.push_str(word);
-                } else if word == index {
-                    out.push_str(number);
-                } else if inside.contains(word) {
-                    let text = self.equs[word].join("\n");
-                    self.substitute(&text, index, number, inside, depth + 1, out)?;
-                } else {
-                    out.push_str(word);
-                }
-            } else {
-                out.push(c);
-                rest = &rest[c.len_utf8()..];
-            }
-        }
-        Ok(())
-    }
-
-    fn instruction(&mut self, line: u32, op: Op, rest: &str) -> Result<(), String> {
+    fn instruction(&mut self, line: &Line, op: Op, rest: &str) -> Result<(), String> {
         let address = self.statements.len() as u32;
-        self.place_labels(line, address);
+        self.place_labels(line.number, address);
         let (modifier, operands) = match rest.strip_prefix('.') {
             Some(rest) => {
                 let rest = rest.trim_start();
@@ -553,18 +497,19 @@ impl<'r> Assembler<'r> {
         };
         // Keep an instruction the rules refuse, so that the addresses after it stay right.
         if let Some(refusal) = self.rules.refuses(op) {
-            self.problem(line, refusal);
+            self.problem(line.number, refusal);
         }
         self.statements.push(Statement {
-            line,
+            line: line.number,
             op,
             modifier,
             // Past the limit only the number of instructions still matters.
             operands: if address < self.rules.max_length {
-                operands.to_owned()
+                operands.into()
             } else {
-                String::new()
+                "".into()
             },
+            loops: line.loops.clone(),
         });
         Ok(())
     }
@@ -591,25 +536,43 @@ impl<'r> Assembler<'r> {
         }
     }
 
-    /// The tokens of `text` with every `EQU` name replaced.
-    fn expand(&mut self, text: &str, depth: u32, out: &mut Vec<Token>) -> Result<(), String> {
+    /// The tokens of `text`, which stands in `loops`: names joined, counters and `EQU`s replaced. The
+    /// text of an `EQU` counts as standing where it is used.
+    fn expand(
+        &mut self,
+        text: &str,
+        loops: &Loops,
+        depth: u32,
+        out: &mut Vec<Token>,
+    ) -> Result<(), String> {
         self.charge(text.len())?;
-        for token in tokens(text)? {
+        let mut tokens = tokens(text)?.into_iter().peekable();
+        while let Some(token) = tokens.next() {
             if out.len() > MAX_EXPRESSION {
                 return Err(self.too_long());
             }
-            let Token::Name(name) = &token else {
+            let Token::Name(mut name) = token else {
                 out.push(token);
                 continue;
             };
-            match self.equs.get(name).map(Vec::as_slice) {
-                None => out.push(token),
+            while tokens.next_if_eq(&Token::Sign("&")).is_some() {
+                match tokens.next() {
+                    Some(Token::Name(counter)) => name.push_str(number_of(loops, &counter)?),
+                    _ => return Err("& needs the counter of a FOR after it".into()),
+                }
+            }
+            if let Some(number) = counted(loops, &name) {
+                out.push(Token::Number(number.parse().unwrap_or(i64::MAX)));
+                continue;
+            }
+            match self.equs.get(&name).map(Vec::as_slice) {
+                None => out.push(Token::Name(name)),
                 Some([text]) => {
                     if depth >= MAX_NESTED_EQU {
                         return Err(format!("'{name}' is defined by itself"));
                     }
                     let text = text.clone();
-                    self.expand(&text, depth + 1, out)?;
+                    self.expand(&text, loops, depth + 1, out)?;
                 }
                 Some(_) => {
                     return Err(format!("'{name}' stands for several lines, not a value"));
@@ -619,9 +582,9 @@ impl<'r> Assembler<'r> {
         Ok(())
     }
 
-    fn evaluate(&mut self, text: &str, here: u32) -> Result<i64, String> {
+    fn evaluate(&mut self, text: &str, loops: &Loops, here: u32) -> Result<i64, String> {
         let mut tokens = Vec::new();
-        self.expand(text, 0, &mut tokens)?;
+        self.expand(text, loops, 0, &mut tokens)?;
         let mut parser = Parser::new(&tokens, self.scope(here));
         let value = parser.expression()?;
         parser.finish()?;
@@ -639,7 +602,7 @@ impl<'r> Assembler<'r> {
 
     fn second_pass(mut self) -> Result<Warrior, Vec<Problem>> {
         for assert in std::mem::take(&mut self.asserts) {
-            match self.evaluate(&assert.text, 0) {
+            match self.evaluate(&assert.text, &assert.loops, 0) {
                 Ok(0) => self.problem(
                     assert.number,
                     format!(
@@ -677,7 +640,7 @@ impl<'r> Assembler<'r> {
         // As in pMARS, what follows END counts only if ORG gives 0 or is missing.
         let mut start = 0;
         for line in [self.end.take(), self.org.take()].into_iter().flatten() {
-            match self.evaluate(&line.text, 0) {
+            match self.evaluate(&line.text, &line.loops, 0) {
                 Ok(0) => {}
                 Ok(value) if (0..statements.len() as i64).contains(&value) => start = value as u32,
                 Ok(value) => self.problem(
@@ -707,7 +670,7 @@ impl<'r> Assembler<'r> {
         let op = statement.op;
         let core_size = self.rules.core_size;
         let mut tokens = Vec::new();
-        self.expand(&statement.operands, 0, &mut tokens)?;
+        self.expand(&statement.operands, &statement.loops, 0, &mut tokens)?;
         let mut parser = Parser::new(&tokens, self.scope(here));
         let (a, b) = if tokens.is_empty() {
             if op != Op::Nop {
@@ -783,29 +746,23 @@ fn block_word(text: &str) -> Option<Block> {
     }
 }
 
-/// Where the text of an `EQU` begins in a line that defines one; the line's length in any other.
-fn equ_text(line: &str) -> usize {
-    let mut at = 0;
-    loop {
-        let rest = &line[at..];
-        let start = at + rest.len() - rest.trim_start_matches([' ', '\t', ':']).len();
-        let rest = &line[start..];
-        let length = rest
-            .find(|c| !(expr::is_name_part(c) || c == '&'))
-            .unwrap_or(rest.len());
-        let word = &rest[..length];
-        at = start + length;
-        if word.eq_ignore_ascii_case("EQU") {
-            return at;
-        }
-        if !word.starts_with(expr::is_name_start) || Op::parse(word).is_some() {
-            return line.len();
-        }
-    }
+/// The number that `&counter` joins to a name.
+fn number_of<'l>(loops: &'l Loops, counter: &str) -> Result<&'l str, String> {
+    counted(loops, counter).ok_or_else(|| format!("'{counter}' counts no FOR around this line"))
 }
 
-/// The names and numbers in `text`.
-fn words(text: &str) -> impl Iterator<Item = &str> {
-    text.split(|c| !expr::is_name_part(c))
-        .filter(|word| !word.is_empty())
+/// Splits off the name `text` begins with, joined to the counters after `&`.
+fn joined_name<'t>(text: &'t str, loops: &Loops) -> Result<(Cow<'t, str>, &'t str), String> {
+    let (word, mut rest) = text.split_at(name_length(text));
+    if word.is_empty() {
+        let c = text.chars().next().unwrap_or(' ');
+        return Err(format!("expected a label or an instruction, not '{c}'"));
+    }
+    let mut name = Cow::Borrowed(word);
+    while let Some(after) = rest.strip_prefix('&') {
+        let (counter, after) = after.split_at(name_length(after));
+        name.to_mut().push_str(number_of(loops, counter)?);
+        rest = after;
+    }
+    Ok((name, rest))
 }

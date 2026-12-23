@@ -69,6 +69,11 @@ fn old_habits_work() {
         listing(defined_inside),
         ["DAT.F $0, $0", "DAT.F $10, $10", "DAT.F $20, $20"]
     );
+    // The counters around the use count, and names are joined first.
+    let joined = "i for 2\nd&i equ 5\nc&i equ d&i+i\n dat c&i, i\n rof";
+    assert_eq!(listing(joined), ["DAT.F $6, $1", "DAT.F $7, $2"]);
+    let whole_lines = "k for 2\ns&k equ jmn k, {k\n s&k\n rof";
+    assert_eq!(listing(whole_lines), ["JMN.B $1, {1", "JMN.B $2, {2"]);
     // Behind an instruction, ;assert is only a comment.
     assert_eq!(listing("dat 1 ;assert 0"), ["DAT.F #0, $1"]);
     assert_eq!(listing("dat 9>3>1, 3<8<2"), ["DAT.F $0, $1"]);

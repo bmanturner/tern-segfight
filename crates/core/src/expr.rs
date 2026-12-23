@@ -10,7 +10,7 @@ pub enum Token {
 /// Longer signs first, so that `<=` is not read as `<`.
 const SIGNS: &[&str] = &[
     "==", "!=", "<=", ">=", "&&", "||", "#", "$", "@", "<", ">", "*", "{", "}", "+", "-", "/", "%",
-    "!", "=", "(", ")", ",",
+    "!", "=", "(", ")", ",", "&",
 ];
 
 pub fn is_name_start(c: char) -> bool {
