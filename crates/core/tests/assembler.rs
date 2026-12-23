@@ -179,6 +179,12 @@ fn hostile_sources_are_refused_quickly() {
         format!("e0 equ i\n{doubling}i for 9\n dat e59\n rof"),
         "a equ b+i\nb equ a+i\ni for 9\n dat a, b\n rof".into(),
         format!("{chain}e4000 equ i\nfor 40000\ni for 1\nrof\nrof"),
+        format!("i for 324\n{}\n rof\n dat 0", "qab&i ".repeat(9500)),
+        format!(
+            "i for 98\n{}&i equ 1\n{} rof\n dat 0",
+            "n".repeat(55_000),
+            " equ\n".repeat(990)
+        ),
         // Loops opened by the text of an EQU around itself.
         "x equ j for 1\n equ x\n equ rof\nx\n dat 0".into(),
         format!(

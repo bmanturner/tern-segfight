@@ -401,6 +401,7 @@ impl<'r> Assembler<'r> {
                 self.requeue(lines)?;
                 return Ok(true);
             }
+            self.charge(word.len() + ENTRY)?;
             self.pending.push(word.into_owned());
             rest = after.strip_prefix(':').unwrap_or(after).trim_start();
         }
@@ -420,8 +421,10 @@ impl<'r> Assembler<'r> {
     }
 
     fn equ(&mut self, text: &str) -> Result<(), String> {
-        let names = self.pending.len().max(self.open_equ.len());
-        self.charge(text.len() + names * ENTRY)?;
+        // A line that goes on an EQU looks every one of its names up again.
+        let names = self.pending.iter().chain(&self.open_equ);
+        let bytes: usize = names.map(|name| name.len() + ENTRY).sum();
+        self.charge(text.len() + bytes)?;
         let text: Rc<str> = text.into();
         if self.pending.is_empty() {
             if self.open_equ.is_empty() {
@@ -513,7 +516,9 @@ impl<'r> Assembler<'r> {
             None => (None, rest),
         };
         // Keep an instruction the rules refuse, so that the addresses after it stay right.
-        if let Some(refusal) = self.rules.refuses(op) {
+        if self.problems.len() < MAX_PROBLEMS
+            && let Some(refusal) = self.rules.refuses(op)
+        {
             self.problem(line.number, refusal);
         }
         self.statements.push(Statement {

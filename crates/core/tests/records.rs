@@ -1,6 +1,6 @@
 use std::collections::HashSet;
 
-use segfight_core::{Fighter, Record, RecordError, Rules, Setup, assemble, rulesets};
+use segfight_core::{Fighter, Op, Record, RecordError, Rules, Setup, assemble, house, rulesets};
 
 const DWARF: &str = "add #4, 3\n mov 2, @2\n jmp -2\n dat 0, 0";
 const PAPER: &str = "spl 1\n spl 1\n spl @0, >1000\n mov }-1, >-1\n mov }-2, >-2\n jmp -3, <300";
@@ -71,6 +71,8 @@ fn records_that_make_no_sense_are_refused() {
         |r| r.fighters.clear(),
         |r| r.rules.core_size = 0,
         |r| r.rules.max_processes = 0,
+        |r| r.rules.name = "n".repeat(900_000),
+        |r| r.rules.banned = vec![Op::Nop; 150_000],
     ] {
         assert!(matches!(broken(change), RecordError::Broken(_)));
     }
@@ -102,4 +104,19 @@ fn rules_with_an_unknown_field_are_refused() {
     let mut value = serde_json::to_value(rulesets::classic()).unwrap();
     value["read_limit"] = 500.into();
     assert!(serde_json::from_value::<Rules>(value).is_err());
+}
+
+#[test]
+fn house_warriors_are_legal_named_and_enough_for_every_ruleset() {
+    for source in house::SOURCES {
+        assert!(source.starts_with(";redcode-94\n;name "));
+        assert!(rulesets::all().any(|rules| assemble(source, rules).is_ok()));
+    }
+    for rules in rulesets::all() {
+        let fit = house::SOURCES
+            .iter()
+            .filter(|source| assemble(source, rules).is_ok())
+            .count();
+        assert!(fit >= 3, "{} has {fit}", rules.id);
+    }
 }

@@ -88,6 +88,18 @@ impl Rules {
                 self.fighters, self.min_distance, self.core_size
             ));
         }
+        for (what, text, most) in [
+            ("id", &self.id, 40),
+            ("name", &self.name, 40),
+            ("summary", &self.summary, 300),
+        ] {
+            if text.chars().count() > most {
+                return Err(format!("the {what} is longer than {most} characters"));
+            }
+        }
+        if self.banned.len() > Op::ALL.len() {
+            return Err("some instruction is banned twice".into());
+        }
         if self.banned.contains(&Op::Dat) {
             return Err("DAT cannot be banned: empty memory is made of it".into());
         }
