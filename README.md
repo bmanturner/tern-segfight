@@ -6,6 +6,8 @@ Segfight is [Core War](https://en.wikipedia.org/wiki/Core_War) inside [Tern](htt
 
 ![Carpet Layer beats Tax Audit: a whole match in one picture, memory from left to right and time from top to bottom, every cell in the colour of the warrior that wrote it](docs/match.png)
 
+Watch one play at [segfight.foglet.io](https://segfight.foglet.io).
+
 ```sh
 tern plugin install github.com/bmanturner/tern-segfight/plugin
 ```

@@ -3,3 +3,6 @@ target/
 node_modules/
 .env*
 .DS_Store
+.impeccable/mocks/
+.impeccable/questions/
+.impeccable/review/

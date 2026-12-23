@@ -9,7 +9,7 @@ A Tern plugin and an online ladder for Core War.
 | `crates/server` | The ladder at segfight.foglet.io: sign-in, submissions, matches, ratings, weekly change |
 | `crates/pmars-check` | Compares the simulator with pMARS |
 | `plugin/` | The Tern package. `lib/` decides, `pane/` draws, `host.luau` and `window.luau` connect to Tern |
-| `design/` | The approved look (`broadcast.html`) and the rejected ones |
+| `PRODUCT.md`, `DESIGN.md` | What Segfight is and for whom; how the website and the pane look, and the rules a change must keep |
 
 Checks: `./scripts/check.sh`. After a change to the simulator or assembler also `scripts/get-pmars.sh` and `scripts/fetch-warriors.sh` once, then `cargo run --release -p pmars-check -- state`, `asm`, `battle` and `rulesets`.
 
@@ -22,6 +22,8 @@ Rules:
 - A change to the helper's commands also updates `crates/helper/templates/AGENTS.md`, the guide players' agents work from.
 - After changing Rust, `./scripts/build-helper.sh` puts the helper for this computer into `plugin/bin`; before a release, `--all` builds all four.
 - JSON for the plugin never contains `null`; leave the field out.
+- The website is `crates/server/web/`, built into the server: no build step, and nothing loaded from elsewhere. `src/page.rs` fills the template.
+- `plugin/pane/glyphs.luau` is made by `scripts/lettering.py`. A path in a pane's canvas counts in hundredths of a pixel (Tern 1.0.3), a rectangle in pixels.
 - `plugin/lib` and `plugin/pane/{reel,board}.luau` make no `tern` calls, so `luau test/run.luau` covers them.
 - Words for players are plain, short and a little dry.
 
