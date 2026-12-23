@@ -34,38 +34,35 @@ function player.close(ui)
 	on = nil
 end
 
--- Draws the rows that changed, or all of them.
 local function paint(ui)
-	if not on.layout or not on.lines then
-		return
+	if on.layout and on.city then
+		ui.canvas(on.city, board.draw(on.layout, on.reel.owner, on.written, math.floor(on.at), on.side))
 	end
-	local layout, state, side = on.layout, on.reel, on.side
-	local size, owner = state.size, state.owner
-	if on.all then
-		for row = 0, layout.rows - 1 do
-			ui.canvas(on.lines[row], board.row(owner, size, layout, row, side))
-		end
-	else
-		for row in on.dirty do
-			ui.canvas(on.lines[row], board.row(owner, size, layout, row, side))
-		end
-	end
-	on.all = false
-	table.clear(on.dirty)
 end
+
+-- Frames to look back over after a jump, so that the latest writes still stand high.
+local LOOK_BACK, STRIDE = 60, 6
 
 local function seek(frame)
 	on.at = math.clamp(frame, 0, on.film.last)
-	reel.seek(on.reel, math.floor(on.at), function(first, last)
-		if first == true then
-			on.all = true
-		elseif on.layout then
-			local columns = on.layout.columns
-			for row = (first - 1) // columns, (last - 1) // columns do
-				on.dirty[row] = true
+	local target = math.floor(on.at)
+	local function go(to)
+		reel.seek(on.reel, to, function(first, last)
+			if first == true then
+				table.clear(on.written)
+			else
+				for cell = first, last do
+					on.written[cell] = to
+				end
 			end
+		end)
+	end
+	if target < on.reel.frame or target > on.reel.frame + LOOK_BACK then
+		for to = math.max(0, target - LOOK_BACK), target - 1, STRIDE do
+			go(to)
 		end
-	end)
+	end
+	go(target)
 end
 
 local function start_clock(ui, redraw)
@@ -99,10 +96,10 @@ local function start_clock(ui, redraw)
 end
 
 -- Takes the newest model; a new film starts from its beginning.
-function player.update(ui, model, redraw)
+function player.update(ui, model, calm, redraw)
 	if on and on.visit == model.visit then
-		if on.calm ~= model.calm then
-			on.calm = model.calm
+		if on.calm ~= calm then
+			on.calm = calm
 			if on.playing then
 				start_clock(ui, redraw)
 			end
@@ -114,14 +111,13 @@ function player.update(ui, model, redraw)
 		visit = model.visit,
 		film = model.film,
 		side = model.view.side,
-		calm = model.calm,
+		calm = calm,
 		reel = reel.new(model.film),
 		stage = "match",
 		playing = true,
 		speed = 1,
 		at = 0,
-		dirty = {},
-		all = true,
+		written = {},
 	}
 	seek(0)
 	start_clock(ui, redraw)
@@ -172,6 +168,7 @@ end
 
 local function show_fighters(page)
 	local film, side, frame = on.film, on.side, math.floor(on.at)
+	local page_width = parts.width
 	if #film.fighters <= 2 then
 		local versus = parts.el(page, "versus", "div", "sg-versus")
 		-- The player stands on the left.
@@ -180,7 +177,12 @@ local function show_fighters(page)
 			local star = film.fighters[who]
 			if star then
 				local corner = parts.el(versus, who, "div", "")
-				parts.el(corner, "name", "h1", `sg-h1 sg-c{board.look(who, side)}`, star.name)
+				parts.words(corner, "name", star.name, board.look(who, side), {
+					tag = "h1",
+					width = (page_width - 20) // 2,
+					tall = math.clamp(page_width * 0.045, 18, 44),
+					right = who ~= order[1],
+				})
 				local whose = if star.player then star.player elseif who == side then "you" else "rival"
 				parts.el(corner, "state", "p", "sg-dim", `{whose}, {processes(reel.processes(on.reel, who, frame))}`)
 			end
@@ -201,21 +203,18 @@ local function show_match(page, model, size, redraw)
 	show_fighters(page)
 
 	local narrow = size.width < 560
-	local wide, high = size.width, math.max(160, size.height - (if narrow then 400 else 330))
+	local wide = size.width
+	-- The style sheet knows heights in steps of twenty.
+	local high = math.clamp((size.height - (if narrow then 400 else 330)) // 20 * 20, 160, 900)
 	if on.wide ~= wide or on.high ~= high then
 		on.wide, on.high = wide, high
 		on.layout = board.layout(on.reel.size, wide, high)
-		on.lines = {}
-		on.all = true
 	end
-	local memory = kit.el(page, "board", "div", {
-		class = "sg-board",
+	on.city = kit.el(page, `board{high}`, "div", {
+		class = `sg-city sg-y{high}`,
 		role = "img",
-		["aria-label"] = "Memory, coloured by the warrior that last wrote each cell",
-	})
-	for row = 0, on.layout.rows - 1 do
-		on.lines[row] = parts.el(memory, `{on.layout.tall}.{row}`, "div", `sg-line sg-t{on.layout.tall}`).key
-	end
+		["aria-label"] = "Memory as a city, in the colours of the warriors that last wrote there",
+	}).key
 
 	local frame = math.floor(on.at)
 	kit.el(page, "say", "p", { class = "sg-say", ["aria-live"] = "polite", text = comment(film, frame) })
@@ -231,7 +230,7 @@ local function show_match(page, model, size, redraw)
 		max = film.last,
 		step = 1,
 		label = "Match position",
-		width = if narrow then wide else wide - 310,
+		width = if narrow then wide else wide - 352,
 	}, function(ui, value)
 		on.playing = false
 		stop_clock(ui)
@@ -303,7 +302,7 @@ local function show_result(page, model, size, redraw)
 	local film = on.film
 	local view = model.view
 	local winner = if film.winner then film.winner + 1 else nil
-	parts.heading(page, film.headline, if winner then `sg-c{board.look(winner, on.side)}` else "")
+	parts.heading(page, film.headline, if winner then board.look(winner, on.side) else nil)
 	parts.el(page, "reason", "p", "", film.reason)
 	if view.score then
 		parts.el(page, "score", "p", "sg-dim", view.score)
@@ -344,7 +343,6 @@ local function show_result(page, model, size, redraw)
 		on.picture_wide = nil
 		on.wide = nil
 		seek(0)
-		on.all = true
 		redraw(ui)
 		start_clock(ui, redraw)
 	end, if view.agent then "" else "sg-go")

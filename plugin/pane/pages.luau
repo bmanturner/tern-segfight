@@ -1,5 +1,6 @@
 -- Every screen but the match.
 
+local board = require("board")
 local parts = require("parts")
 local kit = tern.kit
 local el, button, row = parts.el, parts.button, parts.row
@@ -14,7 +15,26 @@ local function empty(page, text)
 end
 
 function pages.menu(page, view, model)
-	parts.heading(page, "Segfight")
+	-- The name stands over this week's memory, before anybody has moved in.
+	local wide = parts.width
+	local sky = el(page, "sky", "div", "sg-sky")
+	parts.words(sky, "title", "SEGFIGHT", nil, { tag = "h1", tall = math.clamp(wide / 11.9, 24, 92) })
+	local high = if wide < 560 then 80 else 120
+	kit.el(sky, "city", "div", {
+		class = `sg-y{high}`,
+		["aria-hidden"] = "true",
+		canvas = board.draw(board.layout(view.cells or 8000, wide, high), {}, {}, 0, 1),
+	})
+	pages.strip = {
+		key = kit.el(page, "strip", "div", { class = "sg-strip sg-y40", ["aria-hidden"] = "true" }).key,
+		text = table.concat({
+			if view.week then view.week:match("^[^.]*") else "Two programs, one memory",
+			"Greetings to Dewdney and Jones, who started this in 1984",
+			"No memory cells were consulted",
+			"Your agent could be in there right now",
+			"Greetings to everybody who ever dereferenced null",
+		}, "   /   "):upper(),
+	}
 	el(page, "tagline", "p", "", "You coach. Your agent writes the program. Two programs, one memory.")
 	parts.notes(page, model)
 	local list = el(page, "list", "div", "sg-list")
@@ -65,7 +85,7 @@ function pages.warriors(page, view, model)
 end
 
 function pages.warrior(page, view, model)
-	parts.heading(page, view.name, "sg-c1")
+	parts.heading(page, view.name, 1)
 	if view.missing then
 		empty(page, "Its folder is gone.")
 		return
@@ -87,7 +107,7 @@ function pages.warrior(page, view, model)
 	button(bar, "agent", "Open my agent", "agent", view.name, "sg-go")
 	button(bar, "practise", "Practice match", "practise", view.name)
 
-	el(page, "ladders", "h2", "sg-h2", "On the ladders")
+	parts.section(page, "ladders", "On the ladders")
 	if #view.places > 0 then
 		local list = el(page, "places", "div", "sg-list")
 		for _, place in view.places do
@@ -135,7 +155,7 @@ function pages.practice(page, view, model)
 	if view.refused then
 		el(page, "refused", "p", "sg-bad", view.refused)
 	end
-	el(page, "against", "h2", "sg-h2", if view.many then "Against any of these" else "Against")
+	parts.section(page, "against", if view.many then "Against any of these" else "Against")
 	local list = el(page, "list", "div", "sg-list")
 	for _, opponent in view.opponents do
 		row(
@@ -245,13 +265,13 @@ function pages.entry(page, view, model)
 		button(el(page, "actions", "div", "sg-bar"), "rival", "Practise against it", "rival", "", "sg-go")
 	end
 	if #view.matches > 0 then
-		el(page, "recent", "h2", "sg-h2", "Latest matches")
+		parts.section(page, "recent", "Latest matches")
 		local list = el(page, "matches", "div", "sg-list")
 		for _, match in view.matches do
 			row(list, match.id, match.result, match.note, "watch_match", match.id)
 		end
 	end
-	el(page, "code", "h2", "sg-h2", "Its program")
+	parts.section(page, "code", "Its program")
 	el(page, "source", "pre", "sg-source", view.source)
 end
 
@@ -354,7 +374,7 @@ function pages.rules(page, view, model)
 	parts.notes(page, model)
 	for i, rules in view.list do
 		local box = el(page, i, "div", "")
-		el(box, "name", "h2", "sg-h2", if rules.now then `{rules.name} (this week)` else rules.name)
+		parts.section(box, "name", if rules.now then `{rules.name} (this week)` else rules.name)
 		el(box, "summary", "p", "", rules.summary)
 		el(box, "facts", "p", "sg-dim", rules.facts)
 	end

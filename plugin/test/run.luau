@@ -46,7 +46,8 @@ end
 for _, size in { 80, 800, 2400, 7919, 8000, 24000 } do
 	for width = 200, 1040, 40 do
 		local layout = board.layout(size, width, 260)
-		if layout.columns * layout.rows < size or layout.columns * (layout.rows - 1) >= size then
+		local towers = layout.columns * layout.rows
+		if towers * layout.per < size or (towers - layout.columns) * layout.per >= size then
 			check.is(`{size} cells in {width}`, layout, "room for all")
 		end
 	end

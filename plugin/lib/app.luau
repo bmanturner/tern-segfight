@@ -865,7 +865,7 @@ function app.new(out: Outside)
 							else words.count(count, "warrior"),
 					},
 					{ event = "ladder", label = "Ladder", note = rank_line() },
-					{ event = "practise", label = "Practice match", note = "no sign-in needed", off = count == 0 },
+					{ event = "practise", label = "Practice match", note = if count == 0 then "name a warrior first" else "no sign-in needed", off = count == 0 },
 					{
 						event = "replays",
 						label = "Replays",
@@ -873,6 +873,7 @@ function app.new(out: Outside)
 						off = home ~= nil and #home.replays == 0,
 					},
 				},
+				cells = if week then week.rules.core_size else nil,
 				week = if week then `This week: {week.rules.name}. {week.rules.summary} {ends(week)}` else ladders_bad,
 				account = if me then me.player.name elseif token then "Account" else "Sign in",
 			}
@@ -1008,7 +1009,7 @@ function app.new(out: Outside)
 					id = tostring(row.warrior),
 					rank = words.number(row.rank),
 					name = row.name,
-					player = if row.house then "house" else row.player,
+					player = if row.house then "the house" else row.player,
 					rating = tostring(row.rating),
 					record = `{row.wins} / {row.losses} / {row.ties}`,
 					you = me ~= nil and not row.house and row.player == me.player.name,

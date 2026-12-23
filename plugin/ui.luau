@@ -1,5 +1,6 @@
 -- The pane: draws the host half's model and plays matches.
 
+local lettering = require("lettering")
 local pages = require("pages")
 local parts = require("parts")
 local player = require("player")
@@ -7,10 +8,39 @@ local player = require("player")
 local view = tern.kit.view()
 local model
 local size = { width = 720, height = 640 }
+local still = false -- the system asks for less motion; the player's own switch is `model.calm`
 local claimed = false -- the player's keys are taken
 local asked -- the event a confirmation is for
 local root_key, probe_key
 local pressed -- the button clicked last
+
+-- The line on the menu's roof edge. It rests after a while: nobody reads it for the fifth time.
+local RUN = 90 -- seconds
+local running, moved = nil, 0
+
+local function strip(ui)
+	local shown = if model.screen == "menu" then pages.strip else nil
+	local function show(time)
+		ui.canvas(pages.strip.key, lettering.scroll(pages.strip.text, size.width, 17, "--accent", moved, time))
+	end
+	if shown and not size.calm and moved < RUN * 70 then
+		if not running then
+			running = ui.every(33, function(ui)
+				moved += 70 * 0.033
+				show(moved / 60)
+				if moved >= RUN * 70 then
+					ui.cancel(running)
+				end
+			end)
+		end
+	elseif running then
+		ui.cancel(running)
+		running = nil
+	end
+	if shown then
+		show(moved / 60)
+	end
+end
 
 local draw
 
@@ -26,12 +56,14 @@ function draw(ui)
 		return
 	end
 	local playing = model.screen == "match" and model.film ~= nil
+	size.calm = model.calm or still
 	if playing then
-		player.update(ui, model, draw)
+		player.update(ui, model, size.calm, draw)
 	elseif player.showing() then
 		player.close(ui)
 	end
 	table.clear(parts.buttons)
+	parts.width = size.width
 	view.render(ui, "", nil, function(top)
 		local root = tern.kit.el(top, "root", "section", { class = "sg-root", tabindex = "0" })
 		root_key = root.key
@@ -41,9 +73,11 @@ function draw(ui)
 			on = {
 				scroll = function(ui, ev)
 					local width = math.min(ev.clientWidth or 0, 1080) - 40
+					-- See `.sg-probe-inner` in the style sheet.
+					local less = (ev.scrollWidth or math.huge) < (ev.clientWidth or 0) * 2.5
 					-- While screens change places it can report nothing.
-					if width > 100 and (width ~= size.width or ev.clientHeight ~= size.height) then
-						size.width, size.height = width, ev.clientHeight
+					if width > 100 and (width ~= size.width or ev.clientHeight ~= size.height or less ~= still) then
+						size.width, size.height, still = width, ev.clientHeight, less
 						draw(ui)
 					end
 				end,
@@ -70,6 +104,7 @@ function draw(ui)
 	if playing then
 		player.rendered(ui)
 	end
+	strip(ui)
 	if pressed and not parts.buttons[pressed] then
 		-- It is gone and took the focus along, and without that no key arrives.
 		pressed = nil

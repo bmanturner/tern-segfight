@@ -1,4 +1,4 @@
-/* Every colour comes from the player's theme. */
+/* Every colour comes from the player's theme: theirs is its accent. The shapes are the website's. */
 .sg-root {
 	--sg-you: var(--accent);
 	--sg-f2: color-mix(in oklab, var(--ansi1) 25%, light-dark(#c2500a, #fe8a2a));
@@ -10,6 +10,81 @@
 	--sg-f8: light-dark(#b3262f, #ff6b6b);
 	--sg-f9: light-dark(#0f7285, #5fd4ea);
 	--sg-f10: light-dark(#5c6470, #b9c1cf);
+	--sg-front: var(--t1);
+	--sg-edge: color-mix(in oklab, var(--accent) 72%, light-dark(#ffffff, #07070b));
+	--sg-empty: color-mix(in oklab, var(--t1) 9%, var(--bg-1));
+	--sg-sky: linear-gradient(var(--bg-1), color-mix(in oklab, var(--accent) 38%, var(--bg-1)) 58%, var(--bg-1) 86%);
+	/* Towers: walls and roofs, long ago to just now, and the wall in shadow. */
+	--sg-s1: color-mix(in oklab, var(--sg-you) 42%, light-dark(#2c2c38, #07070b));
+	--sg-w1-1: color-mix(in oklab, var(--sg-you) 40%, var(--bg-1));
+	--sg-r1-1: color-mix(in oklab, var(--sg-you) 32%, var(--bg-3));
+	--sg-w1-2: color-mix(in oklab, var(--sg-you) 70%, var(--bg-1));
+	--sg-r1-2: color-mix(in oklab, var(--sg-you) 56%, var(--bg-3));
+	--sg-w1-3: var(--sg-you);
+	--sg-r1-3: color-mix(in oklab, var(--sg-you) 72%, light-dark(#ffffff, #ffffff));
+	--sg-s2: color-mix(in oklab, var(--sg-f2) 42%, light-dark(#2c2c38, #07070b));
+	--sg-w2-1: color-mix(in oklab, var(--sg-f2) 40%, var(--bg-1));
+	--sg-r2-1: color-mix(in oklab, var(--sg-f2) 32%, var(--bg-3));
+	--sg-w2-2: color-mix(in oklab, var(--sg-f2) 70%, var(--bg-1));
+	--sg-r2-2: color-mix(in oklab, var(--sg-f2) 56%, var(--bg-3));
+	--sg-w2-3: var(--sg-f2);
+	--sg-r2-3: color-mix(in oklab, var(--sg-f2) 72%, light-dark(#ffffff, #ffffff));
+	--sg-s3: color-mix(in oklab, var(--sg-f3) 42%, light-dark(#2c2c38, #07070b));
+	--sg-w3-1: color-mix(in oklab, var(--sg-f3) 40%, var(--bg-1));
+	--sg-r3-1: color-mix(in oklab, var(--sg-f3) 32%, var(--bg-3));
+	--sg-w3-2: color-mix(in oklab, var(--sg-f3) 70%, var(--bg-1));
+	--sg-r3-2: color-mix(in oklab, var(--sg-f3) 56%, var(--bg-3));
+	--sg-w3-3: var(--sg-f3);
+	--sg-r3-3: color-mix(in oklab, var(--sg-f3) 72%, light-dark(#ffffff, #ffffff));
+	--sg-s4: color-mix(in oklab, var(--sg-f4) 42%, light-dark(#2c2c38, #07070b));
+	--sg-w4-1: color-mix(in oklab, var(--sg-f4) 40%, var(--bg-1));
+	--sg-r4-1: color-mix(in oklab, var(--sg-f4) 32%, var(--bg-3));
+	--sg-w4-2: color-mix(in oklab, var(--sg-f4) 70%, var(--bg-1));
+	--sg-r4-2: color-mix(in oklab, var(--sg-f4) 56%, var(--bg-3));
+	--sg-w4-3: var(--sg-f4);
+	--sg-r4-3: color-mix(in oklab, var(--sg-f4) 72%, light-dark(#ffffff, #ffffff));
+	--sg-s5: color-mix(in oklab, var(--sg-f5) 42%, light-dark(#2c2c38, #07070b));
+	--sg-w5-1: color-mix(in oklab, var(--sg-f5) 40%, var(--bg-1));
+	--sg-r5-1: color-mix(in oklab, var(--sg-f5) 32%, var(--bg-3));
+	--sg-w5-2: color-mix(in oklab, var(--sg-f5) 70%, var(--bg-1));
+	--sg-r5-2: color-mix(in oklab, var(--sg-f5) 56%, var(--bg-3));
+	--sg-w5-3: var(--sg-f5);
+	--sg-r5-3: color-mix(in oklab, var(--sg-f5) 72%, light-dark(#ffffff, #ffffff));
+	--sg-s6: color-mix(in oklab, var(--sg-f6) 42%, light-dark(#2c2c38, #07070b));
+	--sg-w6-1: color-mix(in oklab, var(--sg-f6) 40%, var(--bg-1));
+	--sg-r6-1: color-mix(in oklab, var(--sg-f6) 32%, var(--bg-3));
+	--sg-w6-2: color-mix(in oklab, var(--sg-f6) 70%, var(--bg-1));
+	--sg-r6-2: color-mix(in oklab, var(--sg-f6) 56%, var(--bg-3));
+	--sg-w6-3: var(--sg-f6);
+	--sg-r6-3: color-mix(in oklab, var(--sg-f6) 72%, light-dark(#ffffff, #ffffff));
+	--sg-s7: color-mix(in oklab, var(--sg-f7) 42%, light-dark(#2c2c38, #07070b));
+	--sg-w7-1: color-mix(in oklab, var(--sg-f7) 40%, var(--bg-1));
+	--sg-r7-1: color-mix(in oklab, var(--sg-f7) 32%, var(--bg-3));
+	--sg-w7-2: color-mix(in oklab, var(--sg-f7) 70%, var(--bg-1));
+	--sg-r7-2: color-mix(in oklab, var(--sg-f7) 56%, var(--bg-3));
+	--sg-w7-3: var(--sg-f7);
+	--sg-r7-3: color-mix(in oklab, var(--sg-f7) 72%, light-dark(#ffffff, #ffffff));
+	--sg-s8: color-mix(in oklab, var(--sg-f8) 42%, light-dark(#2c2c38, #07070b));
+	--sg-w8-1: color-mix(in oklab, var(--sg-f8) 40%, var(--bg-1));
+	--sg-r8-1: color-mix(in oklab, var(--sg-f8) 32%, var(--bg-3));
+	--sg-w8-2: color-mix(in oklab, var(--sg-f8) 70%, var(--bg-1));
+	--sg-r8-2: color-mix(in oklab, var(--sg-f8) 56%, var(--bg-3));
+	--sg-w8-3: var(--sg-f8);
+	--sg-r8-3: color-mix(in oklab, var(--sg-f8) 72%, light-dark(#ffffff, #ffffff));
+	--sg-s9: color-mix(in oklab, var(--sg-f9) 42%, light-dark(#2c2c38, #07070b));
+	--sg-w9-1: color-mix(in oklab, var(--sg-f9) 40%, var(--bg-1));
+	--sg-r9-1: color-mix(in oklab, var(--sg-f9) 32%, var(--bg-3));
+	--sg-w9-2: color-mix(in oklab, var(--sg-f9) 70%, var(--bg-1));
+	--sg-r9-2: color-mix(in oklab, var(--sg-f9) 56%, var(--bg-3));
+	--sg-w9-3: var(--sg-f9);
+	--sg-r9-3: color-mix(in oklab, var(--sg-f9) 72%, light-dark(#ffffff, #ffffff));
+	--sg-s10: color-mix(in oklab, var(--sg-f10) 42%, light-dark(#2c2c38, #07070b));
+	--sg-w10-1: color-mix(in oklab, var(--sg-f10) 40%, var(--bg-1));
+	--sg-r10-1: color-mix(in oklab, var(--sg-f10) 32%, var(--bg-3));
+	--sg-w10-2: color-mix(in oklab, var(--sg-f10) 70%, var(--bg-1));
+	--sg-r10-2: color-mix(in oklab, var(--sg-f10) 56%, var(--bg-3));
+	--sg-w10-3: var(--sg-f10);
+	--sg-r10-3: color-mix(in oklab, var(--sg-f10) 72%, light-dark(#ffffff, #ffffff));
 	container: sg / inline-size;
 	position: relative;
 	height: 100%;
@@ -32,38 +107,48 @@
 }
 .sg-probe { position: absolute; inset: 0; overflow: scroll; visibility: hidden; pointer-events: none; }
 .sg-probe-inner { width: 300%; height: 300%; }
-.sg-h1 { margin: 0; font-size: 34px; font-weight: 800; line-height: 1.08; letter-spacing: -0.02em; overflow-wrap: anywhere; }
-.sg-h2 { margin: 12px 0 0; font-size: 16px; font-weight: 650; }
-@container sg (width > 520px) { .sg-h1 { font-size: 44px; } }
-@container sg (width > 820px) { .sg-h1 { font-size: 56px; } }
+/* The pane cannot ask for this setting, but it hears how wide the probe's inside is. */
+@media (prefers-reduced-motion: reduce) { .sg-probe-inner { width: 200%; } }
+.sg-words { margin: 0; width: 100%; flex: none; }
+.sg-plain { margin: 0; font-size: 34px; font-weight: 900; line-height: 1.1; overflow-wrap: anywhere; }
+h2.sg-plain { font-size: 18px; }
+.sg-page h2 { margin-top: 14px; }
+.sg-right { text-align: right; }
+.sg-sky { background: var(--sg-sky); padding-top: 14px; display: flex; flex-direction: column; }
+.sg-sky .sg-words { margin-bottom: -10px; }
+.sg-strip { width: 100%; flex: none; margin-top: -14px; background: var(--bg-1); overflow: hidden; }
+.sg-city { width: 100%; flex: none; background: var(--sg-sky); overflow: hidden; }
 .sg-page p { margin: 0; }
 .sg-dim { color: var(--t3); }
 .sg-busy { color: var(--t3); }
 .sg-mono { font-family: var(--mono); }
-.sg-bad { border-left: 3px solid var(--bad); padding: 6px 12px; display: flex; flex-direction: column; gap: 4px; }
+.sg-bad { border: 3px solid var(--bad); padding: 10px 14px; display: flex; flex-direction: column; gap: 4px; }
 .sg-top { display: flex; align-items: center; gap: 10px; min-height: 32px; }
 .sg-space { flex: 1; }
 
 .sg-btn {
-	border: 1px solid var(--l3);
-	border-radius: var(--r-chip);
-	background: transparent;
+	border: 0;
+	border-radius: 0;
+	background: var(--fill-2);
 	color: var(--t1);
 	font: inherit;
-	padding: 5px 12px;
+	font-weight: 800;
+	padding: 8px 15px;
 	cursor: pointer;
 	white-space: nowrap;
 }
-.sg-btn:hover { background: var(--fill-2); }
+.sg-btn:hover { background: var(--fill-3); }
 .sg-btn:focus-visible, .sg-row:focus-visible, .sg-input:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--accent-ring); }
-.sg-go { background: var(--accent); border-color: var(--accent); color: var(--bg-3); font-weight: 600; }
-.sg-go:hover { background: var(--accent); }
-.sg-on { background: var(--fill-3); border-color: var(--t3); }
-.sg-quiet { border-color: transparent; color: var(--t3); padding-left: 0; }
+.sg-go { background: var(--accent); color: var(--bg-3); font-weight: 900; }
+.sg-go:hover { background: color-mix(in oklab, var(--accent) 82%, var(--t1)); }
+.sg-on { background: var(--t1); color: var(--bg-3); }
+.sg-on:hover { background: var(--t1); }
+.sg-quiet { background: transparent; color: var(--t3); padding-left: 0; }
+.sg-quiet:hover { background: transparent; color: var(--t1); }
 .sg-off { opacity: 0.45; cursor: default; }
 .sg-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 
-.sg-list { display: flex; flex-direction: column; border-top: 1px solid var(--l2); }
+.sg-list { display: flex; flex-direction: column; border-top: 3px solid var(--t1); }
 .sg-row {
 	display: flex;
 	flex-wrap: wrap;
@@ -71,26 +156,31 @@
 	align-items: baseline;
 	gap: 0 16px;
 	border: 0;
-	border-bottom: 1px solid var(--l2);
+	border-bottom: 3px solid var(--fill-2);
 	background: transparent;
 	color: var(--t1);
 	font: inherit;
 	font-size: 16px;
 	text-align: left;
-	padding: 13px 4px;
+	padding: 12px 10px;
+	margin: 0 -10px;
 	cursor: pointer;
 }
-.sg-row:hover { background: var(--fill-1); }
+.sg-row-label { font-weight: 800; }
+.sg-row:hover { background: var(--accent); color: var(--bg-3); }
+.sg-row:hover .sg-row-note { color: var(--bg-3); }
 .sg-row-note { color: var(--t3); font-size: 14px; }
-.sg-row.sg-off:hover { background: transparent; }
-.sg-row.sg-picked { box-shadow: inset 3px 0 0 var(--accent); padding-left: 14px; }
+.sg-row.sg-off:hover { background: transparent; color: var(--t1); }
+.sg-row.sg-off:hover .sg-row-note { color: var(--t3); }
+.sg-row.sg-picked { background: var(--accent); color: var(--bg-3); }
+.sg-row.sg-picked .sg-row-note { color: var(--bg-3); }
 
 .sg-input {
 	flex: 1;
 	min-width: 180px;
 	max-width: 420px;
-	border: 1px solid var(--l3);
-	border-radius: var(--r-chip);
+	border: 3px solid var(--l3);
+	border-radius: 0;
 	background: var(--bg-1);
 	color: var(--t1);
 	font: inherit;
@@ -108,10 +198,10 @@
 	overflow-x: auto;
 }
 
-.sg-versus { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.sg-versus { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: end; }
 .sg-versus > :last-child { text-align: right; }
 .sg-crowd { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 6px 16px; }
-.sg-star { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sg-star { font-weight: 900; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sg-dead { opacity: 0.45; text-decoration: line-through; }
 .sg-c1 { color: var(--sg-you); }
 .sg-c2 { color: var(--sg-f2); }
@@ -125,19 +215,37 @@
 .sg-c10 { color: var(--sg-f10); }
 .sg-board { background: var(--bg-1); display: flex; flex-direction: column; overflow: hidden; }
 .sg-line { width: 100%; flex: none; }
-.sg-t2 { height: 2px; } .sg-t4 { height: 4px; } .sg-t5 { height: 5px; } .sg-t6 { height: 6px; } .sg-t7 { height: 7px; }
-.sg-t8 { height: 8px; } .sg-t10 { height: 10px; } .sg-t12 { height: 12px; } .sg-t16 { height: 16px; }
-.sg-t20 { height: 20px; } .sg-t24 { height: 24px; } .sg-t32 { height: 32px; } .sg-t40 { height: 40px; }
+.sg-t8 { height: 8px; } .sg-t20 { height: 20px; }
 .sg-scrub .sf-slider-label, .sg-scrub .sld-v { display: none; }
-.sg-say { font-size: 18px; font-weight: 600; line-height: 1.4; min-height: 26px; }
+.sg-say { font-size: 19px; font-weight: 800; line-height: 1.4; min-height: 26px; }
 .sg-axis { display: flex; justify-content: space-between; color: var(--t3); font-size: 12px; margin-bottom: -8px; }
 .sg-turn { color: var(--t3); font-variant-numeric: tabular-nums; min-width: 92px; text-align: right; }
 
-.sg-table { width: 100%; border-collapse: collapse; }
-.sg-table th, .sg-table td { text-align: left; padding: 9px 10px 9px 0; border-bottom: 1px solid var(--l2); }
+.sg-table { width: calc(100% + 20px); margin: 0 -10px; border-collapse: collapse; }
+.sg-table th, .sg-table td { text-align: left; padding: 9px 10px 9px 0; border-bottom: 3px solid var(--fill-2); }
 .sg-table th { color: var(--t3); font-weight: 400; }
 .sg-table tr[data-row] { cursor: pointer; }
-.sg-table tr[data-row]:hover td { background: var(--fill-1); }
+.sg-table td:nth-child(2) { font-weight: 800; }
+.sg-table th:first-child, .sg-table td:first-child { padding-left: 10px; }
+.sg-table tr:focus-visible { outline: none; }
+.sg-table tr[data-row]:focus-visible td, .sg-table tr[data-row]:hover td { background: var(--accent); color: var(--bg-3); }
 .sg-table .sg-n { text-align: right; font-variant-numeric: tabular-nums; }
 .sg-you td { color: var(--accent); font-weight: 700; }
 @container sg (width < 560px) { .sg-wide { display: none; } }
+
+/* Heights of drawings: a pane has no style attribute. */
+.sg-y16 { height: 16px; } .sg-y20 { height: 20px; } .sg-y24 { height: 24px; } .sg-y28 { height: 28px; } .sg-y32 { height: 32px; } .sg-y36 { height: 36px; }
+.sg-y40 { height: 40px; } .sg-y44 { height: 44px; } .sg-y48 { height: 48px; } .sg-y52 { height: 52px; } .sg-y56 { height: 56px; } .sg-y60 { height: 60px; }
+.sg-y64 { height: 64px; } .sg-y68 { height: 68px; } .sg-y72 { height: 72px; } .sg-y76 { height: 76px; } .sg-y80 { height: 80px; } .sg-y84 { height: 84px; }
+.sg-y88 { height: 88px; } .sg-y92 { height: 92px; } .sg-y96 { height: 96px; } .sg-y100 { height: 100px; } .sg-y104 { height: 104px; } .sg-y108 { height: 108px; }
+.sg-y112 { height: 112px; } .sg-y116 { height: 116px; } .sg-y120 { height: 120px; } .sg-y124 { height: 124px; } .sg-y128 { height: 128px; } .sg-y132 { height: 132px; }
+.sg-y136 { height: 136px; } .sg-y140 { height: 140px; } .sg-y144 { height: 144px; } .sg-y148 { height: 148px; } .sg-y152 { height: 152px; } .sg-y156 { height: 156px; }
+.sg-y160 { height: 160px; } .sg-y164 { height: 164px; } .sg-y168 { height: 168px; } .sg-y172 { height: 172px; } .sg-y176 { height: 176px; } .sg-y180 { height: 180px; }
+.sg-y184 { height: 184px; } .sg-y188 { height: 188px; } .sg-y192 { height: 192px; } .sg-y196 { height: 196px; } .sg-y200 { height: 200px; } .sg-y204 { height: 204px; }
+.sg-y208 { height: 208px; } .sg-y212 { height: 212px; } .sg-y216 { height: 216px; } .sg-y220 { height: 220px; } .sg-y224 { height: 224px; } .sg-y228 { height: 228px; }
+.sg-y232 { height: 232px; } .sg-y236 { height: 236px; } .sg-y240 { height: 240px; } .sg-y260 { height: 260px; } .sg-y280 { height: 280px; } .sg-y300 { height: 300px; }
+.sg-y320 { height: 320px; } .sg-y340 { height: 340px; } .sg-y360 { height: 360px; } .sg-y380 { height: 380px; } .sg-y400 { height: 400px; } .sg-y420 { height: 420px; }
+.sg-y440 { height: 440px; } .sg-y460 { height: 460px; } .sg-y480 { height: 480px; } .sg-y500 { height: 500px; } .sg-y520 { height: 520px; } .sg-y540 { height: 540px; }
+.sg-y560 { height: 560px; } .sg-y580 { height: 580px; } .sg-y600 { height: 600px; } .sg-y620 { height: 620px; } .sg-y640 { height: 640px; } .sg-y660 { height: 660px; }
+.sg-y680 { height: 680px; } .sg-y700 { height: 700px; } .sg-y720 { height: 720px; } .sg-y740 { height: 740px; } .sg-y760 { height: 760px; } .sg-y780 { height: 780px; }
+.sg-y800 { height: 800px; } .sg-y820 { height: 820px; } .sg-y840 { height: 840px; } .sg-y860 { height: 860px; } .sg-y880 { height: 880px; } .sg-y900 { height: 900px; }

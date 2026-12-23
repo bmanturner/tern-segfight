@@ -1,7 +1,10 @@
 -- The few pieces every screen is made of, on Tern's declarative view.
 
+local lettering = require("lettering")
 local kit = tern.kit
 local parts = {
+	-- The page's width, set before every pass.
+	width = 720,
 	-- The buttons of the latest pass, by key.
 	buttons = {},
 }
@@ -56,8 +59,27 @@ function parts.row(parent, key, label, note, event, value, class)
 	return row
 end
 
-function parts.heading(parent, text, class)
-	return parts.el(parent, "title", "h1", "sg-h1 " .. (class or ""), text)
+-- Words in the game's own letters, or in ordinary ones where a letter is missing. With a `look`
+-- they are in that fighter's colour. `options`: tag, width, tall, flat (without sides), right.
+function parts.words(parent, key, text, look, options)
+	local flat = options.flat
+	local ink = if not look then "--sg-front" elseif look == 1 then "--sg-you" else `--sg-f{look}`
+	local edge = if flat then nil elseif look then `--sg-s{look}` else "--sg-edge"
+	local width = options.width or parts.width
+	local items, high = lettering.draw(text, width, options.tall, ink, edge, options.right)
+	if not items then
+		local class = `sg-plain {if options.right then "sg-right" else ""} {if look then `sg-c{look}` else ""}`
+		return parts.el(parent, key .. ".plain", options.tag, class, text)
+	end
+	return kit.el(parent, key, options.tag, { class = `sg-words sg-y{high}`, ["aria-label"] = text, canvas = items })
+end
+
+function parts.heading(parent, text, look)
+	return parts.words(parent, "title", text, look, { tag = "h1", tall = math.clamp(parts.width * 0.068, 26, 60) })
+end
+
+function parts.section(parent, key, text)
+	return parts.words(parent, key, text, nil, { tag = "h2", tall = 15, flat = true })
 end
 
 function parts.back(parent)

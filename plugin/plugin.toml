@@ -9,6 +9,8 @@ window = "window.luau"
 [ui.main]
 entry = "ui.luau"
 modules = [
+  "pane/glyphs.luau",
+  "pane/lettering.luau",
   "pane/parts.luau",
   "pane/reel.luau",
   "pane/board.luau",
