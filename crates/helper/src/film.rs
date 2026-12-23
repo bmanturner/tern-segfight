@@ -81,6 +81,30 @@ impl Film {
     }
 }
 
+impl Picture {
+    /// Who owns each cell, row after row: 0 for nobody, else the fighter's index plus one.
+    pub fn owners(&self) -> Vec<u8> {
+        let mut owners = vec![0; (self.columns * self.rows) as usize];
+        apply(&mut owners, &self.cells);
+        owners
+    }
+}
+
+fn read(text: &str, from: usize, digits: usize) -> u32 {
+    text.as_bytes()[from..from + digits]
+        .iter()
+        .fold(0, |sum, digit| sum * BASE + u32::from(digit - FIRST_DIGIT))
+}
+
+/// Paints runs over what is there.
+fn apply(cells: &mut [u8], runs: &str) {
+    for at in (0..runs.len()).step_by(5) {
+        let first = read(runs, at, 3) as usize;
+        let length = read(runs, at + 3, 1) as usize;
+        cells[first..first + length].fill(read(runs, at + 4, 1) as u8);
+    }
+}
+
 fn push_digits(out: &mut String, value: u32, digits: u32) {
     debug_assert!(value < BASE.pow(digits));
     for place in (0..digits).rev() {
@@ -290,21 +314,6 @@ mod tests {
     use segfight_core::{Fighter, Setup, rulesets};
 
     use super::*;
-
-    fn read(text: &str, from: usize, digits: usize) -> u32 {
-        text.as_bytes()[from..from + digits]
-            .iter()
-            .fold(0, |sum, digit| sum * BASE + u32::from(digit - FIRST_DIGIT))
-    }
-
-    fn apply(memory: &mut [u8], runs: &str) {
-        assert_eq!(runs.len() % 5, 0);
-        for at in (0..runs.len()).step_by(5) {
-            let first = read(runs, at, 3) as usize;
-            let length = read(runs, at + 3, 1) as usize;
-            memory[first..first + length].fill(read(runs, at + 4, 1) as u8);
-        }
-    }
 
     const MICE: &str = "ptr dat #0, #0\nstart mov #12, ptr\nloop mov @ptr, <5\n djn loop, ptr\n spl @3, #0\n add #653, 2\n jmz -5, -6\n dat #0, #833\n end start";
     const PAPER: &str =

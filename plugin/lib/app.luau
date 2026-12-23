@@ -19,6 +19,8 @@ export type Outside = {
 		done: (status: number, answer: any, text: string) -> ()
 	) -> (),
 	after: (ms: number, fn: () -> ()) -> (),
+	-- Whether the pane is still open.
+	watched: (pane: Pane) -> boolean,
 	now: () -> number, -- Unix seconds
 	encode: (value: any) -> string,
 	render: () -> (),
@@ -50,6 +52,8 @@ export type Pane = {
 local PAGE = 50
 -- How long answers of the ladder stay fresh, in seconds.
 local FRESH = 30
+-- Between two looks at standings that are still moving, in milliseconds.
+local BUSY = 3000
 local OFFLINE = "The ladder cannot be reached. Practice works without it."
 local LADDERS = {
 	{ id = "weekly", label = "This week" },
@@ -186,7 +190,8 @@ function app.new(out: Outside)
 			or find(ladders.past_weeks, "id", id)
 	end
 
-	local function load_season(pane: Pane, force: boolean?)
+	local load_season: (pane: Pane, force: boolean?) -> ()
+	function load_season(pane, force)
 		local id, offset = pane.about.season, pane.about.offset or 0
 		local key = `{id}/{offset}`
 		local held = seasons[key]
@@ -199,13 +204,26 @@ function app.new(out: Outside)
 			nil,
 			nil,
 			function(status, answer)
+				local here = pane.screen == "ladder" and pane.about.season == id
 				if status == 200 then
 					answer.at = out.now()
 					seasons[key] = answer
-					if pane.about.season == id then
+					if here then
 						pane.bad = nil
 					end
-				elseif pane.about.season == id then
+					-- New warriors are still playing: look again soon, as long as somebody watches.
+					local visit = pane.visit
+					for _, row in answer.standings do
+						if here and row.to_play > 0 then
+							out.after(BUSY, function()
+								if pane.visit == visit and out.watched(pane) then
+									load_season(pane, true)
+								end
+							end)
+							break
+						end
+					end
+				elseif here then
 					pane.bad = complaint(status, answer)
 				end
 				out.render()
@@ -374,7 +392,7 @@ function app.new(out: Outside)
 			"/v1/sign-in",
 			nil,
 			nil,
-			waiting(pane, "Asking GitHub for a code.", function(status, answer)
+			waiting(pane, "Asking GitHub for a code.", function(status: number, answer: any)
 				if status ~= 200 then
 					pane.bad = complaint(status, answer)
 					return
@@ -682,7 +700,7 @@ function app.new(out: Outside)
 		picture = function(pane)
 			local about = pane.about
 			out.helper(
-				if about.id then { "picture", about.id } else { "picture", "-" },
+				{ "picture", about.id or "-", "--side", tostring(about.side - 1) },
 				if about.id then nil else about.record,
 				waiting(pane, "Drawing the picture.", function(ok, answer)
 					if ok then
@@ -733,7 +751,7 @@ function app.new(out: Outside)
 				"/v1/me",
 				token,
 				{ confirm = "delete" },
-				waiting(pane, "Deleting your account.", function(status, answer)
+				waiting(pane, "Deleting your account.", function(status: number, answer: any)
 					if status == 200 then
 						forget_me()
 						flow = nil
@@ -997,7 +1015,7 @@ function app.new(out: Outside)
 				strategy = entry.strategy,
 				source = entry.source,
 				matches = matches,
-				practise = home ~= nil and #home.warriors > 0,
+				practise = home ~= nil and #home.warriors > 0 and not (me and entry.player == me.player.name),
 			}
 		end,
 

@@ -11,6 +11,7 @@ local SCHEME = "segfight://"
 local SERVER = tern.getenv("SEGFIGHT_SERVER") or "https://segfight.foglet.io"
 
 local blocks: { [any]: BlockCx } = {}
+local open: { [any]: boolean } = {} -- the states of open panes
 local acting: BlockCx? = nil -- the pane whose event is being handled
 local acting_window: string? = nil -- the window that sent it
 
@@ -81,6 +82,9 @@ local game = app.new({
 	after = function(ms, fn)
 		tern.timer(ms, on_behalf(fn))
 	end,
+	watched = function(state)
+		return open[state] == true
+	end,
 	now = os.time,
 	encode = tern.json.encode,
 	render = function()
@@ -114,12 +118,15 @@ tern.block.define("game", {
 	init = function(cx, _args, saved)
 		blocks[cx.pane] = cx
 		acting = cx
-		return game.init(saved)
+		local state = game.init(saved)
+		open[state] = true
+		return state
 	end,
 	save = game.save,
 	model = game.model,
-	unmount = function(_, cx)
+	unmount = function(state, cx)
 		blocks[cx.pane] = nil
+		open[state] = nil
 	end,
 	event = function(state, ev, cx)
 		acting, acting_window = cx, ev.window

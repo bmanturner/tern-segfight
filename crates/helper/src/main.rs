@@ -5,6 +5,7 @@
 
 mod film;
 mod home;
+mod picture;
 mod story;
 mod tell;
 
@@ -61,6 +62,7 @@ struct Options {
     turn: u32,
     at: i64,
     cells: u32,
+    side: usize,
 }
 
 fn main() -> ExitCode {
@@ -94,6 +96,7 @@ fn parse(mut parser: lexopt::Parser) -> Result<Options, lexopt::Error> {
         turn: 0,
         at: 0,
         cells: 40,
+        side: 0,
     };
     while let Some(arg) = parser.next()? {
         match arg {
@@ -106,6 +109,7 @@ fn parse(mut parser: lexopt::Parser) -> Result<Options, lexopt::Error> {
             Long("turn") => options.turn = parser.value()?.parse()?,
             Long("at") => options.at = parser.value()?.parse()?,
             Long("cells") => options.cells = parser.value()?.parse()?,
+            Long("side") => options.side = parser.value()?.parse()?,
             Long("help") | Short('h') => options.words = vec!["help".into()],
             Value(word) => options.words.push(word.string()?),
             _ => return Err(arg.unexpected()),
@@ -138,7 +142,7 @@ fn run(options: &Options) -> Result<String, String> {
             options.cells,
         ),
         ["opponents"] => opponents(options),
-        ["rules"] => Ok(list_rules()),
+        ["rules"] => Ok(list_rules(&options.home.all_rules()?)),
         ["rules", id] => {
             let rules = options.home.rules(id)?;
             serde_json::to_string_pretty(&rules)
@@ -183,8 +187,12 @@ fn check(options: &Options, file: &str) -> Result<String, String> {
         };
         let _ = writeln!(out, "{start:<5} {i:>3}  {}", instr.signed(rules.core_size));
     }
-    let fits = home::fits(&entry.source);
-    let _ = writeln!(out, "\nAllowed under: {}.", fits.join(", "));
+    let known = options.home.all_rules()?;
+    let _ = writeln!(
+        out,
+        "\nAllowed under: {}.",
+        home::fits(&entry.source, &known).join(", ")
+    );
     Ok(out)
 }
 
@@ -360,9 +368,9 @@ fn opponents(options: &Options) -> Result<String, String> {
     Ok(out)
 }
 
-fn list_rules() -> String {
+fn list_rules(known: &[Rules]) -> String {
     let mut out = String::new();
-    for rules in rulesets::all() {
+    for rules in known {
         let _ = writeln!(out, "{:<16} {:<16} {}", rules.id, rules.name, rules.summary);
         let mut facts = format!(
             "{} cells, {} instructions, {} turns, {} processes, {} warriors",
@@ -401,6 +409,9 @@ fn plugin(options: &Options, words: &[&str]) -> Result<Value, String> {
         ["practice", name, others @ ..] => practice(options, name, others),
         ["film", "-"] => film(&home::read_record(&stdin()?)?),
         ["film", id] => film(&home.record(id)?),
+        // The whole match as a PNG to share.
+        ["picture", "-"] => picture(options, &home::read_record(&stdin()?)?),
+        ["picture", id] => picture(options, &home.record(id)?),
         // Keeps a match from the ladder among the replays.
         ["keep"] => Ok(json!({ "id": home.save(&home::read_record(&stdin()?)?)? })),
         ["rules"] => {
@@ -436,19 +447,34 @@ fn film(record: &Record) -> Result<Value, String> {
     serde_json::to_value(film).map_err(|e| e.to_string())
 }
 
+fn picture(options: &Options, record: &Record) -> Result<Value, String> {
+    let film = Film::of(record).map_err(|e| format!("Sorry, {e}."))?;
+    if options.side >= film.fighters.len() {
+        return Err(format!(
+            "There is no side {}: this match has {} warriors, counted from 0.",
+            options.side,
+            film.fighters.len()
+        ));
+    }
+    let png = picture::draw(&film, options.side);
+    let title = picture::title(record);
+    Ok(json!({ "file": options.home.save_picture(&title, &png)? }))
+}
+
 fn state(home: &Home) -> Result<Value, String> {
+    let known = home.all_rules()?;
     let mut warriors = Vec::new();
     for (name, dir) in home.warriors().map_err(|e| e.to_string())? {
         let mut value = json!({ "name": name, "dir": dir });
         match home.find(&name) {
             Err(why) => value["problems"] = json!([why]),
             Ok(entry) => {
-                let fits = home::fits(&entry.source);
+                let fits = home::fits(&entry.source, &known);
                 if let Some(strategy) = home::comment(&entry.source, "strategy") {
                     value["strategy"] = strategy.into();
                 }
                 // The rules it was made for decide what to report.
-                let rules = fits.first().and_then(|id| rulesets::find(id));
+                let rules = known.iter().find(|rules| fits.contains(&rules.id.as_str()));
                 match assemble(&entry.source, rules.unwrap_or(rulesets::classic())) {
                     Ok(warrior) => value["length"] = warrior.code.len().into(),
                     Err(found) => {
@@ -483,21 +509,26 @@ fn state(home: &Home) -> Result<Value, String> {
         }
         replays.push(value);
     }
-    let practice: Vec<Value> = home::practice()
-        .map(|entry| {
-            json!({
-                "name": entry.name,
-                "strategy": home::comment(&entry.source, "strategy").unwrap_or_default(),
-                "fits": home::fits(&entry.source),
-            })
+    let opponent = |entry: &Entry| {
+        json!({
+            "name": entry.name,
+            "strategy": home::comment(&entry.source, "strategy").unwrap_or_default(),
+            "fits": home::fits(&entry.source, &known),
         })
+    };
+    let practice: Vec<Value> = home::practice().map(|entry| opponent(&entry)).collect();
+    let rivals: Vec<Value> = home
+        .rivals()
+        .map_err(|e| e.to_string())?
+        .iter()
+        .filter_map(|name| Some(opponent(&home.find(name).ok()?)))
         .collect();
     Ok(json!({
-        "version": env!("CARGO_PKG_VERSION"),
         "warriors": warriors,
         "replays": replays,
         "practice": practice,
-        "rules": rulesets::all().collect::<Vec<_>>(),
+        "rivals": rivals,
+        "rules": known,
     }))
 }
 

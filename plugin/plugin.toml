@@ -9,11 +9,11 @@ window = "window.luau"
 [ui.main]
 entry = "ui.luau"
 modules = [
-  "ui/parts.luau",
-  "ui/reel.luau",
-  "ui/board.luau",
-  "ui/player.luau",
-  "ui/pages.luau",
+  "pane/parts.luau",
+  "pane/reel.luau",
+  "pane/board.luau",
+  "pane/player.luau",
+  "pane/pages.luau",
 ]
 styles = ["segfight.css"]
 

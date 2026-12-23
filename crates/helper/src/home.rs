@@ -105,9 +105,9 @@ impl Home {
             (is_name, own.join(SOURCE_FILE)),
             (is_name, rival),
         ];
-        for (_, path) in candidates
+        if let Some((_, path)) = candidates
             .iter()
-            .filter(|(applies, path)| *applies && path.is_file())
+            .find(|(applies, path)| *applies && path.is_file())
         {
             return Ok(Entry {
                 name: name_of(path),
@@ -137,6 +137,22 @@ impl Home {
             .check()
             .map_err(|why| format!("{} cannot be played: {why}.", path.display()))?;
         Ok(rules)
+    }
+
+    /// The built-in rules, and those saved from the ladder that they lack.
+    pub fn all_rules(&self) -> Result<Vec<Rules>, String> {
+        let mut known: Vec<Rules> = rulesets::all().cloned().collect();
+        let dir = self.0.join("rules");
+        for path in entries(&dir).map_err(|e| cannot("read", &dir, &e))? {
+            // A file somebody spoiled only costs that ruleset.
+            if let Some(id) = path.file_stem().and_then(|id| id.to_str())
+                && rulesets::find(id).is_none()
+                && let Ok(rules) = self.rules(id)
+            {
+                known.push(rules);
+            }
+        }
+        Ok(known)
     }
 
     /// Keeps rules from the ladder, for `--rules` with their id.
@@ -220,6 +236,36 @@ impl Home {
         read_record(&text)
     }
 
+    /// Keeps a match's picture, named after `title`. A file that is already there stays as it is.
+    pub fn save_picture(&self, title: &str, png: &[u8]) -> Result<PathBuf, String> {
+        let dir = self.0.join("pictures");
+        let dir = std::path::absolute(&dir).map_err(|e| cannot("make", &dir, &e))?;
+        fs::create_dir_all(&dir).map_err(|e| cannot("make", &dir, &e))?;
+        let mut path = dir.join(format!("{title}.png"));
+        for next in 2.. {
+            match fs::OpenOptions::new()
+                .write(true)
+                .create_new(true)
+                .open(&path)
+            {
+                Ok(mut file) => {
+                    file.write_all(png)
+                        .map_err(|e| cannot("write", &path, &e))?;
+                    break;
+                }
+                Err(e) if e.kind() == io::ErrorKind::AlreadyExists => {
+                    // Saved before?
+                    if fs::read(&path).is_ok_and(|there| there == png) {
+                        break;
+                    }
+                    path = dir.join(format!("{title} {next}.png"));
+                }
+                Err(e) => return Err(cannot("write", &path, &e)),
+            }
+        }
+        Ok(path)
+    }
+
     pub fn token(&self) -> Result<Option<String>, String> {
         let path = self.0.join(TOKEN_FILE);
         match fs::read_to_string(&path) {
@@ -281,9 +327,10 @@ pub fn comment<'s>(source: &'s str, word: &str) -> Option<&'s str> {
         .map(str::trim)
 }
 
-/// Built-in rules under which `source` assembles.
-pub fn fits(source: &str) -> Vec<&'static str> {
-    rulesets::all()
+/// Which of `known` let `source` fight.
+pub fn fits<'r>(source: &str, known: &'r [Rules]) -> Vec<&'r str> {
+    known
+        .iter()
         .filter(|rules| assemble(source, rules).is_ok())
         .map(|rules| rules.id.as_str())
         .collect()
