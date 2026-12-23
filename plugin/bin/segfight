@@ -1,0 +1,11 @@
+#!/bin/sh
+# Runs the build of the helper for this computer.
+dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+SEGFIGHT_COMMAND="$dir/segfight"
+export SEGFIGHT_COMMAND
+program="$dir/segfight-$(uname -s)-$(uname -m)"
+if [ ! -x "$program" ]; then
+	echo "Segfight runs on macOS and Linux, on arm64 and x86_64. This is $(uname -s) on $(uname -m)." >&2
+	exit 1
+fi
+exec "$program" "$@"

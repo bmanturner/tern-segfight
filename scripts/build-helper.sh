@@ -1,0 +1,28 @@
+#!/bin/sh
+# Builds the plugin's helper into plugin/bin: for this computer, or with --all for macOS and Linux on
+# arm64 and x86_64. --all needs macOS and Docker.
+set -eu
+cd "$(dirname "$0")/.."
+
+mac() {
+	cargo build --release --quiet -p segfight-helper --target "$1-apple-darwin"
+	cp "target/$1-apple-darwin/release/segfight" "plugin/bin/segfight-Darwin-$2"
+}
+
+# Static, so that it runs on any distribution.
+linux() {
+	docker run --rm --platform "linux/$1" -v "$PWD:/src:ro" -v "$PWD/target/linux-$2:/target" \
+		-w /src -e CARGO_TARGET_DIR=/target rust:1-alpine \
+		cargo build --release --quiet --locked -p segfight-helper
+	cp "target/linux-$2/release/segfight" "plugin/bin/segfight-Linux-$2"
+}
+
+if [ "${1:-}" = --all ]; then
+	mac aarch64 arm64
+	mac x86_64 x86_64
+	linux arm64 aarch64
+	linux amd64 x86_64
+else
+	cargo build --release --quiet -p segfight-helper
+	cp target/release/segfight "plugin/bin/segfight-$(uname -s)-$(uname -m)"
+fi

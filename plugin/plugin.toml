@@ -1,0 +1,23 @@
+schema = 1
+id = "segfight"
+name = "Segfight"
+version = "0.1.0"
+description = "Coach an AI agent as it writes a Core War program, and watch it fight in a Tern pane."
+service = "host.luau"
+window = "window.luau"
+
+[ui.main]
+entry = "ui.luau"
+modules = [
+  "ui/parts.luau",
+  "ui/reel.luau",
+  "ui/board.luau",
+  "ui/player.luau",
+  "ui/pages.luau",
+]
+styles = ["segfight.css"]
+
+[[blocks]]
+id = "game"
+title = "Segfight"
+palette = true

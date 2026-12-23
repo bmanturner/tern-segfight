@@ -1,0 +1,138 @@
+--!strict
+-- Host half: connects the panes, the helper and the ladder's server to lib/app, which decides
+-- everything.
+
+local app = require("./lib/app")
+
+local HELPER = "bin/segfight"
+local LINUX = tern.runtime.os == "linux"
+local SCHEME = "segfight://"
+-- Tests point this elsewhere through the environment.
+local SERVER = tern.getenv("SEGFIGHT_SERVER") or "https://segfight.foglet.io"
+
+local blocks: { [any]: BlockCx } = {}
+local acting: BlockCx? = nil -- the pane whose event is being handled
+local acting_window: string? = nil -- the window that sent it
+
+-- Runs `fn` later on behalf of the pane that is acting now.
+local function on_behalf(fn: (...any) -> ()): (...any) -> ()
+	local cx, window = acting, acting_window
+	return function(...)
+		acting, acting_window = cx, window
+		fn(...)
+	end
+end
+
+local function encoded(text: string): string
+	return (text:gsub("[^%w%-%._~]", function(char: string): string
+		return string.format("%%%02X", char:byte())
+	end))
+end
+
+local function run(argv: { string }, stdin: string?, done: (result: any) -> ())
+	-- `run` raises when the program itself is missing.
+	local ok, why = pcall(tern.process.run, argv, { cwd = ".", stdin = stdin, timeout_ms = 60_000 }, on_behalf(done))
+	if not ok then
+		done({ status = -1, stdout = "", stderr = tostring(why) })
+	end
+end
+
+local game = app.new({
+	helper = function(args, stdin, done)
+		local argv = { HELPER, "--home", tern.plugin.data, "plugin" }
+		for _, arg in args do
+			table.insert(argv, arg)
+		end
+		run(argv, stdin, function(result)
+			if result.status == 0 then
+				done(true, tern.json.decode(result.stdout))
+			elseif result.timed_out then
+				done(false, "This took too long, so it was stopped.")
+			else
+				local why = result.stderr:gsub("%s+$", "")
+				done(false, if why == "" then "Segfight's program stopped without saying why." else why)
+			end
+		end)
+	end,
+
+	ask = function(method, path, token, body, done)
+		local headers: { [string]: string } = { ["User-Agent"] = "segfight-plugin/0.1.0" }
+		if token then
+			headers.Authorization = `Bearer {token}`
+		end
+		if body then
+			headers["Content-Type"] = "application/json"
+		end
+		tern.fetch(
+			SERVER .. path,
+			{
+				method = method,
+				headers = headers,
+				body = if body then tern.json.encode(body) elseif method == "GET" then nil else "",
+				timeout_ms = 15_000,
+			},
+			on_behalf(function(result)
+				local ok, answer = pcall(tern.json.decode, result.body)
+				done(result.status, if ok then answer else nil, result.body)
+			end)
+		)
+	end,
+
+	after = function(ms, fn)
+		tern.timer(ms, on_behalf(fn))
+	end,
+	now = os.time,
+	encode = tern.json.encode,
+	render = function()
+		for _, cx in blocks do
+			cx:render()
+		end
+	end,
+
+	-- Only the window half can open agents.
+	open_agent = function(dir, say)
+		local cx = acting :: BlockCx
+		local message = if say then `&say={encoded(say)}` else ""
+		cx:open(`{SCHEME}agent/{cx.pane}?dir={encoded(dir)}{message}`, { window = acting_window })
+	end,
+	open = function(path)
+		(acting :: BlockCx):open(path, { window = acting_window })
+	end,
+	-- The player's own browser knows their GitHub login; a Tern block may not.
+	browse = function(url)
+		run(if LINUX then { "/usr/bin/env", "xdg-open", url } else { "/usr/bin/open", url }, nil, function() end)
+	end,
+	copy = function(text)
+		(acting :: BlockCx):copy(text)
+	end,
+	remember = tern.kv.set,
+	recall = tern.kv.get,
+})
+game.start()
+
+tern.block.define("game", {
+	init = function(cx, _args, saved)
+		blocks[cx.pane] = cx
+		acting = cx
+		return game.init(saved)
+	end,
+	save = game.save,
+	model = game.model,
+	unmount = function(_, cx)
+		blocks[cx.pane] = nil
+	end,
+	event = function(state, ev, cx)
+		acting, acting_window = cx, ev.window
+		game.event(state, ev.ev, ev.value or "")
+		for _, block in blocks do
+			block:render()
+		end
+	end,
+	resize = function(state, cols, rows, cx)
+		state.size = `{cols}x{rows}`
+		cx:render()
+	end,
+	title = function()
+		return "Segfight"
+	end,
+})
