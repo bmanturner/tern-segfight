@@ -5,7 +5,7 @@
 //! printable, never escaped in JSON, and quick to read in Luau. A *run* is five digits: three for its
 //! first cell, one for its length, one for the owner (0 for nobody, else the fighter's index plus one).
 
-use segfight_core::{Record, RecordError, Rules, Watch};
+use segfight_core::{Outcome, Record, RecordError, Rules, Watch};
 use serde::Serialize;
 
 use crate::story::Story;
@@ -177,6 +177,11 @@ fn shoot(record: &Record, most: u32) -> Result<Film, RecordError> {
     let warriors = record.warriors()?;
     let mut game = record.load(&warriors);
     game.run();
+    if Outcome::of(&game) != record.outcome {
+        return Err(RecordError::Broken(
+            "it comes out differently on this computer".into(),
+        ));
+    }
     let turns = game.turn();
     let winner = game.winner();
     let step = turns.div_ceil(most).max(1);
