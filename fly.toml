@@ -9,7 +9,7 @@ kill_timeout = "20s"
 SEGFIGHT_DB = "/data/segfight.db"
 SEGFIGHT_LISTEN = "0.0.0.0:8080"
 SEGFIGHT_BEHIND_FLY = "true"
-SEGFIGHT_SIGN_IN = "limited"
+SEGFIGHT_SIGN_IN = "open"
 
 [[vm]]
 size = "shared-cpu-1x"
