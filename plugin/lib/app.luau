@@ -406,10 +406,10 @@ function app.new(out: Outside)
 				end
 				local sound = type(answer) == "table"
 					and type(answer.user_code) == "string"
-					and answer.user_code:match("^[%w%-]+$") ~= nil
+					and string.match(answer.user_code, "^[%w%-]+$") ~= nil
 					and #answer.user_code <= 20
 					and type(answer.flow) == "string"
-					and answer.flow:match("^%w+$") ~= nil
+					and string.match(answer.flow, "^%w+$") ~= nil
 					and #answer.flow <= 100
 					and type(answer.expires_in) == "number"
 					and type(answer.interval) == "number"
@@ -473,13 +473,15 @@ function app.new(out: Outside)
 	end
 
 	-- Asks the player's agent, in the folder of one of their warriors.
-	local function agent(pane: Pane, name: string, say: string?)
+	-- Nothing tells whether one opened: a browser cannot open any, so the pane says what to do then.
+	local function agent(pane: Pane, name: string, say: string?, hint: string?)
 		out.helper(
 			{ "guide", name },
 			nil,
 			waiting(pane, "Opening your agent.", function(ok, answer)
 				if ok then
 					out.open_agent(answer.ticket, answer.dir, say)
+					pane.note = `If your agent does not open, start it yourself in {answer.dir}{hint or ""}.`
 				else
 					pane.bad = answer
 				end
@@ -504,7 +506,8 @@ function app.new(out: Outside)
 			agent(
 				pane,
 				star.name,
-				`{star.name} {result} under the rules "{film.rules.name}". Run ./segfight explain {id} and tell me in plain words what happened. Then suggest one change, and wait for my answer before you make it.`
+				`{star.name} {result} under the rules "{film.rules.name}". Run ./segfight explain {id} and tell me in plain words what happened. Then suggest one change, and wait for my answer before you make it.`,
+				`, and tell it to run ./segfight explain {id}`
 			)
 		end
 		if about.id then

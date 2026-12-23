@@ -10,6 +10,7 @@ local size = { width = 720, height = 640 }
 local claimed = false -- the player's keys are taken
 local asked -- the event a confirmation is for
 local root_key, probe_key
+local pressed -- the button clicked last
 
 local draw
 
@@ -30,6 +31,7 @@ function draw(ui)
 	elseif player.showing() then
 		player.close(ui)
 	end
+	table.clear(parts.buttons)
 	view.render(ui, "", nil, function(top)
 		local root = tern.kit.el(top, "root", "section", { class = "sg-root", tabindex = "0" })
 		root_key = root.key
@@ -68,6 +70,11 @@ function draw(ui)
 	if playing then
 		player.rendered(ui)
 	end
+	if pressed and not parts.buttons[pressed] then
+		-- It is gone and took the focus along, and without that no key arrives.
+		pressed = nil
+		ui.focus(root_key)
+	end
 	if playing ~= claimed then
 		claimed = playing
 		for key, action in { space = "play", left = "earlier", right = "later" } do
@@ -89,13 +96,8 @@ return {
 	end,
 
 	update = function(ui, newest)
-		local moved = model and newest and newest.visit ~= model.visit
 		model = newest
 		draw(ui)
-		if moved then
-			-- The button that led here is gone and took the focus along.
-			ui.focus(root_key)
-		end
 	end,
 
 	event = function(ui, ev)
@@ -115,6 +117,9 @@ return {
 			end
 			asked = nil
 		else
+			if ev.ev == "click" then
+				pressed = ev.key
+			end
 			view.event(ui, ev)
 		end
 	end,

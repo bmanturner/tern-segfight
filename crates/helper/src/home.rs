@@ -164,21 +164,11 @@ impl Home {
         write(&dir.join(format!("{}.json", rules.id)), &text)
     }
 
-    /// Keeps a warrior from the ladder to practise against, as the bare program its source assembles
-    /// to: the player's agent will read the file, and a stranger should not get to talk to it.
+    /// Keeps a warrior from the ladder to practise against.
     pub fn save_rival(&self, name: &str, source: &str, rules: &Rules) -> Result<PathBuf, String> {
         check_name(name)?;
-        let warrior = assemble(source, rules)
-            .map_err(|_| format!("{name} does not assemble under {}.", rules.name))?;
-        let mut text = format!(
-            ";redcode-94\n;assert CORESIZE == {}\n        org {}\n",
-            rules.core_size, warrior.start
-        );
-        for instr in &warrior.code {
-            text.push_str("        ");
-            text.push_str(&instr.signed(rules.core_size));
-            text.push('\n');
-        }
+        let text = bare(source, rules)
+            .ok_or_else(|| format!("{name} does not assemble under {}.", rules.name))?;
         let dir = self.0.join("rivals");
         fs::create_dir_all(&dir).map_err(|e| cannot("make", &dir, &e))?;
         let path = dir.join(format!("{name}.red"));
@@ -212,6 +202,16 @@ impl Home {
             let _ = fs::remove_file(dir.join(format!("{id}.json")));
         }
         Ok(id)
+    }
+
+    /// Keeps a match from the ladder.
+    pub fn keep(&self, mut record: Record) -> Result<String, String> {
+        for fighter in &mut record.fighters {
+            if let Some(text) = bare(&fighter.source, &record.rules) {
+                fighter.source = text;
+            }
+        }
+        self.save(&record)
     }
 
     /// The saved matches, newest first.
@@ -313,6 +313,22 @@ impl Home {
             _ => Ok(()),
         }
     }
+}
+
+/// The bare program a stranger's source assembles to. The player's agent reads what is kept, and
+/// nobody else should get to talk to it through comments.
+fn bare(source: &str, rules: &Rules) -> Option<String> {
+    let warrior = assemble(source, rules).ok()?;
+    let mut text = format!(
+        ";redcode-94\n;assert CORESIZE == {}\n        org {}\n",
+        rules.core_size, warrior.start
+    );
+    for instr in &warrior.code {
+        text.push_str("        ");
+        text.push_str(&instr.signed(rules.core_size));
+        text.push('\n');
+    }
+    Some(text)
 }
 
 pub fn read_record(text: &str) -> Result<Record, String> {
@@ -424,7 +440,7 @@ fn program() -> String {
 
 #[cfg(test)]
 mod tests {
-    use segfight_core::Rules;
+    use segfight_core::{Fighter, Setup};
 
     use super::*;
 
@@ -443,5 +459,25 @@ mod tests {
         let one = assemble(source, &rules).unwrap();
         let other = assemble(&bare, &rules).unwrap();
         assert_eq!((one.code, one.start), (other.code, other.start));
+
+        let fighters = vec![
+            Fighter {
+                name: "Mice".into(),
+                player: "kess".into(),
+                source: source.into(),
+            },
+            Fighter {
+                name: "Imp".into(),
+                player: "oda".into(),
+                source: "mov 0, 1 ; hello".into(),
+            },
+        ];
+        let record = Record::new(&rules, fighters, Setup::random(&rules, 2, 3)).unwrap();
+        let id = home.keep(record.clone()).unwrap();
+        let kept = home.record(&id).unwrap();
+        fs::remove_dir_all(&home.0).unwrap();
+        assert!(!serde_json::to_string(&kept).unwrap().contains("hello"));
+        let again = Record::new(&kept.rules, kept.fighters, kept.setup).unwrap();
+        assert_eq!(again.outcome, record.outcome);
     }
 }

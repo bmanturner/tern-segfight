@@ -1,7 +1,16 @@
 -- The few pieces every screen is made of, on Tern's declarative view.
 
 local kit = tern.kit
-local parts = {}
+local parts = {
+	-- The buttons of the latest pass, by key.
+	buttons = {},
+}
+
+local function button(parent, key, tag_props)
+	local node = kit.el(parent, key, "button", tag_props)
+	parts.buttons[node.key] = true
+	return node
+end
 
 function parts.el(parent, key, tag, class, text)
 	return kit.el(parent, key, tag, { class = class, text = text })
@@ -9,7 +18,7 @@ end
 
 -- A button that sends `event` with `value` to the host half.
 function parts.button(parent, key, label, event, value, class)
-	return kit.el(parent, key, "button", {
+	return button(parent, key, {
 		class = "sg-btn " .. (class or ""),
 		text = label,
 		on = {
@@ -22,7 +31,7 @@ end
 
 -- A button that stays in the pane.
 function parts.act(parent, key, label, fn, class)
-	return kit.el(parent, key, "button", {
+	return button(parent, key, {
 		class = "sg-btn " .. (class or ""),
 		text = label,
 		on = { click = fn },
@@ -31,7 +40,7 @@ end
 
 -- A full-width row that is one button: a name, and what to know about it.
 function parts.row(parent, key, label, note, event, value, class)
-	local row = kit.el(parent, key, "button", {
+	local row = button(parent, key, {
 		class = "sg-row " .. (class or ""),
 		on = event and {
 			click = function(ui)

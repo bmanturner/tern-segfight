@@ -413,7 +413,7 @@ fn plugin(options: &Options, words: &[&str]) -> Result<Value, String> {
         ["picture", "-"] => picture(options, &home::read_record(&stdin()?)?),
         ["picture", id] => picture(options, &home.record(id)?),
         // Keeps a match from the ladder among the replays.
-        ["keep"] => Ok(json!({ "id": home.save(&home::read_record(&stdin()?)?)? })),
+        ["keep"] => Ok(json!({ "id": home.keep(home::read_record(&stdin()?)?)? })),
         ["rules"] => {
             let rules: Rules = serde_json::from_str(&stdin()?)
                 .map_err(|e| format!("These rules need a newer Segfight: {e}."))?;

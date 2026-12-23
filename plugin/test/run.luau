@@ -218,6 +218,11 @@ do
 	check.is("the agent opens in the warrior's folder", w.told[1].dir, "/home/Dwarf")
 	check.is("and hears of the match", w.told[1].say:find("Dwarf lost to Mice", 1, true) ~= nil, true)
 	check.is("with its number", w.told[1].say:find("explain 42", 1, true) ~= nil, true)
+	check.is(
+		"where no agent can open, the pane says what to do",
+		w.pane.note,
+		"If your agent does not open, start it yourself in /home/Dwarf, and tell it to run ./segfight explain 42."
+	)
 end
 
 -- Offline, practice still works and the ladder says why it does not.
