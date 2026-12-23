@@ -588,7 +588,7 @@ checksum = "f6b464fbc74e149a392436b17d523f769e057cb6877f6a5c4618bc6f11800548"
 
 [[package]]
 name = "pmars-check"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "segfight-core",
 ]
@@ -724,7 +724,7 @@ checksum = "9774ba4a74de5f7b1c1451ed6cd5285a32eddb5cccb8cc655a4e50009e06477f"
 
 [[package]]
 name = "segfight-core"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "serde",
  "serde_json",
@@ -732,7 +732,7 @@ dependencies = [
 
 [[package]]
 name = "segfight-helper"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "ab_glyph",
  "lexopt",
@@ -744,7 +744,7 @@ dependencies = [
 
 [[package]]
 name = "segfight-server"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "axum",
  "getrandom 0.4.4",
