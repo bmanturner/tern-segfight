@@ -29,6 +29,12 @@ enum Loose {
     Logic,
 }
 
+/// Something an `EQU` gave a name to.
+enum Given {
+    Constant(String, Loose),
+    Block(String),
+}
+
 struct Writer<'a> {
     random: &'a mut Random,
     text: String,
@@ -40,8 +46,12 @@ struct Writer<'a> {
     constants: Vec<(String, Loose)>,
     /// Names `EQU` gave to whole lines, so far.
     blocks: Vec<String>,
-    /// Counters of the `FOR` blocks around this line.
-    counters: Vec<String>,
+    /// Counters of the `FOR` blocks around this line, and how often each repeats, if that is plain.
+    counters: Vec<(String, Option<u32>)>,
+    /// Names given by `EQU`s inside the current `FOR` that hold after it.
+    later: Vec<Given>,
+    /// Stems of names joined with a single counter, `stem&i`, and how far that counted.
+    series: Vec<(String, u32, Loose)>,
     names: u32,
 }
 
@@ -69,6 +79,8 @@ pub fn invent(random: &mut Random) -> (Rules, String) {
         constants: Vec::new(),
         blocks: Vec::new(),
         counters: Vec::new(),
+        later: Vec::new(),
+        series: Vec::new(),
         names: 0,
     };
     writer.write();
@@ -162,7 +174,12 @@ impl Writer<'_> {
     }
 
     fn repeat(&mut self) {
-        let counter = self.name("idx");
+        // Counters get used again, so that text left over from an earlier loop finds another counter of its
+        // name. Outside loops a single letter is a register, and any other name an error.
+        let mut counter = self.random.pick(&["i", "j", "k", "I"]).to_string();
+        if self.random.chance(50) || self.counters.iter().any(|(name, _)| *name == counter) {
+            counter = self.name("idx");
+        }
         let count = match self.random.within(0, 9) {
             0 => "0".to_string(),
             1 => "CORESIZE==8000".into(),
@@ -173,7 +190,7 @@ impl Writer<'_> {
                 format!("({})%4", self.constants[constant].0)
             }
             5 if self.placed > 0 => format!("{}%3", self.labels[self.placed - 1]),
-            6 if !self.counters.is_empty() => self.counters[0].clone(),
+            6 if !self.counters.is_empty() => self.counters[0].0.clone(),
             _ => self.random.within(1, 4).to_string(),
         };
         if self.random.chance(15) {
@@ -193,7 +210,11 @@ impl Writer<'_> {
                 "{counter}{} {word} {count}\n",
                 self.random.pick(&["", "\n"])
             );
-            self.counters.push(counter.clone());
+            self.counters.push((counter.clone(), count.parse().ok()));
+            let given = (self.constants.len(), self.blocks.len());
+            if self.random.chance(35) {
+                self.define_in_loop();
+            }
             let label = self.name("rep");
             let used = self.random.chance(50) && self.counters.len() == 1;
             for nth in 0..self.random.within(1, 3) {
@@ -209,11 +230,76 @@ impl Writer<'_> {
             if self.counters.len() < 3 && self.random.chance(25) {
                 self.repeat();
             }
+            self.constants.truncate(given.0);
+            self.blocks.truncate(given.1);
             self.counters.pop();
+            if self.counters.is_empty() {
+                for given in std::mem::take(&mut self.later) {
+                    match given {
+                        Given::Constant(name, loose) => self.constants.push((name, loose)),
+                        Given::Block(name) => self.blocks.push(name),
+                    }
+                }
+            }
         }
         self.text += self
             .random
             .pick(&["rof\n", "        ROF\n", " rof ; done\n"]);
+    }
+
+    /// An `EQU` inside a `FOR`, with the counters of all loops joined to its name so that no two repetitions
+    /// define the same one. Or it uses such names of an earlier loop.
+    fn define_in_loop(&mut self) {
+        let (counter, count) = self.counters.last().expect("this is in a loop").clone();
+        if self.random.chance(40)
+            && let Some((stem, _, loose)) = self
+                .series
+                .iter()
+                .find(|(_, reach, _)| count.is_some_and(|count| count <= *reach))
+        {
+            self.constants.push((format!("{stem}&{counter}"), *loose));
+            return;
+        }
+        let stem = self.name("set");
+        let joined: String = self
+            .counters
+            .iter()
+            .map(|(name, _)| format!("&{name}"))
+            .collect();
+        let name = format!("{stem}{joined}");
+        // What the names are after the loops, if it is plain how often those repeat.
+        let mut names = vec![stem.clone()];
+        for (_, count) in &self.counters {
+            let count = count.unwrap_or(0);
+            names = names
+                .iter()
+                .flat_map(|name| (1..=count).map(move |nth| format!("{name}{nth:02}")))
+                .collect();
+        }
+        if self.random.chance(25) {
+            for nth in 0..self.random.within(1, 2) {
+                let line = self.statement();
+                self.text += &format!("{} equ {line}\n", if nth == 0 { &name } else { "   " });
+            }
+            self.text += &format!("        {name}\n");
+            self.blocks.push(name);
+            self.later.extend(names.into_iter().map(Given::Block));
+            return;
+        }
+        let (mut value, mut loose) = self.expression(2);
+        if self.random.chance(60) {
+            let other = self.random.within(0, self.counters.len() as u32 - 1) as usize;
+            value = format!("{}*10+({value})", self.counters[other].0);
+            loose = Loose::Arithmetic;
+        }
+        self.text += &format!("{name} equ {value}\n");
+        self.text += &format!("        dat {name}, {counter}\n");
+        if self.counters.len() == 1 && !names.is_empty() {
+            self.series.push((stem, names.len() as u32, loose));
+        }
+        self.constants.push((name, loose));
+        let constants = names.into_iter().map(|name| Given::Constant(name, loose));
+        self.later.extend(constants);
     }
 
     fn instruction(&mut self) {
@@ -349,7 +435,7 @@ impl Writer<'_> {
             7 | 8 => self.random.pick(PREDEFINED).into(),
             9 | 10 if !self.counters.is_empty() => {
                 let counter = self.random.within(0, self.counters.len() as u32 - 1) as usize;
-                self.counters[counter].clone()
+                self.counters[counter].0.clone()
             }
             11 if self.random.chance(30) => self
                 .random

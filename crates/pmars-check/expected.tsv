@@ -1,671 +1,671 @@
-# rules	warriors	positions	survivors	turns	memory
-94nop	94/killimps.red|94/impian.red	0,4726	11	80000	e26ba9ac8c87742c
-88	88/fatexpansion.red|88/spreel.red	0,6673	10	22841	d0a250f49caac808
-tiny	tiny/little.red|tiny/unit234633456.red	0,460	10	1919	638967ec6232802a
-nano	nano/hmmm.red|nano/slugstampede.red	0,42	01	29	0ebc8e70afc4fce2
-large	x/divopt1-wnag.red|x/rosebudx.red	0,290	10	160924	220b27fc37f277dc
-lp	lp/microdrive.red|lp/bagoftricks.red	0,494	01	407	14fda03e4ac289c3
-multi	x/tiberiusNQ.red|94/AmoebaEmission.red|odd/onceagain38.red	0,997,3958	100	34058	330ce3504e067ba4
-94nop	94/harmony2.red|94/t1vx.red	0,6917	10	26388	3f953f5538c3a809
-88	88/hidenseek.red|88/pinchers.red	0,3245	11	80000	040235fbd091c06e
-tiny	tiny/resinoid.red|tiny/fizwall.red	0,547	11	8000	f49c0a8c7861eee5
-nano	nano/scienceabuse.red|nano/warsnowflakes.red	0,6	11	800	f2432e4367b99025
-large	x/vanity2x.red|x/drrecover.red	0,21244	10	32380	46e0a7c3d0fcf792
-lp	lp/lockdown.red|lp/yetanother2.red	0,5863	10	20368	e5583c4c1dc685ad
-multi	odd/tootsie.red|odd/twokkiller.red|tiny/ulat2.red	0,7535,7659	010	26744	245400a5ccedc3cd
-94nop	94/salusa_secundus.red|94/superclone22.red	0,4187	10	34174	4317e5fd49b6d8c6
-88	88/imperor3.red|88/vendetta.red	0,6777	01	1244	10275e3fe3fad782
-tiny	tiny/portert12.red|tiny/hmmmm.red	0,545	10	2812	b02e55ddd387bfe0
-nano	nano/rubble.red|nano/redcarpet.red	0,75	10	5	431debdb90972f64
-large	x/nova-a1b.red|x/impostor.red	0,34530	11	500000	1e8f41aa2dfa67bb
-lp	lp/assault_on_mirage.red|lp/microdrive.red	0,558	11	80000	8157e062d6dd3527
-multi	94/revengepaper.red|odd/rudewind2.red|odd/diehard.red|94/mgmilk112.red|odd/grasshopper.red|tiny/ulat2.red|94/btopt-abye.red|94/humanizer.red|94/glenstorm.red|94/muldemon.red	0,1086,4600,6289,7777,688,3261,5625,3843,7297	0011010111	79999+	4c78dc14cb95b1d9
-94nop	94/evolcap66.red|94/rusty12.red	0,3323	10	12732	71acac0d994e106f
-88	88/roadrunner.red|88/impurge.red	0,4912	01	15271	9ae546cb4b762080
-tiny	tiny/bloodlust.red|tiny/evolver310x500.red	0,721	01	393	a33593921724b6ed
-nano	nano/116_10.red|nano/hymn.red	0,17	01	23	23cabf598966c476
-large	x/tottiatwae.red|x/oneshotbomber.red	0,16063	10	184759	fd06c9da9e871b14
-lp	lp/onehop.red|lp/tribbles.red	0,7065	10	28473	883d05e9eca802ff
-multi	94/frantic.red|odd/grasshopper.red|odd/diehard.red|94/choped.red|94/maya17.red|94/imphunter.red	0,6269,431,1263,5491,7168	001000	18230	85d1da2d7de88534
-94nop	94/revengepaper.red|94/sigil.red	0,3569	11	80000	249c36489c72c00f
-88	88/eru.red|88/sucker3.red	0,7756	01	21222	9431b510c2f2e92d
-tiny	tiny/infernalmachine.red|tiny/lonegunman.red	0,673	11	8000	08f63a51213a1954
-nano	nano/redcarpet.red|nano/ritualsword.red	0,56	01	25	bfed85f02ed81681
-large	x/dclopt-piap.red|x/scopt3-yfaa.red	0,30897	01	146704	fab8d7038df9f87d
-lp	lp/bronzeminotaur.red|lp/lp88vamp.red	0,1314	10	22034	a5b5476b98a3c2e8
-multi	94/ultra.red|94/maya17.red|94/test3.red|94/DualScanV3.red|odd/spike.red	0,6177,6824,4355,5130	10111	79999+	a7b09b94700615cf
-94nop	94/marchetun20.red|94/thunderstrike.red	0,4772	11	80000	dd68da521cca5b2c
-88	88/crimson.red|88/blitzkrieg.red	0,3124	10	2437	77dd8273b3ea5211
-tiny	tiny/AutomataProsthesis.red|tiny/lonegunman.red	0,568	10	934	e5267cf78e538674
-nano	nano/shards.red|nano/EVE68407.red	0,10	11	800	7dc1c9865a8ca775
-large	x/firemasterXv1.red|x/nighttrain55.red	0,28031	10	251572	8684d72f6a2e7d08
-lp	lp/guardian.red|lp/tetraquad.red	0,2200	11	80000	7b2d78d505a70ca4
-multi	94/combscan.red|tiny/tinyulat.red|94/artofcorewar.red|odd/vampfail.red|odd/spike.red|odd/quiva.red|odd/vampfail.red|odd/shotdark.red|odd/scannerdarkly.red	0,239,3983,5262,2844,2171,5097,1255,3524	000000001	53630	83b045d533e2f3f4
-94nop	94/simplicity.red|94/direstra.red	0,2968	10	16560	7d4dd7f845a93533
-88	88/sucker3.red|88/middle.red	0,3723	10	13090	186a0f555bc1bfb7
-tiny	tiny/e21ca502-19d74cde-aae5d752.red|tiny/venom.red	0,548	10	11	69b1b4d920dd6c3f
-nano	nano/EVE67685.red|nano/hehehe.red	0,9	01	357	e0d4ecb31276da72
-large	x/btopt2-jqao.red|x/scopt1-tsab.red	0,17830	01	403320	6a4425bfcbfeba42
-lp	lp/safeclear.red|lp/drgate2.red	0,4933	01	4531	1c435f3e53702ada
-multi	odd/testsp.red|94/devilish.red|94/grendel.red|odd/gatling.red	0,3997,6161,5711	1100	79999+	794f5356955c2418
-94nop	94/pensive03.red|94/tornado4.red	0,2668	01	50401	1eb5b6d4ea93ba30
-88	88/dwarf4sa.red|88/impurge.red	0,6541	10	631	7f820f1aca614ea0
-tiny	tiny/holograph.red|tiny/pggb3.red	0,452	01	575	7cbaeb2f9d5d92a9
-nano	nano/earlymorningview.red|nano/EVE14152.red	0,42	10	81	9ddd4b0828414402
-large	x/hotreplicator.red|x/oneshotbomber.red	0,12317	10	113237	c7c101ae9619316e
-lp	lp/microwarp.red|lp/soloprocess.red	0,5552	10	17903	48051926f5c11823
-multi	94/mayhemqlp.red|94/primal.red|94/torcht18.red|94/swarm.red|94/bayonet.red|94/salusa_secundus.red|94/inphanticisism.red	0,6554,3177,4017,5697,722,7797	0000001	45353	93740d73b0a98fd5
-94nop	94/sptst4dp.red|94/snowflake.red	0,740	10	11299	8fdbbee320779697
-88	88/chalk.red|88/fatexpansion.red	0,3956	01	23687	f1e6d640c1bff111
-tiny	tiny/flutteringevolbits.red|tiny/little.red	0,78	01	4501	0bd3b9a262e8c83c
-nano	nano/breakawaycarte.red|nano/darkness.red	0,42	10	187	b69c730a4778b4b2
-large	x/snowstorm.red|x/hazopt-xoai.red	0,3954	11	500000	c9e0001032e6864d
-lp	lp/redmarble.red|lp/inner_truth.red	0,1052	01	29591	5806239902ee8f96
-multi	odd/testsp.red|odd/salamander.red|odd/icegate.red|odd/testsp.red	0,7721,1926,372	1111	80000	1e2fb26a239f2ab5
-94nop	94/firemaster.red|94/mimp2.red	0,4935	10	52743	35b783e3ff3f5bf9
-88	88/Monolith.red|88/fastfood.red	0,2605	10	4720	3072500bd33c7428
-tiny	tiny/tinyshot.red|tiny/evolver1100x500.red	0,97	10	1494	dfb1acc9afd1574a
-nano	nano/targetpractice.red|nano/bombushuntii.red	0,67	01	18	07de1d4908e111ac
-large	x/missionary.red|x/heimopt1-xoaf.red	0,54356	01	246187	cafdae0d860384c7
-lp	lp/double.red|lp/bipolar.red	0,532	01	19581	cfa8e10835229a30
-multi	odd/grasshopper.red|odd/getevener.red|odd/ulatII.red|94/torcht18.red|94/pclear.red|94/riseofthedragon.red|94/slimetest1.red|94/assassin12.red|94/ladyimperactive.red	0,4789,4483,3480,3693,2490,886,6780,5688	010011111	79999+	45cc14a245e839a1
-94nop	94/mgmilk112.red|94/swarm.red	0,6278	11	80000	b2c439320e686136
-88	88/phage.red|88/crimson.red	0,4772	01	41231	de2ac941f59b8efa
-tiny	tiny/yaos.red|tiny/AutomataProsthesis.red	0,531	01	933	9926a5290cf9f8f0
-nano	nano/turnover.red|nano/darkness.red	0,33	11	800	fd3635c0f7c49e88
-large	x/splash1.red|x/xd100.red	0,8684	11	500000	96b64b5828f96faa
-lp	lp/rottinger.red|lp/lppaper4.red	0,5944	01	26346	83c9e61fc96618fb
-multi	94/silkwarrior13.red|odd/twokkiller.red|94/avamppaper.red|94/bottomlesspit.red|94/hazopt1-mqqj.red|odd/vampfail.red|94/antidwarf0.red	0,7640,2767,2896,6722,4203,1698	1011100	79999+	0f5dd2f2a9858e24
-94nop	94/quickvam20d.red|94/slimetest1.red	0,6821	01	34	1698aaa15decc6f5
-88	88/primeimp2.red|88/primeimp2.red	0,6214	11	80000	bd523a2973322d25
-tiny	tiny/tscan.red|tiny/wingshott.red	0,94	01	5634	7a230e2ecb1534db
-nano	nano/redcarpet.red|nano/earlymorningview.red	0,22	01	87	6e5b391f0399b3b3
-large	x/stolen1-jvaf.red|x/glasswalker.red	0,10538	10	91177	6342cf381d93a6f7
-lp	lp/temptest.red|lp/lazy.red	0,7159	11	80000	a5e26b69884cabe8
-multi	94/spirograph.red|94/muldemon.red|odd/tootsie.red|94/avamppaper.red|94/mutagen94.red|94/daisy.red|94/torcht18.red	0,810,6514,7276,4428,5927,7122	1000010	79998+	cb58917d5b6bde75
-94nop	94/aminos.red|94/avamppaper.red	0,7712	01	957	3292d7962e8e2a57
-88	88/nerxa19.red|88/virus.red	0,5254	11	80000	b914e92357f6ff25
-tiny	tiny/spiralt.red|tiny/safeclear.red	0,701	10	1227	5a1594b7122b2e1d
-nano	nano/clostridiumbotulinum.red|nano/reveregim.red	0,21	01	8	14bd635bb3bc379a
-large	x/reverseeng.red|x/evolvex40.red	0,16035	11	500000	ef94d569cc80680e
-lp	lp/lazy.red|lp/microwarp.red	0,2992	11	80000	a578bb013c5bf6e7
-multi	94/unpit.red|94/kitchensink21.red|odd/scannerdarkly.red	0,6736,2266	011	79999+	f2b1b1d9c32f7660
-94nop	94/imphunter.red|94/qspaper.red	0,3428	11	80000	71ea534b34b91311
-88	88/scissors31.red|88/fatexpansion.red	0,1107	01	43813	b4e003bb0551c9fa
-tiny	tiny/scythe_m1_c20.red|tiny/sniff.red	0,326	01	2111	de4e98b1eb8f80f8
-nano	nano/hcpaper.red|nano/multipoint.red	0,44	10	244	f0956471f21bf0c2
-large	x/evolvex.red|x/hazopt2-neat.red	0,18069	11	500000	55e18db01f6e02fb
-lp	lp/eve15.red|lp/soloprocess.red	0,3250	01	22314	0321ec3ec4df9611
-multi	94/muldemon.red|odd/scannerdarkly.red|94/tsunami01.red|odd/icegate.red|94/impossible.red|94/sharkrage.red|94/retarius02.red|94/torcht15.red|odd/getevener.red	0,6662,2377,973,1659,1354,5950,3499,242	110000001	79998+	e335a6d757e39634
-94nop	94/t1vx.red|94/omms.red	0,5852	01	609	f887ee775af77bc2
-88	88/silvertalon88.red|88/x5v12.red	0,3209	10	12863	d238d12cda9f133e
-tiny	tiny/venom.red|tiny/radium_xe1.red	0,232	10	1171	da14efdf6dc4fd6e
-nano	nano/impclearer.red|nano/Nabla.red	0,37	01	27	e30b2ab7c835de98
-large	x/scanalyzer3a.red|x/rr103000_v1_17.red	0,6710	10	267898	271c16f7c65f811d
-lp	lp/oldtimer.red|lp/inner_truth.red	0,4004	11	80000	ae7d040d54e4fb36
-multi	94/wrapduo-xkyv.red|odd/grasshopper.red|94/combscan.red|odd/gatling.red|94/quickvam20d.red|94/rusty12.red|odd/onceagain38.red|odd/spiral4000.red	0,1217,4373,7185,5395,4729,6684,3652	00000100	53982	341733c4ad656d25
-94nop	94/tsunami01.red|94/wanna.red	0,6053	01	26291	688413a3d53efea7
-88	88/dragonfly88.red|88/hexamorph.red	0,4188	10	20644	c0679e2c25ae165d
-tiny	tiny/impx.red|tiny/mightymouse.red	0,148	11	8000	8e2e0e94889186b5
-nano	nano/cstrobia.red|nano/warsnowflakes.red	0,73	11	800	2532239889edc1a9
-large	x/heimopt1-xoaf.red|x/btopt2-jqao.red	0,40250	01	267374	f12e906a51b1ea1f
-lp	lp/eve15.red|lp/inner_truth.red	0,5634	11	80000	d5dbaafcd1ed4b25
-multi	odd/getevener.red|x/tiberiusNQ.red|94/assassin12.red|odd/cyberbunny.red|94/cleaver75.red|94/rave3.red|odd/spiral4000.red|odd/onceagain38.red|odd/testsp.red	0,6078,5755,6363,1310,5529,7756,5898,1835	110110111	79999+	f58568d66ecccba3
-94nop	94/unpit.red|94/tsunami01.red	0,3277	10	27186	2962cacf4b1c5632
-88	88/banzai2.red|88/dumdum.red	0,4584	01	2446	ed3990ae82e6a861
-tiny	tiny/minime.red|tiny/killerbees.red	0,192	01	6	bd9acef4a6e4eec8
-nano	nano/forgottenmoon.red|nano/manvsmachine.red	0,17	10	115	eea1a896a9aef034
-large	x/bigsilk.red|x/dagger6.red	0,35096	01	241613	0203400b4c258d55
-lp	lp/microdrive.red|lp/the8kings.red	0,4976	01	4250	19258f7eb58b1865
-multi	94/lore2.red|odd/withershins.red|94/songblue.red|tiny/ulat2.red|94/impossible.red|94/silkwarrior13.red|odd/testsp.red|odd/ulatII.red	0,7010,2064,2767,7438,6741,3494,7551	11111111	80000	36675840c5686378
-94nop	94/blackheart.red|94/unheardof.red	0,5334	11	80000	23938ac67f2e2ee2
-88	88/wuss.red|88/gate.red	0,4053	11	80000	27462448acc1bdcb
-tiny	tiny/evasion.red|tiny/radium_xe1.red	0,656	10	4391	38b6c606f46dac9b
-nano	nano/tonano6.red|nano/booing16.red	0,35	01	53	96055c2bdee5bed8
-large	x/hazopt-xoai.red|x/riff.red	0,21661	10	86746	71d1e819cf96d8f3
-lp	lp/foobar.red|lp/tetraquad.red	0,202	10	14899	fa6e15d843c16785
-multi	94/sharkrage.red|odd/twokkiller.red|odd/tootsie.red|94/multikulti.red|94/rusty12.red|94/dx42e.red|tiny/ulat2.red|94/grendel.red|94/machine.red|odd/quiva.red	0,422,4586,6721,5949,2214,549,5075,5208,936	0011111111	79999+	eec1aff9bedb4502
-94nop	94/turrets.red|94/dandelion2.red	0,1100	01	57406	bbfabc8fb538b17e
-88	88/charon3.red|88/x5v12.red	0,4155	10	20217	55221390d7e20876
-tiny	tiny/yake_mk6.red|tiny/tablescan.red	0,515	10	1998	896fae9c24212ea0
-nano	nano/Enkoniryn_Temao.red|nano/lame2nd.red	0,31	01	335	797f669c78e43fc2
-large	x/heimopt1-xoaf.red|x/lucky13.red	0,12982	10	349661	c35b3853727c7eba
-lp	lp/soloprocess.red|lp/eurostarit.red	0,7361	01	918	e7961618909da212
-multi	odd/withershins.red|odd/quiva.red|94/bayonet.red	0,3121,113	010	41404	cd0a6d763d758ae6
-94nop	94/sneakytweaky16.red|94/littleflea.red	0,4579	10	1573	1f2f74050c445b12
-88	88/imperor3.red|88/impurge.red	0,6643	01	28568	f14fe7386ad0e617
-tiny	tiny/tinypk.red|tiny/silklight.red	0,161	11	8000	1b996f7606924c51
-nano	nano/thereason.red|nano/Diffraction_Limit_S42.red	0,13	01	140	3577ec0001b9515f
-large	x/oneshotbomber.red|x/scanalyzer3a.red	0,35647	01	259897	e64b06cadc1ae40d
-lp	lp/goldengate31.red|lp/reclon2.red	0,6522	10	1176	6969a1382bf7011c
-multi	94/dandelion2.red|94/shrinkingpaper.red|94/thermiteII.red|94/grendel.red|94/xerox01ah.red|94/returnoftheboss.red	0,2921,7306,3418,2772,7636	110011	79999+	b9d7f5d262d69e6e
-94nop	94/pendulum4009.red|94/oneshotbomber.red	0,7896	11	80000	6a9b348f01a43ef0
-88	88/bodysnatch.red|88/quicksilver88.red	0,1251	01	25783	d18f89bf649599f5
-tiny	tiny/Desert_Rose.red|tiny/willow.red	0,476	01	774	40164e1fbd66a419
-nano	nano/plasmodiumvivax.red|nano/darkness.red	0,51	01	64	4c7e72c980f1bbfc
-large	x/octopt1-xcac.red|x/szczur.red	0,18458	11	500000	0d253987608c8b11
-lp	lp/stonethd.red|lp/masterpiece.red	0,1151	11	80000	16bc390bf8cc5da5
-multi	94/kitchensink21.red|94/assassin12.red|94/ultra.red|odd/testsp.red|odd/spike.red|odd/quiva.red|94/slimetest1.red|94/multikulti.red|94/maya17.red|94/pendulum4009.red	0,1307,391,5705,4853,1572,1101,7760,2339,2188	1111111100	79999+	0dc4633e7002e2a1
-94nop	94/redpixel3.red|94/rave3.red	0,5144	01	38689	199aad4dd731d15f
-88	88/dwomp.red|88/blitzkrieg.red	0,6988	01	31764	874ee30880c3e28d
-tiny	tiny/hiah_reevolved.red|tiny/impx.red	0,70	01	1779	fcda9d94440f423c
-nano	nano/tonano6.red|nano/nanoclear.red	0,36	10	96	5cc51d76b988ee98
-large	x/glasswalker.red|x/hector2.red	0,49291	11	500000	61100dd997805b20
-lp	lp/eurostarit.red|lp/incisive.red	0,5976	01	3443	fda23f2934cd708d
-multi	94/demented40.red|94/dandelion2.red|94/impossible.red|odd/tootsie.red	0,403,6028,2254	1011	79999+	b67dded091c1f0c2
-94nop	94/floursifter.red|94/cleaver75.red	0,6520	10	4223	3e43812fab00488d
-88	88/dwarfgun.red|88/hidenseek.red	0,1430	11	80000	9df8e959b661f74e
-tiny	tiny/colorofcore.red|tiny/entry2.red	0,52	11	8000	984d89cbf602cb98
-nano	nano/anotherevolver.red|nano/breakawaycarte.red	0,71	11	800	11bf35d51059bbfa
-large	x/tie.red|x/nemesis.red	0,28741	01	132148	78a980c736dfce8c
-lp	lp/ringomatic.red|lp/temptest.red	0,3231	01	13556	7bb158a1b81e163b
-multi	odd/getevener.red|94/excalibur.red|94/littleflea.red	0,200,5618	110	79999+	600285d368ddbb33
-94nop	94/impian.red|94/kryptonite.red	0,416	01	32950	b0db511b1052b9a7
-88	88/mythos88.red|88/snake3.red	0,1428	01	53195	9ef6fb5fa6e685cf
-tiny	tiny/dettol487.red|tiny/liquidfire.red	0,253	01	2358	8b2b37b5d294334d
-nano	nano/plasmodiumvivax.red|nano/bobv2.red	0,43	10	295	88142f74a3735d69
-large	x/glasswalker1.red|x/clockwork.red	0,21854	01	96160	fa37c17a41008a51
-lp	lp/guardian.red|lp/qwill3.red	0,2062	10	44	4fcea3499b3eb20e
-multi	94/artofcorewar.red|94/impcraze.red|94/nsos1.red	0,817,5784	110	79999+	78c8213157c26d61
-94nop	94/provascan2.red|94/songblue.red	0,2948	01	371	837c79b2512e88b0
-88	88/pig.red|88/snake3.red	0,5002	01	41486	252dfe72323f48e4
-tiny	tiny/hiah_reevolved.red|tiny/z50324.red	0,44	01	337	013cb4bcf65fff45
-nano	nano/nanomaster.red|nano/multipoint.red	0,29	01	105	8ab44b8d078111c2
-large	x/aoshiopt2-aiaj.red|x/dagger6.red	0,46184	01	185937	2642a8bd5b1c8ec9
-lp	lp/help.red|lp/question.red	0,6180	01	35160	dc39d1ea059faa4e
-multi	94/cannonfodder01.red|94/hazopt1-mqqj.red|odd/vampfail.red	0,7473,6094	010	23900	fa14950599d19248
-94nop	94/drowning3.red|94/demented40.red	0,5374	10	24768	0c2113c1232ba421
-88	88/pinchers.red|88/zygote_hv.red	0,4486	01	42101	1ec10fd6af4a96c8
-tiny	tiny/borkked.red|tiny/evolver44850514x500.red	0,344	01	75	187f7d1cd9332971
-nano	nano/xx71_71.red|nano/discreetFoghorn.red	0,28	01	27	9f15610f633686a3
-large	x/big.red|x/bakersdozen.red	0,47785	11	500000	732dc15cbd391e8e
-lp	lp/stonethd.red|lp/bagoftricks.red	0,7203	01	17014	0def4b3a026341a9
-multi	odd/twokkiller.red|tiny/tinyulat.red|odd/icegate.red|94/swarm1.red|odd/withershins.red|odd/onceagain38.red	0,2537,2219,4752,4949,5154	100000	35701	7066b1c8b088daad
-94nop	94/forjohn.red|94/torcht15.red	0,1030	11	80000	42f4a4794791e391
-88	88/capskey11.red|88/ttti.red	0,6059	11	80000	ac1d195bbb204049
-tiny	tiny/yake_mk1_b2.red|tiny/hiah_reevolved.red	0,527	01	307	e2704034f446a2ef
-nano	nano/EVE67049.red|nano/muddyavalanche.red	0,56	10	318	1373bf5044441344
-large	x/illusioni55.red|x/sprnwipe-liab.red	0,37549	10	344459	49ed2b6a44688089
-lp	lp/ox2_5.red|lp/lazy.red	0,2576	10	19918	b769fce6db88bcae
-multi	94/carb2opt-abcw.red|94/queasy14.red|odd/spiral4000.red|94/dx42e.red|tiny/ulat2.red|94/deepgreen.red|94/sharkrage.red|94/pendulum4009.red	0,1662,7149,2354,273,1333,951,6791	11001000	79999+	f18c4ca735d14101
-94nop	94/retarius02.red|94/sptst4dp.red	0,4157	01	5669	91ba7764c090e1c1
-88	88/seed.red|88/dwarfbomb1.red	0,3738	01	6998	d8896f29ae8e624c
-tiny	tiny/dimachaerus.red|tiny/holograph.red	0,574	01	3199	d9afa4b6ff81e061
-nano	nano/reveregim.red|nano/killswitch.red	0,7	11	800	441fdbcf8d89a870
-large	x/firemasterXv1.red|x/divopt1-wnag.red	0,52111	01	3067	a236515952661f4c
-lp	lp/the8kings.red|lp/double.red	0,832	10	4851	7fd3c03500cfc9b5
-multi	tiny/ulat2.red|odd/scannerdarkly.red|94/tsunami01.red|odd/ulatII.red|94/primal.red|94/daisy.red|94/muldemon.red|94/demented40.red|odd/onceagain38.red|94/mimp2.red	0,7123,318,7643,1089,954,206,7449,6107,651	1101001010	79999+	3c13aea7134422f3
-94nop	94/AmoebaEmission.red|94/dachunter.red	0,518	11	80000	8002cd203e25ea6e
-88	88/seed.red|88/tamper.red	0,5090	11	80000	00cd7a892845005b
-tiny	tiny/evolver105814574x500.red|tiny/potenza.red	0,155	10	2139	d1589a27c63c0034
-nano	nano/shutting.red|nano/Diffraction_Limit_S5.red	0,21	10	20	593bba0257143f5c
-large	x/vanity2x.red|x/eris-baac.red	0,21425	11	500000	3bdd29a77e179f82
-lp	lp/lazy.red|lp/incisive.red	0,7217	01	15570	54b412cea54cafb7
-multi	odd/withershins.red|odd/shotdark.red|94/rain.red|94/mirage.red|odd/shotdark.red|94/inphanticisism.red	0,2018,1217,3310,6214,6855	000100	51535	652e71339f017c46
-94nop	94/bloodworm.red|94/maya20.red	0,4914	10	17841	4275c1184676b0b3
-88	88/alpha.red|88/nextstep88.red	0,3728	01	8000	3f1b44c96dcfd201
-tiny	tiny/bgde.red|tiny/infernalmachine.red	0,738	01	720	6a7420999bd6dac2
-nano	nano/dumbluck.red|nano/bombusle2.red	0,45	01	28	fe47cbfc812fde31
-large	x/azathothx.red|x/simplicityX.red	0,30370	11	500000	4405a87df1c7f814
-lp	lp/assault_on_mirage.red|lp/beyondthecore.red	0,2139	10	16738	4ff9a5c5333143eb
-multi	94/muldemon.red|odd/grasshopper.red|odd/ulatII.red	0,7456,6089	111	80000	4852b3a16b4a29f7
-94nop	94/acidrain2.red|94/primal.red	0,1639	10	7714	1f486e743c11123e
-88	88/dwarfgun.red|88/x5v12.red	0,6868	10	21841	8e6a981093f989e7
-tiny	tiny/z50324.red|tiny/z50324.red	0,617	10	107	4dfd3a4523f0ea7e
-nano	nano/clone.red|nano/chikichiki.red	0,15	10	37	8274061b8caf756c
-large	x/blitzopt1-gxaa.red|x/bigtime.red	0,1920	11	500000	e64b22b805f12f0a
-lp	lp/ninthprocess.red|lp/drgate2.red	0,4505	11	80000	141b45495ff973f7
-multi	odd/spike.red|94/rimmer.red|odd/icegate.red|94/heimopt-afwt.red	0,7744,5126,6728	0001	41328	87af5ef8b765fbff
-94nop	94/herald.red|94/inphanticisism.red	0,6269	10	32653	f22b58e77ba13246
-88	88/evilspirit2.red|88/stone88.red	0,1636	10	20503	7bcc11a9fa4d5786
-tiny	tiny/tinyluke.red|tiny/notasfast133c.red	0,162	01	121	e2888507d567f4ec
-nano	nano/clostridiumbotulinum.red|nano/militarygradenano.red	0,70	01	8	9693be9fa4078095
-large	x/baael-dsal.red|x/heimopt1-xoaf.red	0,42759	10	39182	5283003e91eeb2e3
-lp	lp/spire.red|lp/ringomatic.red	0,1382	11	80000	264536d7253de0d1
-multi	94/ikarus2.red|odd/rudewind2.red|94/2bornot2b.red|94/ash.red|94/impossible.red|odd/rudewind2.red|94/pclear.red|94/ultra.red|94/ultra.red	0,7759,4216,6121,2896,6227,5029,6589,5776	001010111	79999+	c6cb217eb6e8e30a
-94nop	94/carb2opt-abcw.red|94/tinyscan.red	0,5341	11	80000	ef002dc89638fbb6
-88	88/fatexpansion.red|88/impsamf.red	0,6188	11	80000	cce4be64fbb6f3cd
-tiny	tiny/pergament2.red|tiny/tinybishot.red	0,623	11	8000	1708edf0b6c51758
-nano	nano/EVE21969.red|nano/shutting.red	0,61	01	92	f65d1ec2f8321e47
-large	x/drrecover.red|x/luna-dxag.red	0,27488	11	500000	7ca30de40c966498
-lp	lp/soloprocess.red|lp/assault_on_mirage.red	0,6731	10	24660	f6292be7b6d5d498
-multi	94/mimp2.red|odd/spike.red|94/pensive03.red|odd/ulatII.red|odd/testsp.red|odd/gatling.red|94/grendel.red|94/goonie.red|odd/tootsie.red	0,3297,1446,3886,7270,6254,6051,4041,6512	100010000	79998+	60b248b25d58d1bc
-94nop	94/qdeath22.red|94/squeak.red	0,2442	01	32863	ad9268b7515b6f60
-88	88/nerxa19.red|88/nerxa19.red	0,2512	11	80000	b914e92357f6ff25
-tiny	tiny/lonegunman.red|tiny/testunitrtop.red	0,76	10	2473	93af2783ad4e58b5
-nano	nano/vilifier.red|nano/C82F14BE.red	0,45	01	182	81b9cb5e9ce10e1c
-large	x/dagger6.red|x/myspiral.red	0,20365	10	172274	871e882a68baf449
-lp	lp/revengesilk.red|lp/stonethd.red	0,4160	10	16	94acddddcb415f81
-multi	94/devilish.red|94/harmony2.red|94/muldemon.red|odd/vampfail.red|94/ultra.red|94/otest2.red|94/phoenix.red|94/crow.red	0,1348,5110,5384,4501,1681,4879,6604	10101010	79999+	d6f4241d8a56d9fb
-94nop	94/tietest.red|94/perfecttime2.red	0,1839	11	80000	d4a399813d1340ca
-88	88/dragonfly88.red|88/alpha.red	0,3097	10	20294	0c4da5a77445ccc7
-tiny	tiny/silklight.red|tiny/redrace92200a.red	0,363	11	8000	97859eb403b874f6
-nano	nano/lame2nd.red|nano/hexadecimalbunny.red	0,48	01	36	ec587f7f24ed6d38
-large	x/request55440.red|x/azathothx.red	0,25722	11	500000	190775a9ac228b95
-lp	lp/eve15.red|lp/help.red	0,5030	10	64	ebfb7d7fa4343aea
-multi	odd/ulatII.red|odd/onceagain38.red|odd/icegate.red	0,3131,6986	110	79999+	2f7774e14d4daae4
-94nop	94/lzma2.red|94/sptst4dp.red	0,5184	11	80000	2b01398b8f3bb7de
-88	88/andromeda.red|88/x5v14.red	0,7700	11	80000	bd523a2973322d25
-tiny	tiny/ak47t.red|tiny/willow.red	0,694	01	685	335f209199b28c5a
-nano	nano/C82F14BE.red|nano/lame2nd.red	0,6	10	289	37efc0ec17f8ecfd
-large	x/voidrunner.red|x/rock.red	0,2559	11	500000	be148249c0052c10
-lp	lp/ringomatic.red|lp/revengesilk.red	0,6088	11	80000	7c83afe6f2cdd2a5
-multi	odd/spiral4000.red|94/largepaper.red|odd/spike.red|tiny/tinyulat.red|odd/rudewind2.red|94/foxphorus.red|94/mohini02.red|odd/shotdark.red|odd/scannerdarkly.red|94/blacken.red	0,4497,2467,5871,6648,170,7148,5523,1451,1622	0101101001	79999+	16bc390bf8cc5da5
-94nop	94/mohini02.red|94/imphunter.red	0,3347	10	32095	1b6aefff1b979b30
-88	88/lilshears.red|88/quicksilver88.red	0,7579	01	1064	f4fc31e2ac566b76
-tiny	tiny/WretchedTorch.red|tiny/hypergate.red	0,239	10	3375	fcdf4c499de30116
-nano	nano/xx71_71.red|nano/EVE67049.red	0,64	01	40	8d06ca4e50d81851
-large	x/riff.red|x/request55440.red	0,246	11	500000	51c21f9b30a89cef
-lp	lp/whenever.red|lp/triad.red	0,3512	11	80000	d69eb08d19e0ff25
-multi	94/antidwarf0.red|94/limestone.red|94/swarm.red|94/rov.red|94/antiimpbullet3.red|x/tiberiusNQ.red|odd/withershins.red|odd/salamander.red|94/songblue.red	0,5704,2758,3675,678,7185,5382,6339,1115	000011000	79998+	1f5590f54ff01133
-94nop	94/humanizer.red|94/rain.red	0,5707	10	32160	3928ae9c49004951
-88	88/stone88.red|88/stormbringer.red	0,3206	01	3777	d260c3c6327f557a
-tiny	tiny/notasfast133c.red|tiny/testunit23545631_1.red	0,772	10	62	040d6e01822e9d3e
-nano	nano/manvsmachine.red|nano/ritz.red	0,55	10	78	c9f9c4faeb283a15
-large	x/fractal-chao.red|x/derision.red	0,30930	10	17163	f0f320637faa9c0f
-lp	lp/mimp.red|lp/lazy.red	0,3527	01	71913	13f71380b8a829e3
-multi	94/xfrog2.red|94/harmony2.red|94/bunker.red|odd/onceagain38.red|odd/salamander.red|94/antidwarf0.red|94/seveneleven11gi.red	0,457,6110,250,3074,3629,2755	0000001	27103	b5f17c479dfa980e
-94nop	94/dx42e.red|94/reddragon.red	0,4997	01	34	132c180d0d0ec146
-88	88/engine9.red|88/scanthecan.red	0,5680	01	31111	63a79b24e1653eb4
-tiny	tiny/dirtydog.red|tiny/gatling_gun.red	0,177	10	1989	67a7d5d791d4dc6d
-nano	nano/032_42.red|nano/hymn.red	0,31	10	86	4cbb98f4b539ec93
-large	x/Carmilla_3X.red|x/modulustest.red	0,52230	10	263754	599a1e517820b55c
-lp	lp/tribbles.red|lp/soloprocess.red	0,4152	01	31594	0456f69151a85f00
-multi	odd/spiral4000.red|odd/scannerdarkly.red|odd/tootsie.red	0,1887,7582	011	79999+	1e68fdf31827e073
-94nop	94/sigil.red|94/pensive03.red	0,2631	11	80000	4a95ddd9505ade2d
-88	88/twopir.red|88/fizzle.red	0,5049	10	2108	10ad3df5ea8d6b86
-tiny	tiny/bloodlust.red|tiny/tinyfreeze.red	0,675	10	14	dc1f9dde342e7a1b
-nano	nano/032_42.red|nano/harlprojections.red	0,18	01	98	755d3b28758f591d
-large	x/tie.red|x/octopt1-xcac.red	0,7253	11	500000	ae2ad6190c292a8b
-lp	lp/daubfusion.red|lp/twinflame.red	0,6238	10	3550	74b39ca341181039
-multi	tiny/tinyulat.red|94/muldemon.red|94/impossible.red|94/mayhemqlp.red|94/cracki.red|odd/onceagain38.red	0,7006,4259,1842,5818,817	111101	79999+	6109fd4b26d9355a
-94nop	94/spider.red|94/spider.red	0,1537	11	80000	bceea9a208c4d341
-88	88/newscan.red|88/nextstep88.red	0,5814	01	294	78361ce87e9f8838
-tiny	tiny/resinoid.red|tiny/lonegunman.red	0,191	11	8000	e96dd27c2d81d448
-nano	nano/hatchling.red|nano/Diffraction_Limit_S42.red	0,43	01	84	4c65edbd5e4a54fa
-large	x/reverseeng.red|x/denial.red	0,34799	11	500000	3d9b00f5b72bbcd3
-lp	lp/asfixia.red|lp/safeclear.red	0,3128	10	13261	a26ddc6a95f8fcbe
-multi	94/frantic.red|odd/scannerdarkly.red|odd/rudewind2.red|94/vampirex.red|94/loudthunder.red|94/myvamp37.red|odd/shotdark.red	0,2316,6428,232,5421,1238,2185	1010010	79999+	12af2c56ed2d486c
-94nop	94/yap2.red|94/sucker94.red	0,3714	11	80000	b42ba55473fec3bd
-88	88/x5v13.red|88/sleepless.red	0,4603	01	5309	b0f41b03210bd940
-tiny	tiny/redBorg_v10r7.red|tiny/redrace92200a.red	0,381	10	6263	d1df3a78217a8436
-nano	nano/ritz.red|nano/n335.red	0,43	01	132	55023c19a0223784
-large	x/scopt3-yfaa.red|x/blitzopt1-gxaa.red	0,25775	10	402711	fa04a4ba8d4899a4
-lp	lp/lockdown.red|lp/redmarble.red	0,1914	10	11830	f6b75c41beda5792
-multi	odd/salamander.red|odd/spiral4000.red|odd/salamander.red|94/snowflake.red|94/neanderthaler.red|94/riseofthedragon.red	0,7804,7439,4037,2050,6123	010000	44624	858ed523e0b5f673
-94nop	94/redemption.red|94/cloudburst.red	0,5310	11	80000	03262015ae30493e
-88	88/dwarf4sa.red|88/mythos88.red	0,7116	01	25347	d2f2ede5160c3bba
-tiny	tiny/borkked.red|tiny/dettol487.red	0,638	01	75	9001a098f9e2e77a
-nano	nano/EVE67586.red|nano/manvsmachine.red	0,6	10	238	c6532e95e3ccb495
-large	x/ivscan6.red|x/spxopt2-waan.red	0,29918	01	392974	156814cb7514fa75
-lp	lp/daubfusion.red|lp/eviltwin.red	0,5800	10	45	f66a04108c231986
-multi	odd/scannerdarkly.red|94/maya17.red|odd/quiva.red|odd/diehard.red|94/myrmidon.red|odd/spiral4000.red	0,4105,4397,2667,5531,5034	100100	79998+	cfe6258f5a4f8e00
-94nop	94/pendulum4009.red|94/q2alafranz.red	0,6698	11	80000	c1e8414798914cc5
-88	88/alpha.red|88/fastfood.red	0,7091	01	8003	4e3d5e94e51ed7cb
-tiny	tiny/bgde.red|tiny/killerbees.red	0,138	01	859	1f01adc7fc94bf28
-nano	nano/alcoholismmalt.red|nano/uniquegeometry.red	0,7	10	59	0bbf0d3e677cc423
-large	x/finalsnotime.red|x/rr103000_v1_17.red	0,24023	10	185616	dfcae4dbb5e9bffc
-lp	lp/triad.red|lp/inner_truth.red	0,2944	01	53046	9d61686917dede7c
-multi	x/tiberiusNQ.red|odd/onceagain38.red|odd/ulatII.red	0,5579,5216	100	73397	0a51e24e7a140b81
-94nop	94/crystal03.red|94/silkwarrior13.red	0,2832	01	59879	ef61dba8a4595199
-88	88/dwomp.red|88/seed.red	0,4382	01	32711	f2ff1e51f58d5caa
-tiny	tiny/lonegunman.red|tiny/testunit2345664784.red	0,461	10	2952	8894d6e23f982edb
-nano	nano/forgottenmoon.red|nano/n335.red	0,42	10	121	f8ededffe91fe277
-large	x/rrb101200_h1_8.red|x/evolvex.red	0,16966	11	500000	1e6c58d45340e84f
-lp	lp/help.red|lp/lukenvader.red	0,2543	10	12808	262661e830e6d4a7
-multi	odd/spike.red|94/enough.red|odd/spike.red|94/tworm14.red|odd/getevener.red|odd/vampfail.red|odd/scannerdarkly.red|tiny/ulat2.red|94/marchetun20.red|odd/grasshopper.red	0,2338,6451,7394,3545,2788,1797,7040,1543,3687	0100100101	79998+	d59023281ac99867
-94nop	94/moonofchaos.red|94/implication.red	0,5736	11	80000	bfab149a9881524f
-88	88/fatexpansion.red|88/ttti.red	0,3963	10	30052	f514ee7c192f34e7
-tiny	tiny/afterglowtiny.red|tiny/colorofcore.red	0,220	01	31	5b18258ad94b12c5
-nano	nano/bombusle2.red|nano/ritz.red	0,19	10	24	52ffebaf9de6fe81
-large	x/luna-eqac.red|x/eris-baac.red	0,20704	11	500000	41b617c923e11a06
-lp	lp/microdrive.red|lp/redeye.red	0,6066	01	974	47a2ef8b533deb03
-multi	94/impossible.red|94/tietest.red|odd/getevener.red|94/qutrum.red|94/torcht18.red|odd/grasshopper.red	0,7039,393,4784,2040,6882	111111	80000	14c3f4c2a07a9856
-94nop	94/cascade.red|94/yikes.red	0,3579	11	80000	6dd34140a8f745e4
-88	88/stormbringer.red|88/crimson.red	0,6185	10	262	ff4df37b63c2eefb
-tiny	tiny/djinn326.red|tiny/testunit1.red	0,738	01	126	1a32d6dd068da287
-nano	nano/128_48.red|nano/killswitch.red	0,68	01	24	aa7f2048ab7a80bb
-large	x/tottiatwae.red|x/fractal-chao.red	0,37744	01	63414	baffd6bf7c21d1e9
-lp	lp/triad.red|lp/bipolar.red	0,5501	10	30183	8d783b4cdef476cc
-multi	94/qutrum.red|x/tiberiusNQ.red|94/ultra.red|odd/grasshopper.red|odd/shotdark.red|odd/spiral4000.red|94/rave.red|94/k309.red	0,6608,3259,2977,4160,556,2491,2265	11110101	79999+	5911924dfcc79f4f
-94nop	94/randomdwarf.red|94/direstra.red	0,2831	10	20561	0147307345be7a0f
-88	88/fizzle.red|88/scanthecan.red	0,6836	01	19866	42ccbc3e2c540628
-tiny	tiny/testunitrtop.red|tiny/infernalmachine.red	0,351	01	2783	091f7b0cb00006fc
-nano	nano/n335.red|nano/booing16.red	0,36	11	800	fa7590e7451c2144
-large	x/nova-a1b.red|x/ivscan6.red	0,42989	01	123139	8e6e3d83e414684a
-lp	lp/revengesilk.red|lp/foobar.red	0,1028	01	13211	513adc39da7b7ab1
-multi	odd/spiral4000.red|odd/rudewind2.red|94/ccpaper3t.red|94/buildingb.red|odd/testsp.red|x/tiberiusNQ.red|94/dx42e.red|odd/spiral4000.red|odd/scannerdarkly.red	0,7259,109,5961,5685,3981,2478,3123,7028	111011000	79999+	611ee9e125f20b26
-94nop	94/digitalis2.red|94/mohini01.red	0,7581	10	13566	d2e9a5b6198f62ef
-88	88/lilshears.red|88/dragonfly88.red	0,2565	10	20922	cc2e677c19f5014e
-tiny	tiny/evolver310x500.red|tiny/lame1st.red	0,351	10	647	3c5ff884abb4d65b
-nano	nano/turnover.red|nano/breakawaycarte.red	0,56	10	61	fb4b7d2434946223
-large	x/sunburst33.red|x/myvamp37.red	0,39426	01	942	07acf209646a330e
-lp	lp/stonethd.red|lp/eurostarit.red	0,3535	10	1057	ab43ce836dab50cf
-multi	odd/getevener.red|94/vamp02b.red|odd/testsp.red|odd/rudewind2.red|94/machine.red|odd/quiva.red	0,492,7634,1580,199,5044	000001	50455	9196e3c6dea08a4b
-94nop	94/headortail.red|94/xerox01ah.red	0,1647	11	80000	d496cfd2ae17e1a1
-88	88/phage.red|88/zygote_hv.red	0,4711	01	36460	409266fd29c4f06a
-tiny	tiny/tinyshot.red|tiny/potenza.red	0,49	01	239	d0ea11856d290100
-nano	nano/ghoulish.red|nano/impurity.red	0,64	10	26	e9944bcc6742c4f2
-large	x/nemesis.red|x/ivscan6.red	0,49483	11	500000	67c3a4008c349338
-lp	lp/revengesilk.red|lp/bagoftricks.red	0,931	10	14642	1a4da37d3f1a367b
-multi	94/impossible.red|94/heartofgold11.red|94/assassin12.red	0,3782,5499	111	80000	9e7ca5266103b023
-ruleset:classic	94/heimopt-afwt.red|88/silvertalon88.red	0,4987	01	328	4f11fb30cd09aea5
-ruleset:classic	94/recon2.red|odd/vampfail.red	0,6093	11	80000	ca6dd2610764ed62
-ruleset:classic	88/evilspirit2.red|94/vampirex.red	0,3823	10	34254	1f21cb5ada24272b
-ruleset:classic	88/dwarf4sa.red|94/sharkrage.red	0,6674	01	42463	c56a62cbb619241e
-ruleset:classic	odd/derivator.red|odd/mc5derivator2.red	0,3899	10	27	62aa7591289179dc
-ruleset:classic	nano/b1f3ad11.red|lp/redeye.red	0,5802	10	7381	b9c5a059876ab2fc
-ruleset:classic	odd/twenty.red|odd/wanderer.red	0,5894	11	80000	6b15830b9f8c94e8
-ruleset:classic	tiny/evolver33820500.red|94/bottomlesspit.red	0,2245	10	3712	610562cfe60d2e06
-ruleset:classic	94/antiimpbullet3.red|94/yap2.red	0,4674	11	80000	7c239474630b92cd
-ruleset:classic	94/foxphorus.red|94/ikarus2.red	0,3658	01	50624	99e69b04ab80bbce
-ruleset:classic	tiny/minime.red|88/fastfood.red	0,942	01	43216	11138d06a80aaa66
-ruleset:classic	lp/inner_truth.red|odd/loser1.red	0,1516	10	1	27048ee9ef471106
-ruleset:classic	94/yap2.red|94/pulp.red	0,6133	11	80000	ca950315bfa6ca9e
-ruleset:classic	odd/eisernunion.red|94/slimetest1.red	0,1736	01	2259	32b4aec401c40568
-ruleset:classic	x/baael-dsal.red|x/oneshotbomber.red	0,5249	01	24852	88ba3484dbc62e61
-ruleset:classic	tiny/tinybishot.red|88/dwarfbooter2.red	0,2619	11	80000	beb4c6caa6c304ba
-ruleset:classic	odd/mc2entry9.red|tiny/bloodlust.red	0,2242	01	9100	619cf30e0b47c40a
-ruleset:classic	odd/shotdark.red|88/seed.red	0,2977	10	20236	09060de4a07b3922
-ruleset:classic	88/x5v12.red|94/borgir.red	0,5363	01	5846	91bb248f7a236f4e
-ruleset:classic	odd/mc2entry6.red|94/harmony2.red	0,7513	01	30046	5218f6eedc8d57c7
-ruleset:experimental	94/yikes.red|94/ep802.red	0,5749	11	80000	500d5e492d5ef892
-ruleset:experimental	88/sting2.red|88/fastfood.red	0,526	01	42747	2a89061002cd06a1
-ruleset:experimental	odd/mc2entry2.red|94/sharkrage.red	0,4467	01	44035	fb7c6b1a3d90ff79
-ruleset:experimental	odd/mc5derivator2.red|88/sleepless.red	0,1767	01	27	fe0a9f5ca5628dd1
-ruleset:experimental	94/tietest.red|94/swarm.red	0,2800	11	80000	b49e50727d2b950e
-ruleset:experimental	94/nsos1.red|94/rov.red	0,4151	01	47788	d6bb83426afd5a53
-ruleset:experimental	94/rave3.red|94/reddragon.red	0,5560	10	46952	c342fbe031106574
-ruleset:experimental	88/nerxa19.red|88/elf.red	0,3242	11	80000	b914e92357f6ff25
-ruleset:experimental	94/tietest.red|nano/fallenasleep.red	0,5395	10	6087	0293d65c3ab79320
-ruleset:experimental	88/virus.red|94/pbanzai12.red	0,7083	01	73743	ddc0157c386f99e4
-ruleset:experimental	94/tworm14.red|lp/lazy.red	0,5655	01	42756	252c0840651330d7
-ruleset:experimental	nano/harlprojections.red|94/vampirex.red	0,6210	10	6876	25cf14990a609f10
-ruleset:experimental	94/inphanticisism.red|88/fizzle.red	0,1446	01	4630	e09dc0f5cb7c00c5
-ruleset:experimental	88/quickfreeze15.red|94/qutrum.red	0,5565	01	16975	30a56848be6ccfaf
-ruleset:experimental	88/evilspirit2.red|94/impossible.red	0,2728	11	80000	1014a4946a211454
-ruleset:experimental	88/tamper.red|94/rain.red	0,3469	01	10158	1aa16437433fe924
-ruleset:experimental	tiny/venom.red|94/lousyclear.red	0,6910	10	19755	ca3eab2758ec7a41
-ruleset:experimental	94/jezebel2.red|94/zshot.red	0,7633	01	44371	8c52c649073f9f27
-ruleset:experimental	odd/annoyinglb.red|lp/inferno12.red	0,4503	01	1	d7d9c4ddd99edd54
-ruleset:experimental	94/myrmidon.red|94/artofcorewar.red	0,3856	01	11718	1b43d52e2037a8f3
-ruleset:no-splitting	x/aoshiopt-ftak.red|icws/fizzle.red	0,863	01	2210	5b7b48e9be70edbd
-ruleset:no-splitting	odd/psort.red|94/DualScanV3.red	0,4796	01	3481	bb6ecf18a82240f8
-ruleset:no-splitting	odd/mc5derivator2.red|icws/alpha.red	0,4453	01	27	96dbeb96a102aaea
-ruleset:no-splitting	88/stone88.red|odd/mc2entry2.red	0,5933	10	3050	9060f02535facb19
-ruleset:no-splitting	odd/dwarfed.red|odd/overwhelming.red	0,3678	11	80000	bd523a2973322d25
-ruleset:no-splitting	94/choped.red|odd/flag.red	0,5659	10	911	e6c0cfc3dc14b381
-ruleset:no-splitting	icws/echo.red|94/DualScanV3.red	0,1348	01	3851	021f944ebb753fb5
-ruleset:no-splitting	odd/rle_skybuck.red|88/stone88.red	0,7128	01	203	506af378f9cd3cd2
-ruleset:no-splitting	odd/mc5derivator2.red|94/randomdwarf.red	0,4508	01	27	f4171385aa7a4174
-ruleset:no-splitting	nano/impclearer.red|94/cleanhouse3.red	0,4992	01	8000	4ac3cd64cbcb5c87
-ruleset:no-splitting	nano/impclearer.red|odd/derivator.red	0,824	10	51	e5ee96a399d80b65
-ruleset:no-splitting	odd/sonofdwayne.red|88/echo.red	0,964	01	2895	f275b7316b8543f7
-ruleset:no-splitting	icws/echo.red|88/dwarfbooter2.red	0,2287	01	2916	f1b997635765d446
-ruleset:no-splitting	icws/hardrock.red|lp/redmarble.red	0,4454	01	6914	90c1a6b2ee8ac2dd
-ruleset:no-splitting	odd/mc2entry6.red|88/dwarfbooter2.red	0,3324	01	3337	d0dcc55fbea6bed4
-ruleset:no-splitting	nano/qopt-819271332.red|nano/qopt-819271332.red	0,4438	11	80000	958e836a8c4c0131
-ruleset:no-splitting	nano/impclearer.red|odd/mc1entry2.red	0,4145	11	80000	186635ceaa5e1e10
-ruleset:no-splitting	odd/dotshot.red|odd/tieknotntw.red	0,1234	11	80000	d69eb08d19e0ff25
-ruleset:no-splitting	nano/pumpkin4x.red|odd/dotshot.red	0,7892	10	108	4dba0d7a04d41c07
-ruleset:no-splitting	94/cleanhouse3.red|odd/mc2entry9.red	0,3664	10	7241	a26593ff645fd3cd
-ruleset:tiny	tiny/windkeeper.red|tiny/hellishglare.red	0,541	10	469	627a833fe1b4caa1
-ruleset:tiny	icws/primeimp2.red|tiny/alpha_centauri.red	0,718	01	140	f801343666188ee2
-ruleset:tiny	nano/harlprojections.red|odd/mc3entry8.red	0,565	10	1393	aff0810c04911950
-ruleset:tiny	odd/mc2entry0.red|nano/impclearer.red	0,206	01	630	cb910aa211b8abcb
-ruleset:tiny	94/cleaver75.red|tiny/tinystar01.red	0,254	10	58	2b59a77e91340c6d
-ruleset:tiny	nano/spiderscrept.red|tiny/testunit23545631_1.red	0,672	01	835	245fe453e7898d18
-ruleset:tiny	88/andromeda.red|nano/mastergate.red	0,525	11	8000	1174896ec60cdbfb
-ruleset:tiny	x/spraynwipe.red|88/hidenseek.red	0,276	11	8000	becd5d6ce80cb6a2
-ruleset:tiny	nano/alittlesome.red|94/pickwickpapers.red	0,128	11	8000	a402001c68f86240
-ruleset:tiny	tiny/evolver1080x50.red|88/echo.red	0,497	10	214	248ba990e7a5c994
-ruleset:tiny	tiny/evasion.red|tiny/Smilodon.red	0,671	11	8000	5aae96c02d39a678
-ruleset:tiny	tiny/fizwall.red|tiny/hypergate.red	0,163	10	709	4881cc2e0a5ebfb5
-ruleset:tiny	tiny/safeclear.red|tiny/hellishglare.red	0,66	10	128	da14281fdcc8ac92
-ruleset:tiny	88/mutagen.red|odd/flag.red	0,281	10	700	09b4e221c9f32aa2
-ruleset:tiny	tiny/evasion.red|88/homunculus.red	0,474	10	4586	e2d3eb69fe17337e
-ruleset:tiny	odd/mc2entry2.red|odd/ultragate.red	0,487	11	8000	543e0dd0ec670f85
-ruleset:tiny	odd/mc2entry7.red|94/btopt-abye.red	0,442	11	8000	1019bcb11dda08e5
-ruleset:tiny	odd/lardirc10.red|tiny/little.red	0,292	01	3300	1d5fa466354c6e55
-ruleset:tiny	odd/addershot.red|tiny/tinystar01.red	0,643	01	3227	66ee85ef0c03f911
-ruleset:tiny	94/assassin12.red|odd/projecta2.red	0,79	10	2532	6c9e2bf8b652ea7d
-ruleset:four-corners	94/pickwickpapers.red|94/zoomrescanner.red|odd/mc2entry7.red|x/solox.red	0,6520,6994,4455	1110	79999+	c35df6adce1acd0f
-ruleset:four-corners	94/demonduck.red|odd/thiefoftime2a.red|94/survivor.red|94/nomoreinn.red	0,6696,1688,3109	1011	79999+	b1ed405daca83755
-ruleset:four-corners	lp/bagoftricks.red|88/tamper.red|nano/dwarfie.red|94/excalibur.red	0,845,237,7642	1111	80000	9420f9f8db5d7cf9
-ruleset:four-corners	94/mscan2.red|tiny/safeclear.red|94/silkysmooth.red|tiny/hmmmm.red	0,770,4972,5827	1111	80000	602f4e1a97f62de9
-ruleset:four-corners	94/drowning3.red|lp/drgate2.red|94/salusa_secundus.red|88/nerxa19.red	0,6952,6804,194	1000	41457	e892bb90b3c4ec8f
-ruleset:four-corners	88/cowboy.red|94/retroq.red|nano/fallenasleep.red|94/specwar.red	0,3395,6748,4256	1101	79999+	3c58e38ea47180fa
-ruleset:four-corners	94/saint.red|94/daisy.red|94/demented40.red|94/rascal.red	0,6332,4209,303	0101	79998+	ebac4a26ffb7718e
-ruleset:four-corners	94/torcht15.red|88/twilight3.red|94/tiemypretties.red|tiny/testunit2345664784.red	0,2061,3525,1377	1111	80000	121267c304ac0193
-ruleset:four-corners	88/sphinx29.red|88/andromeda.red|odd/mc1entry2.red|icws/bodysnatch.red	0,1882,7564,7680	1100	79999+	564494a199822a34
-ruleset:four-corners	odd/mc2entry6.red|88/mft.red|x/stolen-68-37.red|94/maya20.red	0,1131,6160,1789	0010	24817	f4026d61ac197ac4
-ruleset:four-corners	lp/lppaper4.red|odd/withershins.red|odd/salamander.red|lp/safeclear.red	0,648,2058,871	1000	25594	fb00b823403f9b2e
-ruleset:four-corners	94/anything.red|94/voyagerbullet1.red|94/puddleglum.red|94/theremay.red	0,1510,3428,1300	0001	65412	dfdddfe43350c53d
-ruleset:four-corners	88/acme.red|tiny/fizwall.red|94/theremay.red|94/mutato.red	0,6649,876,6805	0100	11244	58a66ddd5cefc9e9
-ruleset:four-corners	94/superclone22.red|icws/chalk.red|nano/EVE67685.red|tiny/windkeeper.red	0,5603,2828,1574	1001	79998+	491040d566bd340a
-ruleset:four-corners	icws/mutagen.red|94/carb2opt-abcw.red|94/unpitQ.red|odd/mc2entry3.red	0,6408,2651,1312	0010	34622	be156bfd19967b30
-ruleset:four-corners	94/primal.red|nano/n335.red|88/capskey11.red|94/retarius02.red	0,3201,2233,6053	1111	80000	e4a459bf356e84cf
-ruleset:four-corners	odd/vampfail.red|88/cowboy.red|94/loudthunder.red|94/rimmer.red	0,202,3207,1395	1111	80000	0b1cd7ac269bb1b7
-ruleset:four-corners	odd/noname.red|odd/spiral4000.red|88/dragonfly88.red|94/rave3.red	0,5688,6629,7776	0010	19136	41d2f2431d81a238
-ruleset:four-corners	94/revengepaper.red|nano/uniquegeometry.red|nano/upquark.red|94/selfjustice.red	0,2829,5898,6510	1010	79999+	2171e10e218da82b
-ruleset:four-corners	tiny/entry2.red|odd/mc2entry7.red|odd/randomevo2801_20.red|nano/wrathseas.red	0,6475,3270,1277	0010	12142	76184804761ea5f6
-ruleset:ten-lines	lp/safeclear.red|88/signalgun.red	0,6575	11	80000	2eade5a2b02c136f
-ruleset:ten-lines	odd/randomevo2801_20.red|nano/lame2nd.red	0,2728	10	26803	c07e5de549c85a36
-ruleset:ten-lines	odd/triwar2.red|nano/mastergate.red	0,3486	10	31813	62fb85407d1e0fa7
-ruleset:ten-lines	odd/clearmore.red|odd/qlp97b.red	0,5833	01	19856	bb0a19f8dc0cc17f
-ruleset:ten-lines	icws/alpha.red|88/mft.red	0,7585	10	10112	a9fcfe77151330ae
-ruleset:ten-lines	odd/clearmore.red|nano/EVE14152.red	0,827	01	4249	db53e0650edce13e
-ruleset:ten-lines	nano/wrathseas.red|tiny/fizwall.red	0,7001	11	80000	8eb7333b28549ea5
-ruleset:ten-lines	tiny/hypergate.red|lp/cantthink.red	0,2584	11	80000	cd65b6624459bc11
-ruleset:ten-lines	94/pickwickpapers.red|odd/mc2entry2.red	0,4497	10	10269	a4b76babc534957f
-ruleset:ten-lines	nano/manvsmachine.red|odd/mc1entry2.red	0,327	11	80000	891b61464c92a194
-ruleset:ten-lines	nano/nanomaster.red|88/mutagen.red	0,5738	10	1315	8ae3e1397951f3fc
-ruleset:ten-lines	odd/notmine.red|88/sting2.red	0,3670	11	80000	19b28ab8c8b55ec4
-ruleset:ten-lines	icws/tamper.red|odd/icegate.red	0,3677	01	4967	0a60400e166ce411
-ruleset:ten-lines	odd/notmine.red|94/huanchot.red	0,6151	01	19321	84b8b3df5b27c60c
-ruleset:ten-lines	nano/redcarpet.red|icws/signalgun.red	0,5884	11	80000	c379e0d118f5a15c
-ruleset:ten-lines	nano/pumpkin4x.red|88/alpha.red	0,5213	10	5566	779a124adf788d33
-ruleset:ten-lines	88/sting2.red|88/dynamic.red	0,3765	11	80000	f4b7e7b12174c902
-ruleset:ten-lines	94/primal.red|88/nerxa19.red	0,6401	01	6709	3931a78da90d89d8
-ruleset:ten-lines	nano/C82F14BE.red|icws/mutagen.red	0,2960	01	18052	f1cdc571a2360dc4
-ruleset:ten-lines	tiny/notasfast133c.red|94/silkysmooth.red	0,3797	01	6883	9b8463a673d456d4
-ruleset:short-fuse	94/forjohn.red|odd/rle_skybuck.red	0,2625	10	203	573ad84d5052b7da
-ruleset:short-fuse	94/excalibur.red|94/demented40.red	0,2542	11	8000	a40b7403123f097e
-ruleset:short-fuse	odd/projecta2.red|88/dwarfbomb1.red	0,2011	01	1863	b041309a1ff3c0f8
-ruleset:short-fuse	94/mani24.red|94/slaver12.red	0,3062	11	8000	c231fe917edc86a6
-ruleset:short-fuse	x/drrecover.red|icws/primeimp2.red	0,1026	10	271	ac18a2dc4efaa883
-ruleset:short-fuse	94/rusty12.red|odd/qlp97b.red	0,4836	11	8000	4bc391d988c2fa63
-ruleset:short-fuse	odd/mc2entry3.red|x/myvamp37.red	0,5714	11	8000	e8c53fd994f02444
-ruleset:short-fuse	94/rusty12.red|88/dwarfbooter.red	0,1744	01	1400	e583abed369dead2
-ruleset:short-fuse	94/reddragon.red|nano/uniquegeometry.red	0,6743	10	39	b1da787366041a0c
-ruleset:short-fuse	94/dandelion2.red|94/shrinkingpaper.red	0,4197	01	1865	ef6cc6d5e7af92ed
-ruleset:short-fuse	x/carb2op2-hlag.red|94/moonofchaos.red	0,4103	11	8000	cacfb6dddc36d558
-ruleset:short-fuse	icws/signalgun.red|94/azurewrap-ruqv.red	0,3838	11	8000	d76cc358c5cb8ffa
-ruleset:short-fuse	tiny/testunit2345664784.red|94/demonduck.red	0,501	11	8000	2aa4008e6ba35962
-ruleset:short-fuse	88/crimson.red|nano/shutting.red	0,3736	11	8000	6be98a7b35439a17
-ruleset:short-fuse	94/specwar.red|tiny/tinyulat.red	0,765	11	8000	4e514712b4c65bc3
-ruleset:short-fuse	94/crystal03.red|94/mani24.red	0,5524	11	8000	6a2dea3ce1a4811d
-ruleset:short-fuse	88/eidolon.red|94/excalibur.red	0,919	11	8000	ed97a4c5ab1c435e
-ruleset:short-fuse	lp/eurostarit.red|88/x5v12.red	0,236	11	8000	dc8a6139e5f9522b
-ruleset:short-fuse	88/x5v12.red|tiny/lame2nd.red	0,498	11	8000	2572767aa16a39e8
-ruleset:short-fuse	odd/ulatII.red|lp/goldengate31.red	0,110	10	5133	9e391ab06274c677
-ruleset:no-sums	94/mothership.red|odd/mc2entry1.red	0,5557	10	369	84bb0fb5b3327ee9
-ruleset:no-sums	88/signalgun.red|tiny/evolver33820500.red	0,1447	11	80000	c600c5e5ae255d0b
-ruleset:no-sums	94/multikulti.red|94/antidwarf0.red	0,2071	11	80000	783f6807cd3b775d
-ruleset:no-sums	nano/spiderscrept.red|94/turrets.red	0,4607	01	39461	f2dc5ca901434ab6
-ruleset:no-sums	odd/irc7_beta.red|nano/pumpkin4x.red	0,1127	01	9254	173caf9d0913ad39
-ruleset:no-sums	odd/brim45430.red|94/tiemypretties.red	0,4189	11	80000	ba5fd45835566fcf
-ruleset:no-sums	94/primal.red|odd/brim45430.red	0,5416	10	4675	f319211a74484f59
-ruleset:no-sums	x/dclopt-xsac.red|94/sin.red	0,2633	11	80000	8dfe6598e9d70555
-ruleset:no-sums	icws/primeimp2.red|icws/bodysnatch.red	0,5007	11	80000	bd523a2973322d25
-ruleset:no-sums	lp/spire.red|tiny/hypergate.red	0,420	01	2971	5227ac9f12eb7233
-ruleset:no-sums	tiny/venom.red|odd/grasshopper.red	0,2322	11	80000	2d97ef30cc351f18
-ruleset:no-sums	94/phoenix.red|tiny/ulat2.red	0,5980	11	80000	7aa84ab5e095bf5e
-ruleset:no-sums	94/multikulti.red|94/sptst4dp.red	0,3900	11	80000	bd79b209fc79b0b4
-ruleset:no-sums	94/multikulti.red|nano/nanopowa.red	0,1948	10	39613	0b3840eb6adc617e
-ruleset:no-sums	x/binarypaper.red|94/mothership.red	0,3045	11	80000	78b9d1ebec40f510
-ruleset:no-sums	94/crystal03.red|94/mothership.red	0,4414	10	63316	325942506c11d5e9
-ruleset:no-sums	icws/tamper.red|94/survivor.red	0,3172	11	80000	5c626054c35257e6
-ruleset:no-sums	94/antidwarf0.red|odd/ulatII.red	0,2140	01	3606	14dbcc9a437cc987
-ruleset:no-sums	odd/paraclear.red|odd/mrproper.red	0,1402	01	9918	57fd1fc5b17887d0
-ruleset:no-sums	88/gate.red|nano/bombdodger.red	0,1381	01	1383	791a98ba3c0e515a
-ruleset:wide-open	x/spxopt2-waan.red|94/tworm14.red	0,5487	10	71294	285671c6c73e7d72
-ruleset:wide-open	94/ep802.red|nano/harlprojections.red	0,9758	10	75319	8ff08aa963f25279
-ruleset:wide-open	odd/paraclear.red|tiny/ulat2.red	0,9224	01	142316	d8bd308c45511591
-ruleset:wide-open	94/superclone22.red|88/splat.red	0,6350	11	240000	457ffdb3da658baa
-ruleset:wide-open	lp/soloprocess.red|odd/geneticbeef.red	0,12700	10	87053	6844392e45252d57
-ruleset:wide-open	odd/invasionfpmars.red|tiny/wingshott.red	0,7049	11	240000	ac94f53fac16f291
-ruleset:wide-open	94/pensive03.red|94/saint.red	0,15792	10	48898	b705349fe075283b
-ruleset:wide-open	94/maya20.red|tiny/evolver1080x50.red	0,13002	10	28838	9a683151e058acd5
-ruleset:wide-open	94/sigil.red|lp/daubfusion.red	0,7652	11	240000	79eefe577e995597
-ruleset:wide-open	tiny/windkeeper.red|tiny/evolver44850514x500.red	0,21604	10	64770	8bbb580a07f20bf0
-ruleset:wide-open	94/assassin12.red|94/borgir.red	0,8657	01	15970	57c1725b27793912
-ruleset:wide-open	tiny/evolver616361500.red|nano/nanomaster.red	0,11170	01	2	37158daa4cfd1907
-ruleset:wide-open	94/oneshotbomber.red|nano/pumpkin4x.red	0,1167	10	56495	2be6410852af3b59
-ruleset:wide-open	nano/rubble.red|nano/wrathseas.red	0,13295	11	240000	4d413de2bb9eba71
-ruleset:wide-open	tiny/scythe_m1_c20.red|88/splat.red	0,1973	11	240000	d3633a2e2fd7714c
-ruleset:wide-open	odd/shotdark.red|icws/echo.red	0,22005	10	77029	a9717cd90d33ecbd
-ruleset:wide-open	tiny/evolver1080x50.red|tiny/entry2.red	0,10659	11	240000	b4c5246980e2dcb4
-ruleset:wide-open	odd/psort.red|odd/clearmore.red	0,18447	01	27330	e34007aa5f841627
-ruleset:wide-open	odd/dat00.red|88/andromeda.red	0,2702	01	1	471b517dbb3383b2
-ruleset:wide-open	94/mothership.red|lp/bipolar.red	0,16242	11	240000	c3cbdff18ee3794f
-ruleset:eight-hands	lp/foobar.red|94/firemaster.red	0,2724	10	582	1d761bb1edc99ce6
-ruleset:eight-hands	94/pendulum4009.red|94/jezebel2.red	0,1716	10	14758	02d4d1302d5e18f4
-ruleset:eight-hands	odd/irc7_beta.red|94/johnsparis.red	0,5525	10	25861	4ad3eaad90fd8a22
-ruleset:eight-hands	94/aminos.red|nano/nanopowa.red	0,6774	10	2489	5858047aa7caa640
-ruleset:eight-hands	odd/x1_47.red|94/cracki.red	0,7147	01	946	4024258da5a75c2a
-ruleset:eight-hands	lp/the8kings.red|94/mirage.red	0,7235	10	2225	09f0ba708baff5ff
-ruleset:eight-hands	x/superclone22.red|94/cmeasures4.red	0,4502	11	80000	77e7620f8d0552e7
-ruleset:eight-hands	x/arrowX.red|lp/spire.red	0,178	01	1497	7d88a93ea9b18daf
-ruleset:eight-hands	odd/splittingd.red|94/mayhemqlp.red	0,1898	01	17430	cf635a75586a40b5
-ruleset:eight-hands	88/fatexpansion.red|x/sprnwipe-liab.red	0,5726	01	19411	625adeb4cd8ef132
-ruleset:eight-hands	94/zshot.red|94/enough.red	0,6780	10	142	57dd02361480ad29
-ruleset:eight-hands	94/deathwalker.red|94/swarm1.red	0,3269	01	10563	ef386875c1091e7d
-ruleset:eight-hands	lp/yetanother2.red|odd/mc4entry2.red	0,4780	10	13256	4a2ce96763abe19b
-ruleset:eight-hands	94/borgir.red|88/fastfood.red	0,4231	01	23153	c8ec8b8fb0246165
-ruleset:eight-hands	94/cracki.red|94/k309.red	0,2882	10	123	a5efcaf34aa97872
-ruleset:eight-hands	odd/icegate.red|94/mohini02.red	0,6429	10	1416	45fca41755127be8
-ruleset:eight-hands	lp/photon_storm.red|odd/onceagain38.red	0,2314	10	2283	d20d3018f0beeba5
-ruleset:eight-hands	lp/tetraquad.red|94/blowrag.red	0,5722	10	133	c6a00eee5969d64c
-ruleset:eight-hands	x/myvamp37.red|88/nextstep88.red	0,7503	10	2238	f67873c36b2d91f4
-ruleset:eight-hands	94/DualScanV3.red|94/selfjustice.red	0,2936	01	173	6416113472855dc7
-ruleset:nano	nano/Arbucres_Poltariki.red|nano/upquark.red	0,22	10	46	cf25be799cb3b81b
-ruleset:nano	nano/bombusterrestris.red|nano/bombushypnorum.red	0,60	01	131	a20389463c50ca6e
-ruleset:nano	nano/fury.red|nano/targetpractice.red	0,74	10	15	b1436a02b026ea26
-ruleset:nano	nano/forgottenmoon.red|tiny/notasfast133c.red	0,48	10	89	f3dbada9ea77e6b1
-ruleset:nano	nano/tonano6.red|nano/i_m_p.red	0,71	11	800	9f4e8179da0b1da5
-ruleset:nano	nano/ghostattic.red|nano/wrathseas.red	0,21	01	13	f564e92644db9a69
-ruleset:nano	88/bodysnatch.red|odd/mc2entry3.red	0,19	11	800	75eec073e3348de6
-ruleset:nano	nano/pumpkin4x.red|icws/alpha.red	0,11	10	80	9491e33ebde5e949
-ruleset:nano	nano/mastergate.red|odd/mc2entry1.red	0,15	10	76	a622809ad0fabdc1
-ruleset:nano	nano/ghoulish.red|icws/bodysnatch.red	0,33	11	800	7217c697519f8f51
-ruleset:nano	nano/muddyavalanche.red|lp/safeclear.red	0,37	10	16	3e3d56a1c8f95f64
-ruleset:nano	nano/hmmm.red|nano/067_14.red	0,43	01	229	5297528b2be4ab79
-ruleset:nano	nano/muddyavalanche.red|icws/alpha.red	0,5	01	77	dd58aa11554f8add
-ruleset:nano	nano/pumpkin4x.red|nano/candyini.red	0,46	01	69	a4a7e310938017cc
-ruleset:nano	88/elf.red|nano/moonbyomega.red	0,67	01	147	f5fd24f161f60ae3
-ruleset:nano	nano/b1f3ad11.red|88/mutagen21.red	0,59	10	119	480bf0d7bd2e603f
-ruleset:nano	odd/dat00.red|nano/067_14.red	0,32	01	1	640fcbe5df466544
-ruleset:nano	nano/rubble.red|nano/hatchling.red	0,25	11	800	f3ae96939e9cd625
-ruleset:nano	nano/killswitch.red|nano/wrathmachines.red	0,33	01	4	c4322b31e2beb833
-ruleset:nano	tiny/notasfast133c.red|nano/shards.red	0,66	01	79	aaacd49ae0e422c3
-ruleset:no-moving	88/bodysnatch.red|icws/signalgun.red	0,4239	11	80000	42665c9e5e3fc88a
-ruleset:no-moving	odd/sacremona.red|odd/burningskin.red	0,7728	11	80000	04bb6ef0ecc55ecf
-ruleset:no-moving	tiny/testunit23545631_1.red|nano/lame2nd.red	0,5964	11	80000	3f6ed7d640a71332
-ruleset:no-moving	odd/halfadder.red|icws/elf.red	0,5357	01	9572	12c88be09a40c566
-ruleset:no-moving	odd/burningskin.red|odd/mc2entry7.red	0,2779	10	13209	de1a762367468e41
-ruleset:no-moving	tiny/testunit23545631_1.red|odd/sonofdwayne.red	0,2845	11	80000	d3d5c0337afe07e6
-ruleset:no-moving	88/tamper.red|odd/triplegate.red	0,2714	11	80000	b75157ff5c4f4f0b
-ruleset:no-moving	odd/addershot.red|icws/parasite.red	0,3062	10	825	ca0ac318f0d80ae6
-ruleset:no-moving	odd/x1_47.red|odd/mc2entry0.red	0,2339	10	12896	4e44dcee627bd75e
-ruleset:no-moving	odd/djnner.red|88/tamper.red	0,5477	10	2684	9680e11a6e893cb7
-ruleset:no-moving	icws/elf.red|nano/hmmm.red	0,2270	01	16830	46a638f620bc8320
-ruleset:no-moving	nano/lame2nd.red|odd/wanderer.red	0,6156	10	26122	ccfa722c913c9265
-ruleset:no-moving	icws/tamper.red|icws/tamper.red	0,2966	11	80000	95ff964f49026b90
-ruleset:no-moving	odd/flag.red|88/coocoo.red	0,6806	01	7829	439b29a9c20519f9
-ruleset:no-moving	tiny/hypergate.red|odd/mc2entry1.red	0,6339	10	1533	4e91940e24e7c55a
-ruleset:no-moving	88/mft.red|94/antidwarf0.red	0,657	01	1294	a50f7c039ec34bc7
-ruleset:no-moving	94/antidwarf0.red|odd/wanderer.red	0,3310	10	35666	ab20d73ef721e7ce
-ruleset:no-moving	odd/projecta2.red|odd/mc2entry0.red	0,6177	11	80000	6aeeb913f8305289
-ruleset:no-moving	nano/lame2nd.red|88/bodysnatch.red	0,6966	10	1063	dd62d1f62c88255d
-ruleset:no-moving	odd/mc2entry6.red|odd/mc5derivator2.red	0,4700	10	27	e78b1826c753d91e
-ruleset:ten-in-a-room	odd/twokkiller.red|x/superclone22.red|tiny/musket.red|94/homemade.red|94/unpit.red|94/tinyscan.red|94/pbanzai12.red|94/specwar.red|odd/shotdark.red|nano/i_m_p.red	0,7737,5856,4072,4586,113,2975,4234,5667,6981	0111101001	79999+	3ad6d2c722ce622c
-ruleset:ten-in-a-room	lp/twinflame.red|94/slimetest1.red|94/myrmidon.red|odd/derivator.red|94/unpitQ.red|odd/irc7_beta.red|lp/triad.red|88/blitzkrieg.red|odd/gatling.red|94/frantic.red	0,4836,4331,7585,4485,7837,6397,4226,2760,5781	1000010010	79998+	4d3e57339c49a6a5
-ruleset:ten-in-a-room	94/mimp2.red|odd/testopponent.red|tiny/ulat2.red|88/lilshears.red|94/test3.red|tiny/evolver44850514x500.red|88/evilspirit2.red|odd/triwar2.red|94/slimetest1.red|x/carb2op2-hlag.red	0,7115,6636,5793,7257,4594,2661,3916,1837,7667	0110001010	79998+	de6470614293a804
-ruleset:ten-in-a-room	94/myblur2.red|94/qspaper.red|odd/dotshot.red|94/sonicboom.red|88/roadrunner.red|88/sting2.red|94/mirage.red|lp/tribbles.red|nano/yacing.red|94/cleaver75.red	0,5141,1710,3511,948,1147,104,532,6010,1562	0101000110	79999+	3c7da3d61264e1c2
-ruleset:ten-in-a-room	88/scanthecan.red|tiny/unit_3467.red|88/coronadis.red|lp/masterpiece.red|88/dwarfbooter2.red|nano/EVE68407.red|lp/tribbles.red|88/imperor3.red|odd/psort.red|x/lithiumx8.red	0,5121,939,6687,3541,4721,1827,643,7423,414	1111001000	79999+	29a87b4265f659dd
-ruleset:ten-in-a-room	x/hotreplicator.red|88/mutagen21.red|94/pickwickpapers.red|94/imphunter.red|tiny/evolver1080x50.red|tiny/lame1st.red|94/slaver12.red|94/drowning3.red|94/redrace_x.red|icws/splat.red	0,257,5502,7350,5787,7727,6901,4094,7190,2383	0001000000	72526	803fc896b43850b3
-ruleset:ten-in-a-room	94/sinustree.red|odd/salamander.red|odd/mc2entry1.red|odd/halfadder.red|88/sleepless.red|94/pulp.red|94/voyagerbullet1.red|odd/mc3entry8.red|tiny/scythe_m1_c20.red|94/mutagen94.red	0,6346,2749,5615,5948,6652,6101,5126,7123,3734	1000111010	79999+	429e7f25f93ccc1b
-ruleset:ten-in-a-room	nano/alittlesome.red|odd/ulatII.red|88/capskey11.red|94/direstra.red|nano/alittlesome.red|94/phoenix.red|odd/psort.red|94/blitzkrieg2.red|94/crow.red|nano/harlprojections.red	0,4172,5980,2632,2995,4640,6721,4894,1217,6113	0100010101	79998+	615420b3da7f08b2
-ruleset:ten-in-a-room	odd/thiefoftime2a.red|94/unpit.red|94/swarm6.red|94/neanderthaler.red|lp/eurostarit.red|88/hardrock.red|tiny/dirtydog.red|nano/EVE21969.red|tiny/venom.red|odd/ulatII.red	0,5344,3084,1794,3972,3780,5524,7529,3552,4807	0001000001	79997+	241478c0717157ce
-ruleset:ten-in-a-room	tiny/colorofcore.red|lp/safeclear.red|94/rave.red|94/acidrain2.red|94/largepaper.red|odd/mc2entry4.red|94/myvamp37.red|94/inphanticisism.red|94/maya17.red|88/coocoo.red	0,3957,4619,4262,5990,3749,6938,2317,7588,7302	1101100001	79999+	773e6cb5ce728673
-ruleset:ten-in-a-room	odd/testsp.red|94/vamp02b.red|nano/n335.red|tiny/djinn326.red|nano/i_m_p.red|tiny/stunme02.red|odd/randomevo2801_20.red|94/AmoebaEmission.red|odd/testsp.red|odd/rle_skybuck.red	0,3775,7193,1997,5207,2386,6548,4904,1583,5742	1000000000	61330	d9c4b410f06fb5c7
-ruleset:ten-in-a-room	94/test3.red|x/btopt1-kfan.red|tiny/testunit23465675.red|94/lore2.red|94/firemaster.red|lp/redmarble.red|94/pensive03.red|x/qimp.red|icws/echo.red|88/smartbomb.red	0,5302,3953,2921,7291,1240,4229,5956,2817,5766	1110011111	79999+	8feaef594c523712
-ruleset:ten-in-a-room	88/fatexpansion.red|94/dwarfbomb1a.red|94/kitchensink21.red|odd/psort.red|88/engine9.red|94/swarm6.red|88/x5v13.red|94/qshot.red|94/myblur2.red|94/antiimpbullet3.red	0,236,1554,3531,4510,6457,1871,2440,3295,1758	1100001001	79998+	87d89990f5864ca5
-ruleset:ten-in-a-room	94/tinyscan.red|94/simplicity.red|nano/targetpractice.red|94/frenzy6.red|94/yap2.red|94/limestone.red|94/orpheus20.red|odd/qlp97b.red|x/carb2op2-hlag.red|94/foxphorus.red	0,2852,6471,916,4591,1849,3983,1998,4696,668	0100110100	79999+	8fd4b89625304300
-ruleset:ten-in-a-room	94/digitalis2.red|94/notvery2.red|nano/nanopowa.red|94/muldemon.red|94/dev3.red|odd/mc2entry6.red|odd/notmine.red|94/zoomrescanner.red|94/wrapduo-xkyv.red|88/nemesis.red	0,7674,2078,5032,6814,774,5916,7884,6568,1041	0011100001	79999+	2852fd84eec27e2a
-ruleset:ten-in-a-room	odd/grasshopper.red|94/quincy.red|88/x5v12.red|94/xerox01ah.red|tiny/tinyulat.red|icws/signalgun.red|tiny/testunit23545633.red|94/returnoftheboss.red|94/qdeath22.red|icws/parasite.red	0,7696,438,7081,6088,6888,169,1474,7485,2111	1001111100	79999+	6925c84ade02f645
-ruleset:ten-in-a-room	odd/mc1entry2.red|94/sneakytweaky16.red|94/AmoebaEmission.red|88/impire.red|94/mani24.red|94/pc.red|odd/mc2entry0.red|88/griffin.red|odd/mc2entry6.red|nano/bombdodger.red	0,1765,4668,2843,7497,1325,3329,1493,870,2548	0011110000	79999+	4905da15d95480b4
-ruleset:ten-in-a-room	x/glideopt-buaq.red|94/voyagerbullet1.red|x/spxopt2-waan.red|icws/elf.red|tiny/tinyulat.red|odd/round4_B.red|nano/wrathseas.red|94/tsunami01.red|88/moonwipe.red|odd/mc2entry5.red	0,5196,4005,701,3281,6789,1551,859,7862,3903	0100111100	79999+	7566cae490b42d8d
-ruleset:ten-in-a-room	odd/twenty.red|nano/EVE67049.red|94/spirograph.red|odd/mc2entry9.red|tiny/evolver33820500.red|94/squeak.red|94/myrmidon.red|odd/onceagain38.red|94/tornado4.red|odd/invasionfpmars.red	0,5524,2921,6635,3256,3101,2555,4901,842,2743	0000000100	66161	45d6bdf94e10fdc1
-ruleset:ten-in-a-room	94/greatbattleship1.red|94/pc.red|tiny/evolver105814574x500.red|88/smartbomb.red|nano/EVE68407.red|94/dandelion2.red|94/sucker94.red|nano/redcarpet.red|odd/imptwins.red|94/ultra.red	0,2203,1072,469,2819,4605,6308,4252,5367,1563	1110000011	79999+	64b84eea08f56250
-ruleset:no-jumping	odd/tough.red|nano/impman.red	0,742	11	80000	4a634ab400640f25
-ruleset:no-jumping	nano/ritz.red|odd/tough.red	0,6818	11	80000	51e081ff103c46ad
-ruleset:no-jumping	odd/hermetic.red|odd/politicallycorrect.red	0,6048	10	2054	48fea252833a9653
-ruleset:no-jumping	odd/clearmore.red|odd/round4_B.red	0,5825	11	80000	5a89df6904459c48
-ruleset:no-jumping	nano/ort.red|odd/tough.red	0,7055	01	6528	7ce4c8bf27c28791
-ruleset:no-jumping	tiny/evolver310x500.red|odd/Sirc17b.red	0,7609	11	80000	9198e17cfb3d2f25
-ruleset:no-jumping	odd/geneticbeef.red|odd/irc7_beta.red	0,1652	11	80000	b420fbb5207807c5
-ruleset:no-jumping	nano/ritz.red|odd/hermetic.red	0,3577	01	4919	3d7b7f5c4ddd0ebf
-ruleset:no-jumping	odd/testopponent.red|tiny/testunitrtop.red	0,2023	10	23789	4c8a5950bb433428
-ruleset:no-jumping	odd/dat00.red|nano/impurity.red	0,4601	01	1	1c3bb005875aa6bd
-ruleset:no-jumping	tiny/safeclear.red|odd/testopponent.red	0,7861	11	80000	8de287474627c4f3
-ruleset:no-jumping	odd/politicallycorrect.red|odd/insane.red	0,6362	10	9565	11985dc971ed5221
-ruleset:no-jumping	94/survivor.red|odd/corrosion.red	0,2199	11	80000	8af38e984a73bfd4
-ruleset:no-jumping	odd/annoyinglb.red|nano/xx71_71.red	0,5275	01	1	5482929e581bac28
-ruleset:no-jumping	nano/ritz.red|94/rain.red	0,2933	01	9927	3c3ba449d82b53a3
-ruleset:no-jumping	94/mothership.red|nano/xx71_71.red	0,5086	01	19050	273d1cb618b6eafa
-ruleset:no-jumping	tiny/minime.red|odd/annoyinglb.red	0,5019	10	1	098e3e959e73f0eb
-ruleset:no-jumping	odd/whattohell.red|odd/tough.red	0,3143	11	80000	e0fba38fa2f63cc4
-ruleset:no-jumping	odd/corrosion.red|94/survivor.red	0,1759	11	80000	3a9f1c26b3cae5d0
-ruleset:no-jumping	94/phoenix.red|94/survivor.red	0,748	11	80000	1c6f8ead4bb03ef0
-ruleset:odd-room	88/homunculus.red|x/pretopt-hdau.red	0,4794	11	80000	e590a792381b71c3
-ruleset:odd-room	94/heimopt-afwt.red|94/faeriecircle.red	0,3100	10	30054	6725ccda421c0e24
-ruleset:odd-room	tiny/entry2.red|94/frantic.red	0,4779	01	6171	9a98238b46fd0756
-ruleset:odd-room	icws/primeimp2.red|odd/notmine.red	0,1197	11	80000	26f2daefdc7fd9dd
-ruleset:odd-room	x/stolen-68-37.red|tiny/unit234656799_1.red	0,6422	10	24586	9a8041540b3eb2e9
-ruleset:odd-room	94/blitzkrieg2.red|nano/n335.red	0,6009	11	80000	559c9cfd5b8928fe
-ruleset:odd-room	tiny/djinn326.red|lp/lp88vamp.red	0,6364	10	6110	ee71e7533332ca4b
-ruleset:odd-room	94/johnsparis.red|94/repliscan.red	0,541	11	80000	5e7ea772d6ee3935
-ruleset:odd-room	nano/lame2nd.red|94/bottomlesspit.red	0,673	10	29	d5d7cd891d84f9af
-ruleset:odd-room	odd/mrproper.red|tiny/tinyulat.red	0,7692	01	9445	d5c79c15141aed49
-ruleset:odd-room	88/mutagen21.red|94/tworm14.red	0,5690	01	9392	c8f8411c7fe0f2ac
-ruleset:odd-room	x/reverseeng.red|88/scissors31.red	0,263	10	1201	37700902b1432779
-ruleset:odd-room	94/blitzkrieg2.red|odd/mc1entry4.red	0,4501	11	80000	8219ade5794851e0
-ruleset:odd-room	tiny/hypergate.red|88/roadhammer.red	0,5693	01	11059	b8901d5be4f46e74
-ruleset:odd-room	odd/sacremona.red|94/ripped01.red	0,4220	01	3750	a59c08c6717d42a6
-ruleset:odd-room	odd/shotdark.red|odd/twenty.red	0,5778	10	252	99cb63b1013d2f2a
-ruleset:odd-room	94/DualScanV3.red|94/dev3.red	0,3687	01	555	e52411be02d6c9f0
-ruleset:odd-room	94/shrinkingpaper.red|94/rov.red	0,7124	10	4246	def885ea7ce6838e
-ruleset:odd-room	94/sharkrage.red|94/songblue.red	0,2931	11	80000	80adf5b29e488496
-ruleset:odd-room	tiny/evolver310x500.red|94/mani24.red	0,1817	11	80000	d89b1b0cf42a62d7
-ruleset:small-crowd	odd/twokkiller.red|tiny/e21ca502-19d74cde-aae5d752.red|88/signalgun.red|odd/sacremona.red|94/silkysmooth.red|nano/thereason.red	0,350,1133,2157,1952,124	010010	23998+	15b423d3972bb069
-ruleset:small-crowd	nano/impman.red|icws/splat.red|94/orpheus20.red|94/btopt-abye.red|94/carb2opt-abcw.red|odd/politicallycorrect.red	0,751,1806,1101,1637,1424	011011	23999+	d04bab89239a17da
-ruleset:small-crowd	tiny/e21ca502-19d74cde-aae5d752.red|x/arrowX.red|nano/yacing.red|nano/scienceabuse.red|nano/impclearer.red|88/coocoo.red	0,785,329,1885,568,1317	110111	23999+	18af8b515dde5f65
-ruleset:small-crowd	odd/djnner.red|odd/geneticbeef.red|94/pickwickpapers.red|88/andromeda.red|icws/bodysnatch.red|94/morbid4.red	0,1513,462,214,990,2065	011100	23999+	087ab11d54719bc1
-ruleset:small-crowd	odd/loser1.red|icws/signalgun.red|nano/EVE67685.red|icws/dumdum.red|tiny/evolved.red|tiny/lame1st.red	0,1219,2246,1582,388,542	010101	23998+	d39ea902bc9d1d25
-ruleset:small-crowd	88/elf.red|odd/triplegate.red|88/griffin.red|88/eru.red|tiny/tinybishot.red|odd/mc2entry5.red	0,2257,626,1801,1367,921	110110	23999+	ecd24fea251dca3a
-ruleset:small-crowd	icws/echo.red|88/virus.red|88/sting2.red|88/elf.red|88/sting2.red|icws/dynamic.red	0,1695,324,890,1292,469	010000	10869	2e5110872c3471e6
-ruleset:small-crowd	odd/mc2entry1.red|nano/mastergate.red|88/banzai2.red|88/alpha.red|icws/dynamic.red|nano/dwarfie.red	0,1612,1163,528,1053,740	010001	23998+	a7a5be4a61fdbea5
-ruleset:small-crowd	odd/mc2entry1.red|94/jezebel2.red|tiny/stunme02.red|94/heimopt-afwt.red|94/crystal03.red|odd/clearmore.red	0,2102,769,480,1881,1472	000010	12616	475f4cbf5984f1f2
-ruleset:small-crowd	88/wuss.red|88/x5v12.red|tiny/colorofcore.red|94/orpheus20.red|icws/signalgun.red|odd/ultragate.red	0,116,1093,506,1679,608	001100	23998+	04f4609e70eef072
-ruleset:small-crowd	94/heimopt-afwt.red|odd/round4_B.red|odd/invasionfpmars.red|odd/round4_B.red|94/pickwickpapers.red|tiny/stunme02.red	0,1868,1421,709,386,493	000110	23998+	97ef471c0f47e030
-ruleset:small-crowd	88/spreel.red|odd/loser1.red|tiny/testunit23545633.red|odd/madman.red|88/mutagen.red|94/pensive03.red	0,365,2141,1593,1383,963	000010	2393	68800d63d5afc50c
-ruleset:small-crowd	tiny/testunit2345664784.red|94/carb2opt-abcw.red|lp/cantthink.red|nano/scienceabuse.red|nano/nanomaster.red|nano/EVE21969.red	0,827,1757,1130,1008,116	101010	23999+	cc9b0622286e9ccd
-ruleset:small-crowd	94/cleaver75.red|94/fungus.red|lp/safeclear.red|x/baadk-dpam.red|icws/dumdum.red|odd/flag.red	0,1481,1193,700,2201,1318	010000	2401	1125dcbbbbcacc4a
-ruleset:small-crowd	88/gate.red|94/firemaster13.red|nano/n328.red|tiny/lame1st.red|88/immobilizer.red|tiny/evomover.red	0,1776,1986,1557,2106,305	010000	19138	ec0cea78cd567a60
-ruleset:small-crowd	nano/redcarpet.red|icws/alpha.red|94/littleflea.red|94/mothership.red|94/heimopt-afwt.red|88/impurge.red	0,820,1038,476,157,2232	010010	23998+	a85d3ffc1d55234b
-ruleset:small-crowd	nano/spiderscrept.red|nano/EVE67685.red|88/echo.red|odd/ladder.red|nano/scienceabuse.red|odd/twokkiller.red	0,1167,1016,122,770,1853	000001	8894	9381da58b02e5583
-ruleset:small-crowd	tiny/evolver105814574x500.red|nano/uniquegeometry.red|tiny/wingshott.red|odd/mc2entry3.red|94/fungus.red|x/szczur.red	0,435,119,976,1089,851	001000	14843	8d2031fd3085873d
-ruleset:small-crowd	icws/hardrock.red|88/pinchers.red|tiny/radium_xe1.red|x/stolen-68-37.red|odd/burningskin.red|tiny/windkeeper.red	0,1179,975,2055,1356,1685	000001	18115	99d886dd0ecba8c9
-ruleset:small-crowd	odd/whattohell.red|94/heimopt-afwt.red|94/morbid4.red|88/hardrock.red|x/szczur.red|88/impurge.red	0,150,578,328,1585,1827	100011	23998+	6f9c0cba51c0fdcb
+# rules	warriors	positions	first	survivors	turns	memory
+94nop	94/killimps.red|94/impian.red	4726,0	1	11	80000	639d4c2ddcbd6b64
+88	88/fatexpansion.red|88/spreel.red	6673,0	1	10	22635	d5f8ec03f6d7c256
+tiny	tiny/little.red|tiny/unit234633456.red	460,0	1	01	1396	2bdeafddf6fff5df
+nano	nano/hmmm.red|nano/slugstampede.red	42,0	1	01	23	7e1d29adf5b36786
+large	x/divopt1-wnag.red|x/rosebudx.red	0,290	0	10	160924	220b27fc37f277dc
+lp	lp/microdrive.red|lp/bagoftricks.red	0,494	0	01	407	14fda03e4ac289c3
+multi	x/tiberiusNQ.red|94/AmoebaEmission.red|odd/onceagain38.red	997,3958,0	2	100	9347	598e3858fa701428
+94nop	94/harmony2.red|94/t1vx.red	6917,0	1	10	43991	74372733f8aed422
+88	88/hidenseek.red|88/pinchers.red	0,3245	0	11	80000	040235fbd091c06e
+tiny	tiny/resinoid.red|tiny/fizwall.red	547,0	1	11	8000	6569367d17bf5a5e
+nano	nano/scienceabuse.red|nano/warsnowflakes.red	6,0	1	11	800	87934402fd283f45
+large	x/vanity2x.red|x/drrecover.red	0,21244	0	10	32380	46e0a7c3d0fcf792
+lp	lp/lockdown.red|lp/yetanother2.red	5863,0	1	01	133	ab25e0b308030ce3
+multi	odd/tootsie.red|odd/twokkiller.red|tiny/ulat2.red	7659,0,7535	1	010	72956	0f130e61fc712fad
+94nop	94/salusa_secundus.red|94/superclone22.red	0,4187	0	10	34174	4317e5fd49b6d8c6
+88	88/imperor3.red|88/vendetta.red	0,6777	0	01	1244	10275e3fe3fad782
+tiny	tiny/portert12.red|tiny/hmmmm.red	545,0	1	11	8000	4eeaab5d0bfaa80e
+nano	nano/rubble.red|nano/redcarpet.red	75,0	1	11	800	b7aeaa99f738d425
+large	x/nova-a1b.red|x/impostor.red	0,34530	0	11	500000	1e8f41aa2dfa67bb
+lp	lp/assault_on_mirage.red|lp/microdrive.red	0,558	0	11	80000	8157e062d6dd3527
+multi	94/revengepaper.red|odd/rudewind2.red|odd/diehard.red|94/mgmilk112.red|odd/grasshopper.red|tiny/ulat2.red|94/btopt-abye.red|94/humanizer.red|94/glenstorm.red|94/muldemon.red	5625,3843,7297,0,1086,4600,6289,7777,688,3261	3	1111110001	79999+	ed87160abc454456
+94nop	94/evolcap66.red|94/rusty12.red	3323,0	1	10	3987	b7e7ad7a6e835943
+88	88/roadrunner.red|88/impurge.red	4912,0	1	01	9867	234c0d59afbaa631
+tiny	tiny/bloodlust.red|tiny/evolver310x500.red	0,721	0	01	393	a33593921724b6ed
+nano	nano/116_10.red|nano/hymn.red	17,0	1	10	140	9ba3c0356cefb56a
+large	x/tottiatwae.red|x/oneshotbomber.red	16063,0	1	10	235197	9dae349b05a608d8
+lp	lp/onehop.red|lp/tribbles.red	7065,0	1	10	34494	fe9ce38b80400edd
+multi	94/frantic.red|odd/grasshopper.red|odd/diehard.red|94/choped.red|94/maya17.red|94/imphunter.red	5491,7168,0,6269,431,1263	2	101000	79998+	16bc390bf8cc5da5
+94nop	94/revengepaper.red|94/sigil.red	3569,0	1	11	80000	7366e596a9ee2940
+88	88/eru.red|88/sucker3.red	0,7756	0	01	21222	9431b510c2f2e92d
+tiny	tiny/infernalmachine.red|tiny/lonegunman.red	673,0	1	10	81	71dcc08c758a6fe6
+nano	nano/redcarpet.red|nano/ritualsword.red	56,0	1	10	19	7f0f74c0411c26ab
+large	x/dclopt-piap.red|x/scopt3-yfaa.red	0,30897	0	01	146704	fab8d7038df9f87d
+lp	lp/bronzeminotaur.red|lp/lp88vamp.red	1314,0	1	11	80000	41504edf75b2b3f1
+multi	94/ultra.red|94/maya17.red|94/test3.red|94/DualScanV3.red|odd/spike.red	5130,0,6177,6824,4355	1	11110	79999+	417f550ff994e458
+94nop	94/marchetun20.red|94/thunderstrike.red	0,4772	0	11	80000	dd68da521cca5b2c
+88	88/crimson.red|88/blitzkrieg.red	0,3124	0	10	2437	77dd8273b3ea5211
+tiny	tiny/AutomataProsthesis.red|tiny/lonegunman.red	0,568	0	10	934	e5267cf78e538674
+nano	nano/shards.red|nano/EVE68407.red	10,0	1	10	592	e076b3dfc22ecc53
+large	x/firemasterXv1.red|x/nighttrain55.red	28031,0	1	10	251530	612c8a3d057f5020
+lp	lp/guardian.red|lp/tetraquad.red	0,2200	0	11	80000	7b2d78d505a70ca4
+multi	94/combscan.red|tiny/tinyulat.red|94/artofcorewar.red|odd/vampfail.red|odd/spike.red|odd/quiva.red|odd/vampfail.red|odd/shotdark.red|odd/scannerdarkly.red	2171,5097,1255,3524,0,239,3983,5262,2844	4	000000001	16292	cb4f2b490e6f0bc5
+94nop	94/simplicity.red|94/direstra.red	2968,0	1	11	80000	00200ad9e6211667
+88	88/sucker3.red|88/middle.red	0,3723	0	10	13090	186a0f555bc1bfb7
+tiny	tiny/e21ca502-19d74cde-aae5d752.red|tiny/venom.red	0,548	0	10	11	69b1b4d920dd6c3f
+nano	nano/EVE67685.red|nano/hehehe.red	0,9	0	01	357	e0d4ecb31276da72
+large	x/btopt2-jqao.red|x/scopt1-tsab.red	0,17830	0	01	403320	6a4425bfcbfeba42
+lp	lp/safeclear.red|lp/drgate2.red	4933,0	1	01	7978	a6b5c9c7dad8b608
+multi	odd/testsp.red|94/devilish.red|94/grendel.red|odd/gatling.red	5711,0,3997,6161	1	1001	79998+	226ba0c1d9b08bea
+94nop	94/pensive03.red|94/tornado4.red	0,2668	0	01	50401	1eb5b6d4ea93ba30
+88	88/dwarf4sa.red|88/impurge.red	0,6541	0	10	631	7f820f1aca614ea0
+tiny	tiny/holograph.red|tiny/pggb3.red	0,452	0	01	575	7cbaeb2f9d5d92a9
+nano	nano/earlymorningview.red|nano/EVE14152.red	42,0	1	01	77	b6e083d24a59ebbd
+large	x/hotreplicator.red|x/oneshotbomber.red	12317,0	1	10	39469	de6e0039a1cdc5e7
+lp	lp/microwarp.red|lp/soloprocess.red	0,5552	0	10	17903	48051926f5c11823
+multi	94/mayhemqlp.red|94/primal.red|94/torcht18.red|94/swarm.red|94/bayonet.red|94/salusa_secundus.red|94/inphanticisism.red	6554,3177,4017,5697,722,7797,0	6	0000010	65893	92d6a923e32febf5
+94nop	94/sptst4dp.red|94/snowflake.red	740,0	1	10	11395	4337b13b64988130
+88	88/chalk.red|88/fatexpansion.red	0,3956	0	01	23687	f1e6d640c1bff111
+tiny	tiny/flutteringevolbits.red|tiny/little.red	0,78	0	01	4501	0bd3b9a262e8c83c
+nano	nano/breakawaycarte.red|nano/darkness.red	42,0	1	10	95	963301025e8ab633
+large	x/snowstorm.red|x/hazopt-xoai.red	3954,0	1	11	500000	13909d834c15347c
+lp	lp/redmarble.red|lp/inner_truth.red	1052,0	1	01	10171	7a05ece581940ed4
+multi	odd/testsp.red|odd/salamander.red|odd/icegate.red|odd/testsp.red	372,0,7721,1926	1	1011	79999+	2e2c177099eb81b8
+94nop	94/firemaster.red|94/mimp2.red	4935,0	1	10	26060	ed45a986c49c0691
+88	88/Monolith.red|88/fastfood.red	2605,0	1	01	1412	5bdcbb06b18e6914
+tiny	tiny/tinyshot.red|tiny/evolver1100x500.red	0,97	0	10	1494	dfb1acc9afd1574a
+nano	nano/targetpractice.red|nano/bombushuntii.red	0,67	0	01	18	07de1d4908e111ac
+large	x/missionary.red|x/heimopt1-xoaf.red	0,54356	0	01	246187	cafdae0d860384c7
+lp	lp/double.red|lp/bipolar.red	532,0	1	10	30236	6ce0fb6b2820667a
+multi	odd/grasshopper.red|odd/getevener.red|odd/ulatII.red|94/torcht18.red|94/pclear.red|94/riseofthedragon.red|94/slimetest1.red|94/assassin12.red|94/ladyimperactive.red	886,6780,5688,0,4789,4483,3480,3693,2490	3	001011100	79999+	b373fdaa7a9ed8c1
+94nop	94/mgmilk112.red|94/swarm.red	0,6278	0	11	80000	b2c439320e686136
+88	88/phage.red|88/crimson.red	0,4772	0	01	41231	de2ac941f59b8efa
+tiny	tiny/yaos.red|tiny/AutomataProsthesis.red	531,0	1	10	1518	b2177f2ee1c7f895
+nano	nano/turnover.red|nano/darkness.red	33,0	1	11	800	9204fa4d4fb25422
+large	x/splash1.red|x/xd100.red	0,8684	0	11	500000	96b64b5828f96faa
+lp	lp/rottinger.red|lp/lppaper4.red	0,5944	0	01	26346	83c9e61fc96618fb
+multi	94/silkwarrior13.red|odd/twokkiller.red|94/avamppaper.red|94/bottomlesspit.red|94/hazopt1-mqqj.red|odd/vampfail.red|94/antidwarf0.red	6722,4203,1698,0,7640,2767,2896	3	0000100	25030	f847148b1e1138aa
+94nop	94/quickvam20d.red|94/slimetest1.red	0,6821	0	01	34	1698aaa15decc6f5
+88	88/primeimp2.red|88/primeimp2.red	0,6214	0	11	80000	bd523a2973322d25
+tiny	tiny/tscan.red|tiny/wingshott.red	0,94	0	01	5634	7a230e2ecb1534db
+nano	nano/redcarpet.red|nano/earlymorningview.red	22,0	1	01	63	a0bf96149889acb0
+large	x/stolen1-jvaf.red|x/glasswalker.red	0,10538	0	10	91177	6342cf381d93a6f7
+lp	lp/temptest.red|lp/lazy.red	0,7159	0	11	80000	a5e26b69884cabe8
+multi	94/spirograph.red|94/muldemon.red|odd/tootsie.red|94/avamppaper.red|94/mutagen94.red|94/daisy.red|94/torcht18.red	0,810,6514,7276,4428,5927,7122	0	1000010	79998+	cb58917d5b6bde75
+94nop	94/aminos.red|94/avamppaper.red	7712,0	1	10	42607	c3fff87062e32d2d
+88	88/nerxa19.red|88/virus.red	0,5254	0	11	80000	b914e92357f6ff25
+tiny	tiny/spiralt.red|tiny/safeclear.red	701,0	1	10	681	bb8904e3198dfc13
+nano	nano/clostridiumbotulinum.red|nano/reveregim.red	0,21	0	01	8	14bd635bb3bc379a
+large	x/reverseeng.red|x/evolvex40.red	16035,0	1	01	36424	7b1a4e74d2f46f88
+lp	lp/lazy.red|lp/microwarp.red	0,2992	0	11	80000	a578bb013c5bf6e7
+multi	94/unpit.red|94/kitchensink21.red|odd/scannerdarkly.red	2266,0,6736	1	110	79999+	f4cc4b3acf86fa79
+94nop	94/imphunter.red|94/qspaper.red	3428,0	1	11	80000	6c4f383eb39f684d
+88	88/scissors31.red|88/fatexpansion.red	0,1107	0	01	43813	b4e003bb0551c9fa
+tiny	tiny/scythe_m1_c20.red|tiny/sniff.red	326,0	1	10	92	1026d8634edd66d8
+nano	nano/hcpaper.red|nano/multipoint.red	44,0	1	10	279	c856651ac7b354af
+large	x/evolvex.red|x/hazopt2-neat.red	0,18069	0	11	500000	55e18db01f6e02fb
+lp	lp/eve15.red|lp/soloprocess.red	0,3250	0	01	22314	0321ec3ec4df9611
+multi	94/muldemon.red|odd/scannerdarkly.red|94/tsunami01.red|odd/icegate.red|94/impossible.red|94/sharkrage.red|94/retarius02.red|94/torcht15.red|odd/getevener.red	2377,973,1659,1354,5950,3499,242,0,6662	7	100010010	79998+	6e5297b1108d60ff
+94nop	94/t1vx.red|94/omms.red	5852,0	1	01	1394	8cb1faae0d2e4b5e
+88	88/silvertalon88.red|88/x5v12.red	0,3209	0	10	12863	d238d12cda9f133e
+tiny	tiny/venom.red|tiny/radium_xe1.red	232,0	1	11	8000	db8d0046612c225e
+nano	nano/impclearer.red|nano/Nabla.red	0,37	0	01	27	e30b2ab7c835de98
+large	x/scanalyzer3a.red|x/rr103000_v1_17.red	6710,0	1	10	262618	040514bdd80910e3
+lp	lp/oldtimer.red|lp/inner_truth.red	4004,0	1	11	80000	f02ac4810a0d7633
+multi	94/wrapduo-xkyv.red|odd/grasshopper.red|94/combscan.red|odd/gatling.red|94/quickvam20d.red|94/rusty12.red|odd/onceagain38.red|odd/spiral4000.red	1217,4373,7185,5395,4729,6684,3652,0	7	00000100	54368	bdf89053eaeb424e
+94nop	94/tsunami01.red|94/wanna.red	6053,0	1	10	41338	f2a1b2121663cd67
+88	88/dragonfly88.red|88/hexamorph.red	4188,0	1	01	41151	731f510ba04ea705
+tiny	tiny/impx.red|tiny/mightymouse.red	0,148	0	11	8000	8e2e0e94889186b5
+nano	nano/cstrobia.red|nano/warsnowflakes.red	0,73	0	11	800	2532239889edc1a9
+large	x/heimopt1-xoaf.red|x/btopt2-jqao.red	0,40250	0	01	267374	f12e906a51b1ea1f
+lp	lp/eve15.red|lp/inner_truth.red	0,5634	0	11	80000	d5dbaafcd1ed4b25
+multi	odd/getevener.red|x/tiberiusNQ.red|94/assassin12.red|odd/cyberbunny.red|94/cleaver75.red|94/rave3.red|odd/spiral4000.red|odd/onceagain38.red|odd/testsp.red	5755,6363,1310,5529,7756,5898,1835,0,6078	7	111100100	79999+	2591b161f22d3b07
+94nop	94/unpit.red|94/tsunami01.red	0,3277	0	10	27186	2962cacf4b1c5632
+88	88/banzai2.red|88/dumdum.red	0,4584	0	01	2446	ed3990ae82e6a861
+tiny	tiny/minime.red|tiny/killerbees.red	192,0	1	01	421	d798d079ac76cd95
+nano	nano/forgottenmoon.red|nano/manvsmachine.red	0,17	0	10	115	eea1a896a9aef034
+large	x/bigsilk.red|x/dagger6.red	0,35096	0	01	241613	0203400b4c258d55
+lp	lp/microdrive.red|lp/the8kings.red	4976,0	1	10	41971	2686fccd4bf0da3e
+multi	94/lore2.red|odd/withershins.red|94/songblue.red|tiny/ulat2.red|94/impossible.red|94/silkwarrior13.red|odd/testsp.red|odd/ulatII.red	7010,2064,2767,7438,6741,3494,7551,0	7	11111111	80000	e42fb0835155212d
+94nop	94/blackheart.red|94/unheardof.red	5334,0	1	11	80000	697f71590c6fb7e5
+88	88/wuss.red|88/gate.red	0,4053	0	11	80000	27462448acc1bdcb
+tiny	tiny/evasion.red|tiny/radium_xe1.red	656,0	1	10	3523	c76562631ce074a5
+nano	nano/tonano6.red|nano/booing16.red	0,35	0	01	53	96055c2bdee5bed8
+large	x/hazopt-xoai.red|x/riff.red	0,21661	0	10	86746	71d1e819cf96d8f3
+lp	lp/foobar.red|lp/tetraquad.red	202,0	1	01	20162	d2e54e5957b5526a
+multi	94/sharkrage.red|odd/twokkiller.red|odd/tootsie.red|94/multikulti.red|94/rusty12.red|94/dx42e.red|tiny/ulat2.red|94/grendel.red|94/machine.red|odd/quiva.red	936,0,422,4586,6721,5949,2214,549,5075,5208	1	0111111000	79999+	914b40f3111c5927
+94nop	94/turrets.red|94/dandelion2.red	0,1100	0	01	57406	bbfabc8fb538b17e
+88	88/charon3.red|88/x5v12.red	4155,0	1	10	20567	7e1bce13ee435ba2
+tiny	tiny/yake_mk6.red|tiny/tablescan.red	515,0	1	10	253	756e11d374390969
+nano	nano/Enkoniryn_Temao.red|nano/lame2nd.red	31,0	1	10	234	01a71658b6f9eae0
+large	x/heimopt1-xoaf.red|x/lucky13.red	0,12982	0	10	349661	c35b3853727c7eba
+lp	lp/soloprocess.red|lp/eurostarit.red	0,7361	0	01	918	e7961618909da212
+multi	odd/withershins.red|odd/quiva.red|94/bayonet.red	0,3121,113	0	010	41404	cd0a6d763d758ae6
+94nop	94/sneakytweaky16.red|94/littleflea.red	4579,0	1	01	21855	8613c27c6d689f50
+88	88/imperor3.red|88/impurge.red	6643,0	1	10	45054	428d1a2f9f74500c
+tiny	tiny/tinypk.red|tiny/silklight.red	161,0	1	01	379	eeccb4338e22dbfb
+nano	nano/thereason.red|nano/Diffraction_Limit_S42.red	13,0	1	01	68	d9e06d597a7489a1
+large	x/oneshotbomber.red|x/scanalyzer3a.red	35647,0	1	01	259517	e2f89c0d6d05da29
+lp	lp/goldengate31.red|lp/reclon2.red	6522,0	1	01	1306	ba27a85c32e54c30
+multi	94/dandelion2.red|94/shrinkingpaper.red|94/thermiteII.red|94/grendel.red|94/xerox01ah.red|94/returnoftheboss.red	3418,2772,7636,0,2921,7306	3	010010	79998+	014f4e43f347c9c9
+94nop	94/pendulum4009.red|94/oneshotbomber.red	7896,0	1	01	2349	34530d146408a02e
+88	88/bodysnatch.red|88/quicksilver88.red	0,1251	0	01	25783	d18f89bf649599f5
+tiny	tiny/Desert_Rose.red|tiny/willow.red	476,0	1	11	8000	0167054eb579afc7
+nano	nano/plasmodiumvivax.red|nano/darkness.red	51,0	1	01	49	bb4f11cb042e97eb
+large	x/octopt1-xcac.red|x/szczur.red	18458,0	1	10	9474	bd9b064dd4c11bf4
+lp	lp/stonethd.red|lp/masterpiece.red	0,1151	0	11	80000	16bc390bf8cc5da5
+multi	94/kitchensink21.red|94/assassin12.red|94/ultra.red|odd/testsp.red|odd/spike.red|odd/quiva.red|94/slimetest1.red|94/multikulti.red|94/maya17.red|94/pendulum4009.red	1307,391,5705,4853,1572,1101,7760,2339,2188,0	9	0011001100	79998+	a404310066c3f750
+94nop	94/redpixel3.red|94/rave3.red	5144,0	1	10	30876	a490f6693dfebc24
+88	88/dwomp.red|88/blitzkrieg.red	6988,0	1	01	35830	6a42c4ba36757976
+tiny	tiny/hiah_reevolved.red|tiny/impx.red	0,70	0	01	1779	fcda9d94440f423c
+nano	nano/tonano6.red|nano/nanoclear.red	0,36	0	10	96	5cc51d76b988ee98
+large	x/glasswalker.red|x/hector2.red	0,49291	0	11	500000	61100dd997805b20
+lp	lp/eurostarit.red|lp/incisive.red	0,5976	0	01	3443	fda23f2934cd708d
+multi	94/demented40.red|94/dandelion2.red|94/impossible.red|odd/tootsie.red	2254,0,403,6028	1	0110	79999+	0046563522016684
+94nop	94/floursifter.red|94/cleaver75.red	6520,0	1	10	654	40149353e9908fab
+88	88/dwarfgun.red|88/hidenseek.red	0,1430	0	11	80000	9df8e959b661f74e
+tiny	tiny/colorofcore.red|tiny/entry2.red	52,0	1	10	2075	cd971785ec7820f0
+nano	nano/anotherevolver.red|nano/breakawaycarte.red	71,0	1	01	20	8023094688a6790a
+large	x/tie.red|x/nemesis.red	0,28741	0	01	132148	78a980c736dfce8c
+lp	lp/ringomatic.red|lp/temptest.red	0,3231	0	01	13556	7bb158a1b81e163b
+multi	odd/getevener.red|94/excalibur.red|94/littleflea.red	5618,0,200	1	100	59236	2931c71dc527d9e3
+94nop	94/impian.red|94/kryptonite.red	0,416	0	01	32950	b0db511b1052b9a7
+88	88/mythos88.red|88/snake3.red	1428,0	1	11	80000	b914e92357f6ff25
+tiny	tiny/dettol487.red|tiny/liquidfire.red	253,0	1	01	1475	8abe3813f53df272
+nano	nano/plasmodiumvivax.red|nano/bobv2.red	0,43	0	10	295	88142f74a3735d69
+large	x/glasswalker1.red|x/clockwork.red	21854,0	1	10	1765	18a1232ee99ada8f
+lp	lp/guardian.red|lp/qwill3.red	0,2062	0	10	44	4fcea3499b3eb20e
+multi	94/artofcorewar.red|94/impcraze.red|94/nsos1.red	0,817,5784	0	110	79999+	78c8213157c26d61
+94nop	94/provascan2.red|94/songblue.red	2948,0	1	11	80000	ec7a26c49c7ece32
+88	88/pig.red|88/snake3.red	5002,0	1	01	33782	45db14b054b71c4e
+tiny	tiny/hiah_reevolved.red|tiny/z50324.red	0,44	0	01	337	013cb4bcf65fff45
+nano	nano/nanomaster.red|nano/multipoint.red	0,29	0	01	105	8ab44b8d078111c2
+large	x/aoshiopt2-aiaj.red|x/dagger6.red	46184,0	1	10	13707	cd52e551a4fd9cb3
+lp	lp/help.red|lp/question.red	6180,0	1	10	21018	3a804357d3c79621
+multi	94/cannonfodder01.red|94/hazopt1-mqqj.red|odd/vampfail.red	7473,6094,0	2	010	27626	8d93bd268404f6d8
+94nop	94/drowning3.red|94/demented40.red	0,5374	0	10	24768	0c2113c1232ba421
+88	88/pinchers.red|88/zygote_hv.red	4486,0	1	01	26007	60f90fcac83a1d75
+tiny	tiny/borkked.red|tiny/evolver44850514x500.red	344,0	1	01	75	6b3d65f410287d82
+nano	nano/xx71_71.red|nano/discreetFoghorn.red	0,28	0	01	27	9f15610f633686a3
+large	x/big.red|x/bakersdozen.red	47785,0	1	11	500000	0154b80c14cc14a2
+lp	lp/stonethd.red|lp/bagoftricks.red	7203,0	1	11	80000	16bc390bf8cc5da5
+multi	odd/twokkiller.red|tiny/tinyulat.red|odd/icegate.red|94/swarm1.red|odd/withershins.red|odd/onceagain38.red	5154,0,2537,2219,4752,4949	1	110010	79999+	d806f4efb34a8b3c
+94nop	94/forjohn.red|94/torcht15.red	1030,0	1	10	3047	cfc62baf8143a09e
+88	88/capskey11.red|88/ttti.red	6059,0	1	10	40906	08e976aa10bbe480
+tiny	tiny/yake_mk1_b2.red|tiny/hiah_reevolved.red	527,0	1	10	3848	f4c34dac0885952a
+nano	nano/EVE67049.red|nano/muddyavalanche.red	0,56	0	10	318	1373bf5044441344
+large	x/illusioni55.red|x/sprnwipe-liab.red	0,37549	0	10	344459	49ed2b6a44688089
+lp	lp/ox2_5.red|lp/lazy.red	0,2576	0	10	19918	b769fce6db88bcae
+multi	94/carb2opt-abcw.red|94/queasy14.red|odd/spiral4000.red|94/dx42e.red|tiny/ulat2.red|94/deepgreen.red|94/sharkrage.red|94/pendulum4009.red	0,1662,7149,2354,273,1333,951,6791	0	11001000	79999+	f18c4ca735d14101
+94nop	94/retarius02.red|94/sptst4dp.red	0,4157	0	01	5669	91ba7764c090e1c1
+88	88/seed.red|88/dwarfbomb1.red	3738,0	1	10	7523	b4971fb31b82d12f
+tiny	tiny/dimachaerus.red|tiny/holograph.red	574,0	1	10	2173	e3c17af69946d888
+nano	nano/reveregim.red|nano/killswitch.red	0,7	0	11	800	441fdbcf8d89a870
+large	x/firemasterXv1.red|x/divopt1-wnag.red	0,52111	0	01	3067	a236515952661f4c
+lp	lp/the8kings.red|lp/double.red	832,0	1	10	9744	16cdf50627bcc0c6
+multi	tiny/ulat2.red|odd/scannerdarkly.red|94/tsunami01.red|odd/ulatII.red|94/primal.red|94/daisy.red|94/muldemon.red|94/demented40.red|odd/onceagain38.red|94/mimp2.red	7449,6107,651,0,7123,318,7643,1089,954,206	3	1001111111	79999+	0e8d8df5ba7cfb4a
+94nop	94/AmoebaEmission.red|94/dachunter.red	518,0	1	01	40452	d45564aa9949e2c1
+88	88/seed.red|88/tamper.red	0,5090	0	11	80000	00cd7a892845005b
+tiny	tiny/evolver105814574x500.red|tiny/potenza.red	0,155	0	10	2139	d1589a27c63c0034
+nano	nano/shutting.red|nano/Diffraction_Limit_S5.red	0,21	0	10	20	593bba0257143f5c
+large	x/vanity2x.red|x/eris-baac.red	0,21425	0	11	500000	3bdd29a77e179f82
+lp	lp/lazy.red|lp/incisive.red	7217,0	1	01	17480	2fcd1b1039b49135
+multi	odd/withershins.red|odd/shotdark.red|94/rain.red|94/mirage.red|odd/shotdark.red|94/inphanticisism.red	6855,0,2018,1217,3310,6214	1	000100	35707	f792a91908c0e31e
+94nop	94/bloodworm.red|94/maya20.red	4914,0	1	10	18478	160ffa794a1098eb
+88	88/alpha.red|88/nextstep88.red	0,3728	0	01	8000	3f1b44c96dcfd201
+tiny	tiny/bgde.red|tiny/infernalmachine.red	0,738	0	01	720	6a7420999bd6dac2
+nano	nano/dumbluck.red|nano/bombusle2.red	0,45	0	01	28	fe47cbfc812fde31
+large	x/azathothx.red|x/simplicityX.red	30370,0	1	10	252520	c933d3d06d4f51fc
+lp	lp/assault_on_mirage.red|lp/beyondthecore.red	0,2139	0	10	16738	4ff9a5c5333143eb
+multi	94/muldemon.red|odd/grasshopper.red|odd/ulatII.red	0,7456,6089	0	111	80000	4852b3a16b4a29f7
+94nop	94/acidrain2.red|94/primal.red	0,1639	0	10	7714	1f486e743c11123e
+88	88/dwarfgun.red|88/x5v12.red	0,6868	0	10	21841	8e6a981093f989e7
+tiny	tiny/z50324.red|tiny/z50324.red	0,617	0	10	107	4dfd3a4523f0ea7e
+nano	nano/clone.red|nano/chikichiki.red	15,0	1	10	55	03d5032f199d7532
+large	x/blitzopt1-gxaa.red|x/bigtime.red	0,1920	0	11	500000	e64b22b805f12f0a
+lp	lp/ninthprocess.red|lp/drgate2.red	4505,0	1	11	80000	4d45d7ad6d3e225e
+multi	odd/spike.red|94/rimmer.red|odd/icegate.red|94/heimopt-afwt.red	7744,5126,6728,0	3	1110	79999+	28bd6ebf8bf93148
+94nop	94/herald.red|94/inphanticisism.red	0,6269	0	10	32653	f22b58e77ba13246
+88	88/evilspirit2.red|88/stone88.red	0,1636	0	10	20503	7bcc11a9fa4d5786
+tiny	tiny/tinyluke.red|tiny/notasfast133c.red	162,0	1	01	855	979cd70f03119f93
+nano	nano/clostridiumbotulinum.red|nano/militarygradenano.red	70,0	1	01	79	afdfed2a94029d00
+large	x/baael-dsal.red|x/heimopt1-xoaf.red	42759,0	1	01	249554	d8092c93e9e62e4a
+lp	lp/spire.red|lp/ringomatic.red	1382,0	1	11	80000	21f983363b20e589
+multi	94/ikarus2.red|odd/rudewind2.red|94/2bornot2b.red|94/ash.red|94/impossible.red|odd/rudewind2.red|94/pclear.red|94/ultra.red|94/ultra.red	5776,0,7759,4216,6121,2896,6227,5029,6589	1	110011111	79999+	e18c754ac4136751
+94nop	94/carb2opt-abcw.red|94/tinyscan.red	0,5341	0	11	80000	ef002dc89638fbb6
+88	88/fatexpansion.red|88/impsamf.red	0,6188	0	11	80000	cce4be64fbb6f3cd
+tiny	tiny/pergament2.red|tiny/tinybishot.red	0,623	0	11	8000	1708edf0b6c51758
+nano	nano/EVE21969.red|nano/shutting.red	61,0	1	11	800	3b37235ef778a9a8
+large	x/drrecover.red|x/luna-dxag.red	27488,0	1	01	264317	6ad1950f0b16deb3
+lp	lp/soloprocess.red|lp/assault_on_mirage.red	6731,0	1	01	9944	62285dfd7463643f
+multi	94/mimp2.red|odd/spike.red|94/pensive03.red|odd/ulatII.red|odd/testsp.red|odd/gatling.red|94/grendel.red|94/goonie.red|odd/tootsie.red	6512,0,3297,1446,3886,7270,6254,6051,4041	1	101110111	79999+	31c558e2ee4e3dbe
+94nop	94/qdeath22.red|94/squeak.red	2442,0	1	01	37229	290aed10ba0da1d5
+88	88/nerxa19.red|88/nerxa19.red	0,2512	0	11	80000	b914e92357f6ff25
+tiny	tiny/lonegunman.red|tiny/testunitrtop.red	76,0	1	10	2584	db9748c5439faf0b
+nano	nano/vilifier.red|nano/C82F14BE.red	45,0	1	10	128	fc9f8eebcb8f4ceb
+large	x/dagger6.red|x/myspiral.red	0,20365	0	10	172274	871e882a68baf449
+lp	lp/revengesilk.red|lp/stonethd.red	4160,0	1	01	14345	8dbe196cbe1c4c15
+multi	94/devilish.red|94/harmony2.red|94/muldemon.red|odd/vampfail.red|94/ultra.red|94/otest2.red|94/phoenix.red|94/crow.red	1348,5110,5384,4501,1681,4879,6604,0	7	01111010	79999+	cf38efb4a40aa198
+94nop	94/tietest.red|94/perfecttime2.red	1839,0	1	11	80000	f5b05338fb8aac90
+88	88/dragonfly88.red|88/alpha.red	0,3097	0	10	20294	0c4da5a77445ccc7
+tiny	tiny/silklight.red|tiny/redrace92200a.red	0,363	0	11	8000	97859eb403b874f6
+nano	nano/lame2nd.red|nano/hexadecimalbunny.red	0,48	0	01	36	ec587f7f24ed6d38
+large	x/request55440.red|x/azathothx.red	25722,0	1	01	238549	499fd0017274b173
+lp	lp/eve15.red|lp/help.red	5030,0	1	10	9118	3eb6626621ecef8c
+multi	odd/ulatII.red|odd/onceagain38.red|odd/icegate.red	0,3131,6986	0	110	79999+	2f7774e14d4daae4
+94nop	94/lzma2.red|94/sptst4dp.red	0,5184	0	11	80000	2b01398b8f3bb7de
+88	88/andromeda.red|88/x5v14.red	7700,0	1	11	80000	bd523a2973322d25
+tiny	tiny/ak47t.red|tiny/willow.red	0,694	0	01	685	335f209199b28c5a
+nano	nano/C82F14BE.red|nano/lame2nd.red	0,6	0	10	289	37efc0ec17f8ecfd
+large	x/voidrunner.red|x/rock.red	2559,0	1	10	195978	1c2c42fdcdd828b0
+lp	lp/ringomatic.red|lp/revengesilk.red	6088,0	1	11	80000	93cdd34667e2c316
+multi	odd/spiral4000.red|94/largepaper.red|odd/spike.red|tiny/tinyulat.red|odd/rudewind2.red|94/foxphorus.red|94/mohini02.red|odd/shotdark.red|odd/scannerdarkly.red|94/blacken.red	0,4497,2467,5871,6648,170,7148,5523,1451,1622	0	0101101001	79999+	16bc390bf8cc5da5
+94nop	94/mohini02.red|94/imphunter.red	0,3347	0	10	32095	1b6aefff1b979b30
+88	88/lilshears.red|88/quicksilver88.red	7579,0	1	01	2134	2997f7dcb1e595d4
+tiny	tiny/WretchedTorch.red|tiny/hypergate.red	239,0	1	10	2276	dbcb5d3eece1629f
+nano	nano/xx71_71.red|nano/EVE67049.red	64,0	1	01	70	c12293295511261a
+large	x/riff.red|x/request55440.red	246,0	1	11	500000	b4919eb88d78f069
+lp	lp/whenever.red|lp/triad.red	0,3512	0	11	80000	d69eb08d19e0ff25
+multi	94/antidwarf0.red|94/limestone.red|94/swarm.red|94/rov.red|94/antiimpbullet3.red|x/tiberiusNQ.red|odd/withershins.red|odd/salamander.red|94/songblue.red	678,7185,5382,6339,1115,0,5704,2758,3675	5	000011001	79998+	aede0ef5d1615907
+94nop	94/humanizer.red|94/rain.red	0,5707	0	10	32160	3928ae9c49004951
+88	88/stone88.red|88/stormbringer.red	0,3206	0	01	3777	d260c3c6327f557a
+tiny	tiny/notasfast133c.red|tiny/testunit23545631_1.red	772,0	1	10	621	4607f35cf7ca1f13
+nano	nano/manvsmachine.red|nano/ritz.red	55,0	1	11	800	f3ae96939e9cd625
+large	x/fractal-chao.red|x/derision.red	0,30930	0	10	17163	f0f320637faa9c0f
+lp	lp/mimp.red|lp/lazy.red	3527,0	1	11	80000	efeff53671d88125
+multi	94/xfrog2.red|94/harmony2.red|94/bunker.red|odd/onceagain38.red|odd/salamander.red|94/antidwarf0.red|94/seveneleven11gi.red	2755,0,457,6110,250,3074,3629	1	0000011	79998+	de70630526678529
+94nop	94/dx42e.red|94/reddragon.red	0,4997	0	01	34	132c180d0d0ec146
+88	88/engine9.red|88/scanthecan.red	5680,0	1	01	23753	f27864070400eec5
+tiny	tiny/dirtydog.red|tiny/gatling_gun.red	0,177	0	10	1989	67a7d5d791d4dc6d
+nano	nano/032_42.red|nano/hymn.red	0,31	0	10	86	4cbb98f4b539ec93
+large	x/Carmilla_3X.red|x/modulustest.red	52230,0	1	10	264553	09691efa28f86c25
+lp	lp/tribbles.red|lp/soloprocess.red	0,4152	0	01	31594	0456f69151a85f00
+multi	odd/spiral4000.red|odd/scannerdarkly.red|odd/tootsie.red	7582,0,1887	1	001	18952	446d2fd70cf96ffd
+94nop	94/sigil.red|94/pensive03.red	2631,0	1	01	36062	786968fdd7175961
+88	88/twopir.red|88/fizzle.red	0,5049	0	10	2108	10ad3df5ea8d6b86
+tiny	tiny/bloodlust.red|tiny/tinyfreeze.red	675,0	1	11	8000	f6f9a8f3e69a0215
+nano	nano/032_42.red|nano/harlprojections.red	18,0	1	01	89	164cf88a13738b0a
+large	x/tie.red|x/octopt1-xcac.red	0,7253	0	11	500000	ae2ad6190c292a8b
+lp	lp/daubfusion.red|lp/twinflame.red	6238,0	1	01	20622	7a6538042ba5b0cb
+multi	tiny/tinyulat.red|94/muldemon.red|94/impossible.red|94/mayhemqlp.red|94/cracki.red|odd/onceagain38.red	1842,5818,817,0,7006,4259	3	011010	79998+	67f0bcf48c6ed064
+94nop	94/spider.red|94/spider.red	0,1537	0	11	80000	bceea9a208c4d341
+88	88/newscan.red|88/nextstep88.red	0,5814	0	01	294	78361ce87e9f8838
+tiny	tiny/resinoid.red|tiny/lonegunman.red	0,191	0	11	8000	e96dd27c2d81d448
+nano	nano/hatchling.red|nano/Diffraction_Limit_S42.red	43,0	1	01	44	fb724e310ae6bf4e
+large	x/reverseeng.red|x/denial.red	0,34799	0	11	500000	3d9b00f5b72bbcd3
+lp	lp/asfixia.red|lp/safeclear.red	3128,0	1	11	80000	ac3f48b3c2475d31
+multi	94/frantic.red|odd/scannerdarkly.red|odd/rudewind2.red|94/vampirex.red|94/loudthunder.red|94/myvamp37.red|odd/shotdark.red	232,5421,1238,2185,0,2316,6428	4	1100000	79998+	248909e71fd2312b
+94nop	94/yap2.red|94/sucker94.red	0,3714	0	11	80000	b42ba55473fec3bd
+88	88/x5v13.red|88/sleepless.red	0,4603	0	01	5309	b0f41b03210bd940
+tiny	tiny/redBorg_v10r7.red|tiny/redrace92200a.red	381,0	1	10	3703	9f664432dae99c20
+nano	nano/ritz.red|nano/n335.red	0,43	0	01	132	55023c19a0223784
+large	x/scopt3-yfaa.red|x/blitzopt1-gxaa.red	0,25775	0	10	402711	fa04a4ba8d4899a4
+lp	lp/lockdown.red|lp/redmarble.red	0,1914	0	10	11830	f6b75c41beda5792
+multi	odd/salamander.red|odd/spiral4000.red|odd/salamander.red|94/snowflake.red|94/neanderthaler.red|94/riseofthedragon.red	4037,2050,6123,0,7804,7439	3	111111	80000	f97c7cd7ba03ab59
+94nop	94/redemption.red|94/cloudburst.red	5310,0	1	11	80000	421bbc34e38f31dd
+88	88/dwarf4sa.red|88/mythos88.red	0,7116	0	01	25347	d2f2ede5160c3bba
+tiny	tiny/borkked.red|tiny/dettol487.red	0,638	0	01	75	9001a098f9e2e77a
+nano	nano/EVE67586.red|nano/manvsmachine.red	0,6	0	10	238	c6532e95e3ccb495
+large	x/ivscan6.red|x/spxopt2-waan.red	0,29918	0	01	392974	156814cb7514fa75
+lp	lp/daubfusion.red|lp/eviltwin.red	5800,0	1	01	19	cb73bbd1c5ebcff2
+multi	odd/scannerdarkly.red|94/maya17.red|odd/quiva.red|odd/diehard.red|94/myrmidon.red|odd/spiral4000.red	4105,4397,2667,5531,5034,0	5	100100	79998+	d8bd2807181675e6
+94nop	94/pendulum4009.red|94/q2alafranz.red	0,6698	0	11	80000	c1e8414798914cc5
+88	88/alpha.red|88/fastfood.red	7091,0	1	01	45028	28d7e70a9f4f9a66
+tiny	tiny/bgde.red|tiny/killerbees.red	138,0	1	11	8000	1191bebf213c96ee
+nano	nano/alcoholismmalt.red|nano/uniquegeometry.red	7,0	1	10	7	5866b061c666d0d6
+large	x/finalsnotime.red|x/rr103000_v1_17.red	24023,0	1	10	180546	1d2478badf2a99af
+lp	lp/triad.red|lp/inner_truth.red	2944,0	1	01	33480	0aa06ece80ac123d
+multi	x/tiberiusNQ.red|odd/onceagain38.red|odd/ulatII.red	5216,0,5579	1	111	80000	284f4480c9f9ceb2
+94nop	94/crystal03.red|94/silkwarrior13.red	2832,0	1	01	55184	d53c352936eeb373
+88	88/dwomp.red|88/seed.red	0,4382	0	01	32711	f2ff1e51f58d5caa
+tiny	tiny/lonegunman.red|tiny/testunit2345664784.red	0,461	0	10	2952	8894d6e23f982edb
+nano	nano/forgottenmoon.red|nano/n335.red	0,42	0	10	121	f8ededffe91fe277
+large	x/rrb101200_h1_8.red|x/evolvex.red	0,16966	0	11	500000	1e6c58d45340e84f
+lp	lp/help.red|lp/lukenvader.red	0,2543	0	10	12808	262661e830e6d4a7
+multi	odd/spike.red|94/enough.red|odd/spike.red|94/tworm14.red|odd/getevener.red|odd/vampfail.red|odd/scannerdarkly.red|tiny/ulat2.red|94/marchetun20.red|odd/grasshopper.red	1797,7040,1543,3687,0,2338,6451,7394,3545,2788	4	0000100001	79997+	29ed91f23623e001
+94nop	94/moonofchaos.red|94/implication.red	5736,0	1	11	80000	e39821fa274ec323
+88	88/fatexpansion.red|88/ttti.red	3963,0	1	11	80000	099abf286e089d70
+tiny	tiny/afterglowtiny.red|tiny/colorofcore.red	0,220	0	01	31	5b18258ad94b12c5
+nano	nano/bombusle2.red|nano/ritz.red	0,19	0	10	24	52ffebaf9de6fe81
+large	x/luna-eqac.red|x/eris-baac.red	0,20704	0	11	500000	41b617c923e11a06
+lp	lp/microdrive.red|lp/redeye.red	0,6066	0	01	974	47a2ef8b533deb03
+multi	94/impossible.red|94/tietest.red|odd/getevener.red|94/qutrum.red|94/torcht18.red|odd/grasshopper.red	393,4784,2040,6882,0,7039	4	111111	80000	ed418d450be121c3
+94nop	94/cascade.red|94/yikes.red	0,3579	0	11	80000	6dd34140a8f745e4
+88	88/stormbringer.red|88/crimson.red	0,6185	0	10	262	ff4df37b63c2eefb
+tiny	tiny/djinn326.red|tiny/testunit1.red	0,738	0	01	126	1a32d6dd068da287
+nano	nano/128_48.red|nano/killswitch.red	68,0	1	10	15	9a7467503d63e8b7
+large	x/tottiatwae.red|x/fractal-chao.red	37744,0	1	01	12660	20df06eac26797ef
+lp	lp/triad.red|lp/bipolar.red	0,5501	0	10	30183	8d783b4cdef476cc
+multi	94/qutrum.red|x/tiberiusNQ.red|94/ultra.red|odd/grasshopper.red|odd/shotdark.red|odd/spiral4000.red|94/rave.red|94/k309.red	556,2491,2265,0,6608,3259,2977,4160	3	11111101	79999+	ad7e3bfe946902af
+94nop	94/randomdwarf.red|94/direstra.red	0,2831	0	10	20561	0147307345be7a0f
+88	88/fizzle.red|88/scanthecan.red	0,6836	0	01	19866	42ccbc3e2c540628
+tiny	tiny/testunitrtop.red|tiny/infernalmachine.red	351,0	1	01	1014	97e90fc0f57a9a04
+nano	nano/n335.red|nano/booing16.red	0,36	0	11	800	fa7590e7451c2144
+large	x/nova-a1b.red|x/ivscan6.red	42989,0	1	01	119465	400e9b4cb5334486
+lp	lp/revengesilk.red|lp/foobar.red	1028,0	1	01	20329	d76f76df1ba133b6
+multi	odd/spiral4000.red|odd/rudewind2.red|94/ccpaper3t.red|94/buildingb.red|odd/testsp.red|x/tiberiusNQ.red|94/dx42e.red|odd/spiral4000.red|odd/scannerdarkly.red	3981,2478,3123,7028,0,7259,109,5961,5685	4	010001010	79998+	1cd9f0dc9235f5c2
+94nop	94/digitalis2.red|94/mohini01.red	0,7581	0	10	13566	d2e9a5b6198f62ef
+88	88/lilshears.red|88/dragonfly88.red	2565,0	1	01	19124	0409b956e2995f61
+tiny	tiny/evolver310x500.red|tiny/lame1st.red	351,0	1	11	8000	da08e9e2544e59e5
+nano	nano/turnover.red|nano/breakawaycarte.red	56,0	1	01	20	b4c637400e496d2d
+large	x/sunburst33.red|x/myvamp37.red	0,39426	0	01	942	07acf209646a330e
+lp	lp/stonethd.red|lp/eurostarit.red	3535,0	1	10	11853	b27ce049b88264f5
+multi	odd/getevener.red|94/vamp02b.red|odd/testsp.red|odd/rudewind2.red|94/machine.red|odd/quiva.red	7634,1580,199,5044,0,492	4	101111	79999+	de38a7436f3e856c
+94nop	94/headortail.red|94/xerox01ah.red	1647,0	1	01	46344	43789066566fbacf
+88	88/phage.red|88/zygote_hv.red	4711,0	1	01	20421	3cdcca08de21b81b
+tiny	tiny/tinyshot.red|tiny/potenza.red	0,49	0	01	239	d0ea11856d290100
+nano	nano/ghoulish.red|nano/impurity.red	0,64	0	10	26	e9944bcc6742c4f2
+large	x/nemesis.red|x/ivscan6.red	49483,0	1	11	500000	987cc0dcbf990c3f
+lp	lp/revengesilk.red|lp/bagoftricks.red	931,0	1	10	23283	4e78a0f0a6be8299
+multi	94/impossible.red|94/heartofgold11.red|94/assassin12.red	5499,0,3782	1	110	79999+	aa7fd552ec0f05e3
+ruleset:classic	tiny/hypergate.red|94/sptst4dp.red	5492,0	1	11	80000	7a1556bddd83a93a
+ruleset:classic	88/acme.red|88/pig.red	7561,0	1	11	80000	44d637c1511ee00e
+ruleset:classic	94/k309.red|88/roadhammer.red	0,7819	0	10	24824	45b380a92d561d65
+ruleset:classic	88/signalgun.red|odd/testopponent.red	0,7816	0	11	80000	c7a8bc8c00895274
+ruleset:classic	odd/brim45430.red|odd/mc2entry5.red	7562,0	1	10	13454	bddbcf2fd4d6a89d
+ruleset:classic	odd/triplegate.red|odd/imptwins.red	0,3170	0	11	80000	bd523a2973322d25
+ruleset:classic	tiny/evolver33820500.red|lp/goldengate31.red	4243,0	1	01	30321	de16c7eaf733ad88
+ruleset:classic	odd/noname.red|nano/fallenasleep.red	7396,0	1	01	4812	a0a3acef2d10b7e7
+ruleset:classic	x/memories07x.red|94/btopt-abye.red	0,197	0	10	23655	cc8af7b05a74fc02
+ruleset:classic	94/moonofchaos.red|icws/splat.red	0,6240	0	10	27253	728bb056c07c577c
+ruleset:classic	x/superclone22.red|94/marchetun20.red	400,0	1	10	12975	98a9f209654cf019
+ruleset:classic	94/perfecttime2.red|94/clairvoyance.red	0,7068	0	10	358	350ac4cba5cf4062
+ruleset:classic	88/mutagen21.red|lp/foobar.red	5465,0	1	11	80000	d9fa7890c71e1dd0
+ruleset:classic	nano/chikichiki.red|tiny/ulat2.red	1467,0	1	11	80000	944e884bf346c5b5
+ruleset:classic	88/fizzle.red|88/quicksilver88.red	0,4389	0	01	4655	38a8d6d842a78eca
+ruleset:classic	94/kryptonite.red|x/baadk-dpam.red	3554,0	1	11	80000	fb522cb0e704a010
+ruleset:classic	94/mothership.red|nano/EVE67685.red	0,5241	0	10	13839	9090da8c7eaf2681
+ruleset:classic	94/shrinkingpaper.red|odd/x1_47.red	0,4062	0	10	26440	1538f7aeedff785c
+ruleset:classic	nano/nanopowa.red|tiny/silklight.red	5072,0	1	01	59268	e652f6b5a35b0d0e
+ruleset:classic	odd/mc2entry7.red|94/selfjustice.red	5237,0	1	01	2538	5f1ef7ab161eb9b6
+ruleset:experimental	x/baadk-dpam.red|nano/n328.red	0,3102	0	11	80000	fa11533fbd1b9756
+ruleset:experimental	94/headortail.red|94/ofortuna5.red	0,189	0	10	3530	dff77926b233c391
+ruleset:experimental	tiny/tinyulat.red|94/sneakytweaky16.red	0,190	0	11	80000	352182ee81063620
+ruleset:experimental	odd/quiva.red|94/digitalis2.red	5305,0	1	01	41	16233c07666c7f28
+ruleset:experimental	nano/chikichiki.red|94/turrets.red	961,0	1	10	36635	a9e5ac71046c415c
+ruleset:experimental	94/seveneleven11gi.red|icws/mutagen.red	0,6877	0	11	80000	1a50ef1bdf24abca
+ruleset:experimental	94/largepaper.red|94/qdeath22.red	0,6721	0	11	80000	f9a8c09d5e347ced
+ruleset:experimental	94/omms.red|icws/dynamic.red	0,6266	0	10	3152	24962fadab1d32d8
+ruleset:experimental	88/pinchers.red|88/elf.red	4499,0	1	11	80000	7c1f123bf9fc6d6a
+ruleset:experimental	tiny/evolved.red|88/alpha.red	5430,0	1	01	2	810ddfd0902a56ac
+ruleset:experimental	icws/splat.red|tiny/tinystar01.red	0,6686	0	01	32277	8139b57194f179a6
+ruleset:experimental	88/andromeda.red|odd/geneticbeef.red	1585,0	1	10	34183	d70ad375839e9cc3
+ruleset:experimental	94/muldemon.red|88/ttti.red	0,1468	0	11	80000	23bf01ac987e171f
+ruleset:experimental	94/swarm6.red|tiny/hmmmm.red	3094,0	1	10	15254	825d0e5fc9b6d61d
+ruleset:experimental	icws/mft.red|94/humanizer.red	0,4208	0	01	4482	b407874c2e8ad917
+ruleset:experimental	odd/invasionfpmars.red|tiny/unit234656799_1.red	0,7012	0	11	80000	98d737565a0e54a5
+ruleset:experimental	odd/djnner.red|lp/spire.red	5380,0	1	10	250	ff2d47d5d23ad14c
+ruleset:experimental	94/jalp.red|odd/paraclear.red	2745,0	1	10	14414	b16ba27cdc227b04
+ruleset:experimental	88/homunculus.red|odd/mc4entry2.red	3089,0	1	11	80000	540a833cae33e331
+ruleset:experimental	88/impsamf.red|tiny/minime.red	0,2758	0	10	5754	908ac46abc0cde50
+ruleset:no-splitting	88/primeimp2.red|odd/brim45430.red	5747,0	1	01	1045	1b90ad14c05ec8ad
+ruleset:no-splitting	odd/sortidator.red|icws/chalk.red	0,1483	0	01	1966	b26ebcc9da8fa702
+ruleset:no-splitting	94/choped.red|88/primeimp2.red	0,3513	0	10	712	9b020c883f3b8e72
+ruleset:no-splitting	nano/dumbluck.red|nano/impurity.red	0,5971	0	11	80000	b0ceae7aadab31a5
+ruleset:no-splitting	odd/projecta2.red|88/dumdum.red	0,5458	0	11	80000	12cf60547e9e848d
+ruleset:no-splitting	icws/echo.red|odd/mrproper.red	0,3161	0	01	7220	4ceec7eabbc9058d
+ruleset:no-splitting	odd/randomevo2801_20.red|odd/burningskin.red	0,5965	0	10	12005	64ed209b3119bff9
+ruleset:no-splitting	odd/mrproper.red|icws/tamper.red	7627,0	1	10	518	28df160a45e7dee6
+ruleset:no-splitting	odd/mc4entry2.red|94/randomdwarf.red	294,0	1	01	416	28f07c2f5d2373ae
+ruleset:no-splitting	odd/mc2entry0.red|icws/hardrock.red	0,5885	0	01	12748	c4bba36f1f58adec
+ruleset:no-splitting	94/choped.red|odd/mc2entry0.red	2431,0	1	10	2134	16572bff47f93f8a
+ruleset:no-splitting	88/fizzle.red|odd/tieknotntw.red	0,3016	0	11	80000	d69eb08d19e0ff25
+ruleset:no-splitting	odd/madman.red|88/echo.red	0,7560	0	01	11191	820c8c328f66a576
+ruleset:no-splitting	odd/randomevo2801_20.red|odd/mc2entry9.red	4932,0	1	10	7998	210289cf5e99486c
+ruleset:no-splitting	odd/overwhelming.red|odd/rle_skybuck.red	0,2315	0	10	203	f38875ef24636684
+ruleset:no-splitting	icws/primeimp2.red|94/cleanhouse3.red	1718,0	1	11	80000	bd523a2973322d25
+ruleset:no-splitting	odd/rle_skybuck.red|tiny/lame1st.red	0,5388	0	01	203	b51516b3ae56803c
+ruleset:no-splitting	icws/fizzle.red|odd/spike.red	0,3825	0	10	1239	e7caac9d24e07f43
+ruleset:no-splitting	88/hardrock.red|94/cleanhouse3.red	0,5780	0	01	7242	9500a31427a432fd
+ruleset:no-splitting	88/hardrock.red|nano/uniquegeometry.red	0,2523	0	10	39	9f4525fe8b8e3e4a
+ruleset:tiny	tiny/wizard.red|nano/mismadelobotomy.red	200,0	1	10	2494	ae461b57989a0bf3
+ruleset:tiny	tiny/peridot.red|tiny/yake_mk2.red	0,529	0	01	1087	db7c3f20256e2128
+ruleset:tiny	tiny/dettol487.red|odd/flag.red	142,0	1	10	688	b267d79004a9db8e
+ruleset:tiny	tiny/little.red|icws/mft.red	0,709	0	11	8000	99766d8c55be7b25
+ruleset:tiny	nano/repli.red|icws/signalgun.red	0,719	0	01	417	3b539ad5e4aac897
+ruleset:tiny	88/sting2.red|tiny/Desert_Rose.red	757,0	1	11	8000	761a01c59339716d
+ruleset:tiny	icws/signalgun.red|icws/elf.red	0,431	0	11	8000	cd6e286b2b6b05bc
+ruleset:tiny	tiny/wizard.red|nano/upquark.red	674,0	1	11	8000	6932a3fef76d16f4
+ruleset:tiny	odd/mc2entry5.red|tiny/evolver310x500.red	710,0	1	01	1489	c1fafc5475816100
+ruleset:tiny	88/dumdum.red|tiny/redrace_h1_2_842.red	67,0	1	11	8000	6322440028ac4cf8
+ruleset:tiny	nano/spiderscrept.red|94/firemaster.red	0,613	0	01	2646	671f69bc10d5acec
+ruleset:tiny	odd/mc2entry7.red|odd/eisernunion.red	0,101	0	11	8000	7696da621dd9631b
+ruleset:tiny	tiny/potenza.red|x/oneshotbomber.red	543,0	1	01	5615	3dc36bddef8fee8d
+ruleset:tiny	nano/thereason.red|tiny/tinynosfinal.red	403,0	1	01	2294	4606f1df1181ea8d
+ruleset:tiny	tiny/nanosilk.red|nano/manvsmachine.red	250,0	1	11	8000	9fe8c52a2b2c75e9
+ruleset:tiny	nano/thereason.red|94/littleflea.red	0,509	0	01	1217	c25c00b568aa26b2
+ruleset:tiny	x/clockwork.red|odd/gatling.red	0,373	0	10	2364	0fc478cdfc1f67b7
+ruleset:tiny	odd/mc2entry1.red|94/johnsparis.red	702,0	1	01	87	d6c6e679fdd933fe
+ruleset:tiny	tiny/madpixel.red|tiny/scythe_m1_c20.red	143,0	1	11	8000	93a19d9e218464d4
+ruleset:tiny	94/rusty01.red|94/3clear06.red	119,0	1	01	4540	9cd0f8f1046a85fe
+ruleset:four-corners	odd/getevener.red|odd/twenty.red|nano/EVE14152.red|94/mutagen94.red	0,6788,3096,4040	0	1010	79999+	60e4411f95e225fa
+ruleset:four-corners	odd/mc2entry3.red|icws/hardrock.red|odd/icegate.red|94/rave3.red	5199,0,1540,3271	1	1000	17970	2d42870e84a95c8d
+ruleset:four-corners	88/repimp.red|94/harmony2.red|icws/parasite.red|94/ikarus2.red	3057,7417,0,4692	2	1001	79998+	43500f9295f0b0df
+ruleset:four-corners	nano/just.red|88/virus.red|94/seeker2.red|odd/gatling.red	0,2265,974,3003	0	0001	51592	2e69a58ef60cbb1d
+ruleset:four-corners	94/q2alafranz.red|nano/bombdodger.red|88/wuss.red|94/goonie.red	0,3684,197,4283	0	0001	34094	6320f894411cc56d
+ruleset:four-corners	94/maya20.red|odd/entry4445.red|nano/n328.red|94/primal.red	4990,7304,4339,0	3	1000	15182	e4a105aa6a281b0e
+ruleset:four-corners	nano/manvsmachine.red|odd/mc3entry8.red|nano/lame2nd.red|odd/insane.red	0,6703,6132,652	0	1010	79999+	2a298fc267f924ac
+ruleset:four-corners	odd/paraclear.red|88/elf.red|88/mutagen21.red|odd/pointerpatcher.red	7748,0,6922,5298	1	1110	79999+	f1928c6207afdf3e
+ruleset:four-corners	94/cmeasures4.red|odd/mrproper.red|94/tworm14.red|88/crazyimp.red	0,5330,6207,1595	0	1011	79999+	bd523a2973322d25
+ruleset:four-corners	odd/withershins.red|94/myvamp37.red|94/aminos.red|94/sharkrage.red	0,3771,1587,1072	0	1001	79998+	7816d2a6abeccd4f
+ruleset:four-corners	94/azurewrap-ruqv.red|94/redrace_x.red|94/test3.red|94/littleflea.red	0,7574,5325,2125	0	0111	79999+	c4f09c6aeec5df5e
+ruleset:four-corners	94/notvery2.red|94/nomoreinn.red|tiny/e21ca502-19d74cde-aae5d752.red|94/bunker.red	0,1283,2779,155	0	1000	45149	9d7d5661a1178e8f
+ruleset:four-corners	88/repimp.red|94/ash.red|88/crimson.red|94/cloudburst.red	747,2736,7272,0	3	0100	75211	4fea8726835f05b0
+ruleset:four-corners	odd/tieknotntw.red|94/blitzkrieg2.red|94/homemade.red|94/morevamp.red	0,2348,5523,6668	0	0001	43247	de8fba66f5926bb9
+ruleset:four-corners	94/unpitQ.red|odd/corrosion.red|94/daisy.red|odd/mrproper.red	1398,7387,3419,0	3	0010	51606	bccecf46a496c4df
+ruleset:four-corners	94/recon2.red|88/splat.red|88/newscan.red|tiny/entry2.red	7658,0,5806,3238	1	0111	79999+	7fc97d0c3788b9e1
+ruleset:four-corners	94/digitalis2.red|nano/EVE67586.red|88/sleepless.red|88/immobilizer.red	3533,782,0,4164	2	1000	33463	e63ebaa5d0feb98d
+ruleset:four-corners	88/silvertalon88.red|nano/impman.red|icws/echo.red|94/impclear.red	0,5559,4445,164	0	1111	80000	4a634ab400640f25
+ruleset:four-corners	88/evilspirit2.red|odd/derivator.red|odd/dat00.red|odd/shotdark.red	6335,0,5292,2254	1	1000	37025	d41fbdcdf0659092
+ruleset:four-corners	tiny/evolver105814574x500.red|nano/impman.red|94/c3.red|x/szczur.red	6789,5309,6048,0	3	1100	79999+	4a634ab400640f25
+ruleset:ten-lines	nano/EVE14152.red|odd/madman.red	0,1536	0	10	11191	720eef67b31b32f5
+ruleset:ten-lines	94/pickwickpapers.red|odd/Sirc17b.red	0,6583	0	10	9589	86099dccef7c1944
+ruleset:ten-lines	nano/nanoclear.red|odd/spike.red	7387,0	1	10	647	e07a11c992dc2866
+ruleset:ten-lines	odd/dwarfed.red|nano/n335.red	1233,0	1	01	2769	205a35a4ce4123b5
+ruleset:ten-lines	odd/mc4entry2.red|nano/targetpractice.red	3142,0	1	01	3224	7464618b5a4591a1
+ruleset:ten-lines	nano/thereason.red|94/choped.red	5995,0	1	01	1025	cfd2f8f380918fbb
+ruleset:ten-lines	odd/politicallycorrect.red|tiny/testunit23465675.red	0,1312	0	10	2419	bbbf940fd5d7842a
+ruleset:ten-lines	odd/mc2entry5.red|nano/EVE68407.red	2819,0	1	11	80000	35a92d323f25147c
+ruleset:ten-lines	nano/impclearer.red|odd/brim45430.red	0,2773	0	01	2608	956a37062e2e9b07
+ruleset:ten-lines	odd/mc2entry5.red|nano/impman.red	5039,0	1	11	80000	4a634ab400640f25
+ruleset:ten-lines	94/firemaster.red|icws/chalk.red	0,4655	0	10	24397	aba4d9dc6612ff41
+ruleset:ten-lines	icws/splat.red|88/mutagen.red	0,1463	0	01	13557	c08b9224d1b8f25e
+ruleset:ten-lines	94/pensive03.red|nano/hmmm.red	5449,0	1	10	29717	6fd5afbf3f2ae323
+ruleset:ten-lines	94/grendel.red|odd/mc4entry2.red	0,7414	0	11	80000	1fa959e0a382fd85
+ruleset:ten-lines	odd/qlp97b.red|nano/spiderscrept.red	0,5939	0	10	16255	0157e8c955e1e71d
+ruleset:ten-lines	nano/harlprojections.red|nano/mismadelobotomy.red	654,0	1	11	80000	7343adfdd5000ce4
+ruleset:ten-lines	nano/dwarfie.red|94/tiemypretties.red	5209,0	1	11	80000	ff9fe6c58b331193
+ruleset:ten-lines	odd/qlp97b.red|94/johnsparis.red	0,4627	0	10	18779	a8967153432f0cc9
+ruleset:ten-lines	nano/chikichiki.red|tiny/nanosilk.red	3960,0	1	11	80000	68a7e4c8e4443229
+ruleset:ten-lines	x/oneshotbomber.red|88/fizzle.red	0,3484	0	11	80000	55fe9be4776bcbda
+ruleset:short-fuse	88/evilspirit2.red|94/buildingb.red	0,1647	0	11	8000	970e291a8da981a0
+ruleset:short-fuse	odd/tieknotntw.red|88/coronadis.red	0,7740	0	01	2440	8a867dc174bad2b3
+ruleset:short-fuse	88/nemesis.red|94/lzma2.red	0,4528	0	01	13	3eeede1b6eeba5b8
+ruleset:short-fuse	94/jezebel2.red|94/ash.red	1065,0	1	11	8000	7224ba5ad70c6907
+ruleset:short-fuse	x/hotreplicator.red|odd/djnner.red	0,4077	0	11	8000	eb146e01a743ea59
+ruleset:short-fuse	94/carb2opt-abcw.red|94/torcht18.red	234,0	1	11	8000	4c29ff76a350630a
+ruleset:short-fuse	tiny/evolver44850514x500.red|odd/mine03.red	5027,0	1	11	8000	dc9b9f2cd5e84076
+ruleset:short-fuse	94/superclone22.red|nano/mastergate.red	0,2541	0	11	8000	74a19ccfe3271a6f
+ruleset:short-fuse	94/pulp.red|88/mutagen21.red	0,3564	0	11	8000	66c011c4f00baced
+ruleset:short-fuse	94/queasy14.red|94/quincy.red	0,1441	0	11	8000	ff2d4cebe58e3589
+ruleset:short-fuse	tiny/lame2nd.red|nano/repli.red	768,0	1	10	431	5754bb4cd909cbf6
+ruleset:short-fuse	nano/just.red|94/acidrain2.red	0,6195	0	01	1720	3fec7faeff71eb2f
+ruleset:short-fuse	odd/testsp.red|icws/dynamic.red	0,1342	0	11	8000	88aaecb5d7aaf649
+ruleset:short-fuse	88/zygote_hv.red|88/pinchers.red	3559,0	1	11	8000	69c8f7020ca7e1b8
+ruleset:short-fuse	94/firemaster13.red|tiny/evolved.red	0,7289	0	10	2	06def6aab83ef916
+ruleset:short-fuse	tiny/colorofcore.red|94/muldemon.red	0,906	0	11	8000	9e37694663dd1032
+ruleset:short-fuse	tiny/tinystar01.red|94/burningwater.red	2101,0	1	11	8000	dd8bf2fb764f9b1c
+ruleset:short-fuse	94/omms.red|94/johnsparis.red	501,0	1	11	8000	c399d6794d91a1b5
+ruleset:short-fuse	94/survivor.red|94/pendulum4009.red	3435,0	1	11	8000	b0d27931e1fa0084
+ruleset:short-fuse	94/mutagen94.red|88/Monolith.red	5706,0	1	01	6478	7fce925748551056
+ruleset:no-sums	tiny/safeclear.red|nano/manvsmachine.red	0,4229	0	10	12228	a9c6fdb537d40fc2
+ruleset:no-sums	94/deepgreen.red|tiny/colorofcore.red	5465,0	1	11	80000	c01cb0448f37c5cf
+ruleset:no-sums	lp/cantthink.red|94/silkwarrior13.red	0,4692	0	11	80000	81d43f7f6aa616c7
+ruleset:no-sums	odd/psort.red|94/phoenix.red	0,3892	0	01	5101	e446817dbe5b52a5
+ruleset:no-sums	odd/mc2entry2.red|94/voyagerbullet1.red	0,380	0	01	12183	aa49bafdebd9cdda
+ruleset:no-sums	88/elf.red|lp/lppaper4.red	0,5902	0	11	80000	c7c4e822f3a28d66
+ruleset:no-sums	94/tworm14.red|88/elf.red	0,562	0	11	80000	6674284c1d68584c
+ruleset:no-sums	tiny/lame2nd.red|94/sin.red	4465,0	1	11	80000	f1384ea4624c8885
+ruleset:no-sums	icws/signalgun.red|odd/ultragate.red	5222,0	1	11	80000	fa22b80f8353844d
+ruleset:no-sums	88/dynamic.red|94/impian.red	4126,0	1	11	80000	120cd903a01172d9
+ruleset:no-sums	lp/cantthink.red|94/scratcher.red	0,444	0	11	80000	af11dc002ebf92e1
+ruleset:no-sums	94/turrets.red|odd/politicallycorrect.red	0,5830	0	11	80000	d7f2865c30175240
+ruleset:no-sums	icws/splat.red|odd/hermetic.red	0,5932	0	01	16832	4025710d3d713b2d
+ruleset:no-sums	odd/sacremona.red|nano/ritz.red	0,1667	0	01	5780	ff2c39ee34def0cf
+ruleset:no-sums	odd/mc2entry0.red|nano/dumbluck.red	0,1282	0	01	3837	c6ac8b855d298c98
+ruleset:no-sums	odd/sonofdwayne.red|odd/triwar2.red	6554,0	1	01	22988	2c35e8b117dbf815
+ruleset:no-sums	odd/mc1entry2.red|odd/ultragate.red	0,2088	0	01	2090	a28d7d3defa232e5
+ruleset:no-sums	odd/burningskin.red|94/tworm14.red	1909,0	1	01	319	fae7efff418b530e
+ruleset:no-sums	88/sleepless.red|tiny/djinn326.red	7635,0	1	01	11253	287fddc42c191997
+ruleset:no-sums	odd/dat00.red|tiny/fizwall.red	0,6790	0	01	1	5a9b6da10888264e
+ruleset:wide-open	88/x5v13.red|icws/bodysnatch.red	11472,0	1	10	30478	8e86c86b37a2d0a6
+ruleset:wide-open	icws/mutagen.red|94/ladyimperactive.red	21744,0	1	01	94795	a142ec24de6ae96b
+ruleset:wide-open	88/pinchers.red|tiny/ulat2.red	5977,0	1	11	240000	1acaf2cce84bad50
+ruleset:wide-open	nano/ritz.red|94/fungus.red	0,5154	0	01	25668	31057df3406dfe09
+ruleset:wide-open	tiny/tinypk.red|odd/flag.red	0,22366	0	10	24001	6d941b5d3877b75e
+ruleset:wide-open	tiny/evomover.red|88/capskey11.red	10336,0	1	01	124519	133d47e8db4b86fe
+ruleset:wide-open	94/ripped01.red|lp/the8kings.red	0,9420	0	01	52087	411ad9d50deae430
+ruleset:wide-open	nano/impman.red|nano/qopt-819271332.red	11679,0	1	11	240000	b3ecfb47e687e725
+ruleset:wide-open	94/otest2.red|94/headortail.red	11301,0	1	01	16483	e41a54e991815e68
+ruleset:wide-open	odd/Sirc17b.red|nano/repli.red	23049,0	1	11	240000	4027fe68e92a65a5
+ruleset:wide-open	88/snake3.red|odd/twokkiller.red	0,13400	0	10	47373	3ec944b499a2aac9
+ruleset:wide-open	94/bunker.red|88/sleepless.red	2644,0	1	01	21324	63f1872da3ceb1e3
+ruleset:wide-open	lp/masterpiece.red|odd/geneticbeef.red	0,20888	0	10	12981	8935ed7430997aa8
+ruleset:wide-open	odd/mrproper.red|94/turrets.red	715,0	1	10	34898	46452ef93c4138c5
+ruleset:wide-open	94/frantic.red|94/revengepaper.red	1596,0	1	01	13	bc09cb513c700be4
+ruleset:wide-open	88/eru.red|tiny/evomover.red	7782,0	1	11	240000	ae4a212f3589c47d
+ruleset:wide-open	odd/derivator.red|tiny/evolver616361500.red	16485,0	1	10	2	62a310fe4dff31c0
+ruleset:wide-open	odd/mc3entry8.red|nano/wrathseas.red	14773,0	1	01	27689	f39eff35ee056131
+ruleset:wide-open	94/dwarfbomb1a.red|x/binarypaper.red	14545,0	1	01	172075	f1180e3ac9a1c2c7
+ruleset:wide-open	nano/chikichiki.red|odd/mrproper.red	238,0	1	01	597	9944308de95fef8b
+ruleset:eight-hands	odd/diehard.red|94/enough.red	0,1678	0	10	161	24d7c0c3851a765c
+ruleset:eight-hands	94/nomoreinn.red|88/blitzkrieg.red	0,5621	0	10	17	b5f521ee74f2e37c
+ruleset:eight-hands	x/baadk-dpam.red|94/silkysmooth.red	7360,0	1	11	80000	377dc3d73ee20b42
+ruleset:eight-hands	odd/djnner.red|94/morbid4.red	4894,0	1	01	22268	5e09f4831fad9e6e
+ruleset:eight-hands	94/redpixel3.red|88/homunculus.red	4165,0	1	10	24609	0c19d2f6920a5c3d
+ruleset:eight-hands	tiny/wingshott.red|88/evilspirit2.red	3579,0	1	10	93	165f68a3bae75fb7
+ruleset:eight-hands	94/wanna.red|nano/shutting.red	0,918	0	10	19243	275cc1401116b27b
+ruleset:eight-hands	94/primal.red|x/oneshotbomber.red	4034,0	1	10	261	bd851fea96c2d5d8
+ruleset:eight-hands	94/lore2.red|nano/ritz.red	2071,0	1	11	80000	d1246213b0234ad3
+ruleset:eight-hands	odd/brim45430.red|94/puddleglum.red	7605,0	1	11	80000	f476fff72c909cef
+ruleset:eight-hands	odd/geneticbeef.red|icws/tamper.red	655,0	1	01	434	fb2547675b19b1c7
+ruleset:eight-hands	odd/mc2entry7.red|94/k309.red	1265,0	1	01	11004	f1fb2cf524aafaca
+ruleset:eight-hands	icws/wuss.red|94/borgir.red	0,2991	0	10	4041	e360fd694fcb0bbc
+ruleset:eight-hands	94/retarius02.red|94/wrapduo-xkyv.red	3505,0	1	01	2470	5613ba393771b292
+ruleset:eight-hands	94/deathwalker.red|94/swarm6.red	835,0	1	10	35212	dfda318e4b2de346
+ruleset:eight-hands	94/dandelion2.red|88/x5v14.red	0,3393	0	10	36927	67e24fc14ad0f6be
+ruleset:eight-hands	88/dwarfbooter.red|tiny/testunit2345664784.red	4483,0	1	01	1873	9edb4a31a61534cc
+ruleset:eight-hands	94/torcht15.red|icws/wuss.red	7613,0	1	11	80000	348c337cb78d0753
+ruleset:eight-hands	94/qspaper.red|88/splat.red	0,4963	0	01	460	51a4756b719808e4
+ruleset:eight-hands	94/test3.red|odd/halfadder.red	6509,0	1	01	3937	508372377c8f512f
+ruleset:nano	88/tamper.red|nano/evilgnomes.red	26,0	1	01	34	8a8295ac9c48de89
+ruleset:nano	nano/breakawaycarte.red|tiny/hmmmm.red	0,28	0	10	171	23222c461355e346
+ruleset:nano	nano/littlescare.red|88/homunculus.red	57,0	1	10	195	0bef7e4c261323d2
+ruleset:nano	icws/wuss.red|nano/ritz.red	0,74	0	01	405	a71c5dd865bb7929
+ruleset:nano	nano/hmmm.red|nano/furry.red	0,34	0	11	800	c4c9afc5dd844cb0
+ruleset:nano	nano/mismadelobotomy.red|tiny/hypergate.red	0,60	0	11	800	213f9f9a58ffe7f4
+ruleset:nano	nano/bombusterrestris.red|nano/impman.red	70,0	1	10	11	07c9b8fdc4079fa1
+ruleset:nano	nano/bombushuntii.red|nano/qopt-819271332.red	22,0	1	10	55	b253c89aff8530dc
+ruleset:nano	icws/dynamic.red|nano/repli.red	46,0	1	10	41	2548842c01a7192d
+ruleset:nano	nano/bombushuntii.red|nano/muddyavalanche.red	24,0	1	10	66	3d3742a191ec5595
+ruleset:nano	nano/nanoclear.red|nano/Arbucres_Poltariki.red	0,39	0	01	140	481949bd1d4c8f40
+ruleset:nano	nano/mismadelobotomy.red|nano/just.red	16,0	1	01	5	85ed27ce11e99013
+ruleset:nano	nano/hmmm.red|nano/ritualsword.red	0,35	0	01	23	31a8ef181dbac400
+ruleset:nano	tiny/notasfast133c.red|nano/bombusmesomelas.red	63,0	1	01	29	0a23d977fe325a62
+ruleset:nano	88/splat.red|odd/mc2entry1.red	0,9	0	11	800	8b4ff414dfdc22f5
+ruleset:nano	nano/muddyavalanche.red|nano/rubble.red	0,45	0	01	14	3b4bcd50f286eb1e
+ruleset:nano	icws/tamper.red|nano/impman.red	7,0	1	11	800	ceb38dcdebc740f8
+ruleset:nano	nano/n328.red|icws/elf.red	0,71	0	01	90	ef8023567bd2826e
+ruleset:nano	icws/bodysnatch.red|nano/mastergate.red	0,70	0	11	800	549b8c2cdb35e187
+ruleset:nano	nano/evilgnomes.red|nano/Enkoniryn_Temao.red	21,0	1	10	66	d840b8dd886a4a12
+ruleset:no-moving	odd/ultragate.red|88/dynamic.red	0,7389	0	11	80000	eff87d14d7ab265b
+ruleset:no-moving	88/tamper.red|88/gate.red	0,1869	0	11	80000	68f8cecb1723fe85
+ruleset:no-moving	nano/mastergate.red|odd/sonofdwayne.red	3390,0	1	10	3472	bf64d0ad37952dab
+ruleset:no-moving	icws/wuss.red|88/signalgun.red	2480,0	1	11	80000	b783a6c85123f631
+ruleset:no-moving	odd/triplegate.red|88/homunculus.red	6717,0	1	11	80000	170415e4786e2608
+ruleset:no-moving	odd/mc2entry7.red|nano/mastergate.red	1235,0	1	01	14935	d3ab31e3299445a3
+ruleset:no-moving	odd/burningskin.red|odd/mc2entry7.red	0,5114	0	10	10874	9beff19b8a9576ff
+ruleset:no-moving	88/elf.red|odd/djnner.red	6006,0	1	01	10416	691c3ec18b86a6cb
+ruleset:no-moving	odd/ultragate.red|nano/mastergate.red	3488,0	1	11	80000	745415aefbb66041
+ruleset:no-moving	88/elf.red|88/dynamic.red	0,7277	0	11	80000	396fdd2082a789cf
+ruleset:no-moving	icws/elf.red|icws/signalgun.red	6720,0	1	11	80000	15d40a4d6cddcde0
+ruleset:no-moving	odd/mc2entry9.red|odd/ultragate.red	1744,0	1	11	80000	7bad41f70c9ea2a9
+ruleset:no-moving	odd/addershot.red|88/dynamic.red	0,6342	0	10	9512	96e0f94103103e9f
+ruleset:no-moving	odd/sonofdwayne.red|odd/wanderer.red	5528,0	1	01	4301	a01517a646dc995e
+ruleset:no-moving	88/homunculus.red|nano/mastergate.red	0,7227	0	01	7355	b4516288b4507eb7
+ruleset:no-moving	tiny/lame2nd.red|icws/wuss.red	0,712	0	10	8065	24afa55f50f5fe0d
+ruleset:no-moving	odd/loser1.red|icws/signalgun.red	1553,0	1	01	1	763cbdc47ab9f8dd
+ruleset:no-moving	88/coocoo.red|odd/mc2entry6.red	4731,0	1	11	80000	37bbe4eedaa13d82
+ruleset:no-moving	odd/addershot.red|odd/pointerpatcher.red	1631,0	1	10	23388	3234286d46a5a54a
+ruleset:no-moving	88/tamper.red|88/coocoo.red	0,4368	0	11	80000	cbdb07ca4dc1133a
+ruleset:ten-in-a-room	94/sin.red|x/btopt1-kfan.red|94/jezebel2.red|88/scanthecan.red|88/sucker3.red|94/salusa_secundus.red|88/andromeda.red|nano/redcarpet.red|94/randomdwarf.red|x/myspiral.red	0,5298,5449,5648,7785,7406,7269,1523,6269,2959	0	0001000000	45568	0e232efb14d311c9
+ruleset:ten-in-a-room	94/c3.red|88/dwarfgun.red|nano/xx71_71.red|nano/yacing.red|tiny/lame1st.red|88/virus.red|odd/flag.red|94/unpit.red|94/cleanhouse3.red|88/fizzle.red	6169,5341,3469,2854,1987,5728,817,6858,1012,0	9	1110011000	79999+	ab7463692d39f2b2
+ruleset:ten-in-a-room	94/phoenix.red|94/sigil.red|odd/mc4entry2.red|odd/burningskin.red|88/x5v13.red|tiny/unit234656799_1.red|88/middle.red|88/signalgun.red|odd/tootsie.red|odd/diehard.red	3064,2596,1295,2309,3938,3293,1639,6330,0,7408	8	1100100111	79999+	927938094b502efd
+ruleset:ten-in-a-room	nano/EVE14152.red|94/assassin12.red|odd/eisernunion.red|88/phage.red|lp/eurostarit.red|94/ep802.red|94/cascade.red|88/dwomp.red|94/otest2.red|94/selfjustice.red	0,5311,812,3965,6600,2036,3516,4650,6432,1500	0	0000111000	79998+	997e62b403dc3323
+ruleset:ten-in-a-room	lp/masterpiece.red|odd/mc3entry8.red|94/sigil.red|lp/startlping.red|94/theremay.red|94/inphanticisism.red|88/capskey11.red|88/alpha.red|94/machine.red|94/impclear.red	6605,830,1246,7374,5133,2191,7729,6742,3238,0	9	0001000000	32521	4f704f55038d3633
+ruleset:ten-in-a-room	odd/ultragate.red|88/engine9.red|nano/rubble.red|94/marchetun20.red|x/aoshiopt-ftak.red|tiny/stunme02.red|94/mscan2.red|94/slimetest1.red|88/repimp.red|tiny/wingshott.red	2329,1791,6350,4236,3283,426,5717,3805,2609,0	9	0000000001	56813	0674afb4b8a4e892
+ruleset:ten-in-a-room	odd/randomevo2801_20.red|88/sting2.red|lp/foobar.red|94/queasy14.red|88/splat.red|odd/wanderer.red|94/antidwarf0.red|odd/mc2entry7.red|nano/EVE67685.red|88/roadrunner.red	3793,598,6885,5295,1668,0,5180,7876,5766,7494	5	1001110010	79999+	7e22e328d55e8221
+ruleset:ten-in-a-room	nano/C82F14BE.red|94/herald.red|94/redemption.red|x/btopt1-kfan.red|icws/echo.red|88/sphinx29.red|94/kenopt3-twra.red|94/sinustree.red|odd/paraclear.red|odd/round4_B.red	5990,812,5876,5496,2792,7208,1148,2128,0,7685	8	0001110111	79999+	7d23ad19aaa1c1be
+ruleset:ten-in-a-room	odd/salamander.red|94/stunme.red|94/inphanticisism.red|94/cracki.red|94/velvetglove.red|88/stone88.red|88/engine9.red|icws/hardrock.red|tiny/notasfast133c.red|odd/notmine.red	825,3714,0,194,1724,7346,1178,587,1077,7744	2	0100100000	79997+	082f932fe559492d
+ruleset:ten-in-a-room	94/theremay.red|94/yikes.red|94/aminos.red|94/kitchensink21.red|94/perfecttime2.red|94/selfjustice.red|lp/foobar.red|odd/spike.red|94/sin.red|88/myherempaper.red	3757,5450,4800,3914,3204,5112,0,6171,2930,893	6	0110110011	79999+	1a2bcf2b886b6e17
+ruleset:ten-in-a-room	88/pinchers.red|x/stolen-68-37.red|88/phage.red|tiny/musket.red|icws/chalk.red|94/killimps.red|88/silvertalon88.red|94/demolitionman.red|94/ladyimperactive.red|odd/rudewind2.red	1804,7029,6121,7732,3156,352,0,5861,5533,4848	6	1110010011	79999+	68e4c5f0d20d7a68
+ruleset:ten-in-a-room	88/echo.red|x/hotreplicator.red|88/nextstep88.red|nano/i_m_p.red|94/vamp02b.red|odd/sonofdwayne.red|94/rov.red|94/swarm.red|94/muldemon.red|94/ofortuna5.red	5337,4347,679,4006,6005,7858,4685,1455,0,2506	8	0101010110	79999+	938d21665b622c6d
+ruleset:ten-in-a-room	odd/cyberbunny.red|88/hardrock.red|94/mutato.red|94/retarius02.red|tiny/unit_3467.red|94/saint.red|88/engine9.red|94/heimopt-afwt.red|88/x5v14.red|94/everyclear02.red	3802,3352,573,6627,4178,1658,2687,0,3225,7646	7	1000111011	79999+	bd523a2973322d25
+ruleset:ten-in-a-room	88/mythos88.red|icws/hardrock.red|94/muldemon.red|94/pclear.red|94/impclear.red|94/blacken.red|88/tamper.red|x/carb2op2-hlag.red|94/mirage.red|94/kenopt3-twra.red	0,7076,7307,4502,7869,4611,4100,3145,4286,6014	0	0111100100	79999+	993864db40641153
+ruleset:ten-in-a-room	88/signalgun.red|94/qutrum.red|icws/elf.red|lp/cantthink.red|nano/thereason.red|odd/mc2entry9.red|tiny/bgde.red|odd/burningskin.red|x/dclopt-xsac.red|lp/inferno12.red	5848,6232,6353,0,1371,7346,3939,6495,4420,4634	3	0001000001	79997+	d194214dae8a302f
+ruleset:ten-in-a-room	88/dwomp.red|x/myvamp37.red|94/homemade.red|94/heimopt-afwt.red|94/frenzy6.red|94/orpheus20.red|odd/mc4entry2.red|nano/alittlesome.red|94/antidwarf0.red|88/stone88.red	7265,4062,0,6638,4765,3224,3596,4661,620,5701	2	0111100101	79999+	5ad58812499356e0
+ruleset:ten-in-a-room	88/nextstep88.red|odd/twokkiller.red|nano/targetpractice.red|94/tworm14.red|88/nemesis.red|94/k309.red|94/moonofchaos.red|88/dynamic.red|nano/hmmm.red|94/rave41.red	1536,5297,6670,7098,0,1858,2151,3094,3741,6318	4	0010000000	78638	03fc305077e51839
+ruleset:ten-in-a-room	94/q2alafranz.red|88/nerxa19.red|tiny/tinypk.red|odd/salamander.red|lp/question.red|nano/yacing.red|94/rain.red|94/cleaver75.red|94/cascade.red|nano/rubble.red	709,2502,6464,0,2318,5680,2769,6138,6362,3550	3	1101101111	79999+	3257c2bf6e42842d
+ruleset:ten-in-a-room	88/crazyimp.red|94/reddragon.red|x/blitzopt1-gxaa.red|94/vamp02b.red|odd/djnner.red|odd/sacremona.red|x/superclone22.red|94/anything.red|tiny/tinystar01.red|94/spider.red	4502,0,7843,5804,6292,795,2365,6617,2494,1319	1	1100101010	79999+	886b8e813fbee629
+ruleset:ten-in-a-room	94/moonofchaos.red|tiny/unit234656799_1.red|tiny/nanosilk.red|odd/round4_B.red|x/myvamp37.red|odd/x1_47.red|lp/foobar.red|94/scratcher.red|88/hidenseek.red|94/perfecttime2.red	3993,555,4786,148,3171,6168,2252,7574,4685,0	9	1010000010	79998+	7361ed9c5b257907
+ruleset:no-jumping	odd/corrosion.red|94/greatbattleship1.red	2082,0	1	11	80000	cc26e766085c6725
+ruleset:no-jumping	odd/splittingd.red|x/hotreplicator.red	0,5766	0	01	3435	3215b405aa6995c4
+ruleset:no-jumping	nano/rubble.red|tiny/fizwall.red	0,4966	0	11	80000	c7d1d68caebcb5d5
+ruleset:no-jumping	nano/rubble.red|odd/hermetic.red	4701,0	1	11	80000	b478ec82846452b1
+ruleset:no-jumping	88/pig.red|lp/safeclear.red	4482,0	1	10	4225	34671667815a6210
+ruleset:no-jumping	tiny/testunitrtop.red|odd/insane.red	0,5092	0	10	9565	e6abe6dc569c5aca
+ruleset:no-jumping	odd/tough.red|odd/getevener.red	0,1325	0	11	80000	920787ec17b6e912
+ruleset:no-jumping	tiny/safeclear.red|odd/splittingd.red	0,3873	0	11	80000	4deadc6c6accbde8
+ruleset:no-jumping	nano/impurity.red|odd/whattohell.red	0,6737	0	11	80000	b0ceae7aadab31a5
+ruleset:no-jumping	lp/cantthink.red|odd/tough.red	1156,0	1	11	80000	432eab40b14f87ba
+ruleset:no-jumping	94/blackheart.red|odd/triwar2.red	2941,0	1	11	80000	32ac51bd4e8f83ae
+ruleset:no-jumping	x/blitzopt1-gxaa.red|odd/annoyinglb.red	1606,0	1	10	1	ee2ae3850810203e
+ruleset:no-jumping	odd/politicallycorrect.red|tiny/evolver310x500.red	0,4946	0	10	25316	488750fa63ef2bde
+ruleset:no-jumping	nano/thereason.red|odd/ultragate.red	0,934	0	01	1207	37ff0ad38ea777aa
+ruleset:no-jumping	94/muldemon.red|odd/corrosion.red	3347,0	1	11	80000	e6c2bbb9401da965
+ruleset:no-jumping	odd/testopponent.red|tiny/fizwall.red	799,0	1	11	80000	560761c1a86b955b
+ruleset:no-jumping	nano/impurity.red|odd/whattohell.red	0,283	0	11	80000	b0ceae7aadab31a5
+ruleset:no-jumping	94/blackheart.red|94/mothership.red	6843,0	1	11	80000	d414a7c4204e1d4e
+ruleset:no-jumping	94/phoenix.red|odd/loser1.red	6460,0	1	10	1	f31fb5434c8b9204
+ruleset:no-jumping	tiny/safeclear.red|tiny/evolver310x500.red	3697,0	1	10	6066	d30c389228346106
+ruleset:odd-room	odd/burningskin.red|odd/mc4entry2.red	0,4801	0	10	3114	4fee1beb79cdd6c2
+ruleset:odd-room	94/pensive03.red|nano/EVE67685.red	4988,0	1	11	80000	27d5483b84fbf322
+ruleset:odd-room	x/btopt1-kfan.red|88/dwomp.red	0,2757	0	10	4574	fd15111fe14f41dd
+ruleset:odd-room	94/tsunami01.red|94/maya20.red	0,345	0	10	39771	13f8a30f347d4bd9
+ruleset:odd-room	94/lousyclear.red|tiny/evolver310x500.red	0,6958	0	11	80000	26f2daefdc7fd9dd
+ruleset:odd-room	lp/lp88vamp.red|odd/politicallycorrect.red	0,222	0	01	15578	5fcb290d70cf125a
+ruleset:odd-room	odd/djnner.red|94/muldemon.red	0,6424	0	11	80000	e0f024c5eac117ca
+ruleset:odd-room	x/binarypaper.red|lp/the8kings.red	0,5060	0	10	17805	6eb3da3c1804f7d6
+ruleset:odd-room	94/mascafe.red|94/unheardof.red	1087,0	1	11	80000	cf85b50aea00a7e6
+ruleset:odd-room	88/roadhammer.red|nano/spiderscrept.red	3323,0	1	10	3468	cfc46b126e8b7722
+ruleset:odd-room	94/antihead.red|88/myherempaper.red	3967,0	1	01	7652	f6dfc6c3ff16f491
+ruleset:odd-room	88/x5v14.red|88/mutagen21.red	4942,0	1	11	80000	26f2daefdc7fd9dd
+ruleset:odd-room	94/floursifter.red|88/x5v13.red	0,1612	0	11	80000	56f46f59e78d6eb6
+ruleset:odd-room	94/evolcap66.red|94/tsunami01.red	3519,0	1	01	39875	7fdbb7c6d05d2988
+ruleset:odd-room	tiny/lame2nd.red|94/burningwater.red	4557,0	1	11	80000	6d50b678ae4bdf0b
+ruleset:odd-room	88/x5v13.red|odd/mc2entry2.red	5779,0	1	11	80000	40a2f61aa76d1bcd
+ruleset:odd-room	94/bottomlesspit.red|88/coronadis.red	0,5640	0	01	29	bd0c6952aed1470a
+ruleset:odd-room	x/aoshiopt-ftak.red|88/dynamic.red	2366,0	1	11	80000	5a18a6217f12d2f0
+ruleset:odd-room	icws/alpha.red|94/cleaver75.red	0,4658	0	01	521	614d3ca6aca0d0fb
+ruleset:odd-room	nano/b1f3ad11.red|odd/mc2entry9.red	1845,0	1	10	7437	73e4b4a12049c7c1
+ruleset:small-crowd	nano/chikichiki.red|nano/nanoclear.red|94/pensive03.red|odd/mc2entry5.red|odd/mc2entry2.red|nano/manvsmachine.red	0,1882,778,2088,2195,582	0	010000	15853	b933d0b4fe10e770
+ruleset:small-crowd	94/jezebel2.red|88/wuss.red|nano/fallenasleep.red|94/turrets.red|tiny/lame2nd.red|tiny/evolver616361500.red	732,1820,394,1179,946,0	5	000010	8224	ab645595c2e85d29
+ruleset:small-crowd	94/morbid4.red|88/dwarfbomb1.red|odd/dwarfed.red|tiny/hmmmm.red|88/coocoo.red|nano/scienceabuse.red	1008,1731,2252,1883,0,822	4	100011	23999+	2936afbb9736f448
+ruleset:small-crowd	x/oneshotbomber.red|tiny/evolved.red|x/szczur.red|nano/b1f3ad11.red|88/spreel.red|88/sting2.red	305,1674,1407,2218,1082,0	5	000100	2550	9f86290154a165db
+ruleset:small-crowd	odd/mc4entry2.red|tiny/evomover.red|odd/lardirc10.red|odd/triwar2.red|x/arrowX.red|lp/startlping.red	337,0,1175,758,1568,182	1	010101	23999+	b5de47857e7cacbc
+ruleset:small-crowd	tiny/tinyulat.red|94/buildingb.red|odd/notmine.red|88/bodysnatch.red|94/otest2.red|icws/primeimp2.red	1484,1726,1217,242,384,0	5	111100	23999+	98aa9e12a9402625
+ruleset:small-crowd	88/bodysnatch.red|nano/upquark.red|x/szczur.red|icws/splat.red|icws/dynamic.red|nano/EVE67685.red	855,692,2173,0,1830,1719	3	111101	23999+	4362f8d43efc412d
+ruleset:small-crowd	nano/targetpractice.red|tiny/fizwall.red|94/deepgreen.red|94/rave41.red|odd/mc4entry2.red|odd/triwar2.red	1894,1777,0,1333,155,1488	2	011111	23999+	af608833412d05fa
+ruleset:small-crowd	88/dwarfgun.red|94/theremay.red|odd/randomevo2801_20.red|nano/ort.red|nano/shutting.red|88/roadhammer.red	1170,1720,2263,0,765,1320	3	111110	23999+	c4710e4b49b0bcc8
+ruleset:small-crowd	94/morevamp.red|odd/projecta2.red|94/loudthunder.red|94/silkysmooth.red|tiny/evolver105814574x500.red|88/mutagen.red	0,577,724,1274,1517,316	0	101100	23999+	e96a3307d73f8d35
+ruleset:small-crowd	odd/mc2entry4.red|icws/parasite.red|nano/upquark.red|tiny/hypergate.red|94/btopt-abye.red|88/lilshears.red	1706,1865,2257,1527,0,2131	4	001000	7688	f91602b0e92634e1
+ruleset:small-crowd	tiny/entry2.red|x/btopt1-kfan.red|x/spraynwipe.red|94/redpixel3.red|odd/twenty.red|x/sprnwipe-liab.red	1657,622,1036,384,746,0	5	000001	19594	618efc6d59edbe6e
+ruleset:small-crowd	94/carb2opt-abcw.red|tiny/bgde.red|88/dumdum.red|icws/parasite.red|odd/tieknotntw.red|94/orpheus20.red	2264,383,254,986,686,0	5	110011	23999+	6ff483fe769f6525
+ruleset:small-crowd	x/spraynwipe.red|odd/mc5derivator2.red|x/sprnwipe-liab.red|88/immobilizer.red|94/rain.red|odd/ultragate.red	0,475,1030,2085,677,2262	0	001000	15244	08644234ffa77b2c
+ruleset:small-crowd	x/oneshotbomber.red|94/tworm14.red|odd/thiefoftime2a.red|tiny/testunit1.red|88/middle.red|odd/mc2entry2.red	1863,1664,753,1182,0,1020	4	000010	20557	8cbf4d1c511d0601
+ruleset:small-crowd	odd/politicallycorrect.red|odd/mc2entry2.red|94/assassin12.red|odd/triplegate.red|odd/triwar2.red|tiny/evolver33820500.red	1255,350,0,1399,2048,518	2	000001	23291	2fae1cd89e63bf4c
+ruleset:small-crowd	nano/mismadelobotomy.red|nano/EVE21969.red|94/jezebel2.red|94/everyclear02.red|x/baael-dsal.red|x/solox.red	253,1668,820,0,607,466	3	000100	10440	1c50164b88797777
+ruleset:small-crowd	88/scissors31.red|88/dwomp.red|odd/mc4entry2.red|odd/paraclear.red|icws/splat.red|x/btopt1-kfan.red	1910,648,2155,1090,1578,0	5	000100	9208	b0f8d9d545cfaf24
+ruleset:small-crowd	odd/sacremona.red|nano/harlprojections.red|nano/dumbluck.red|tiny/silklight.red|odd/pointerpatcher.red|odd/gatling.red	1431,2000,1118,0,1297,153	3	000001	9176	0aa017ebfd29cee8
+ruleset:small-crowd	88/coocoo.red|88/andromeda.red|88/homunculus.red|odd/corrosion.red|nano/dumbluck.red|x/clockwork.red	1221,2084,418,1856,0,136	4	111100	23999+	58c0331e553d110a

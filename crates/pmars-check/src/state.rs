@@ -107,9 +107,8 @@ pub fn settle(
         Err(found) => {
             let (case, turn, mismatch) = shrink(pmars, dir, case, turns, found);
             let sources: Vec<_> = case
-                .sources
-                .iter()
-                .map(|source| String::from_utf8_lossy(source))
+                .listed()
+                .map(|who| String::from_utf8_lossy(&case.sources[who]))
                 .collect();
             Err(Some(format!(
                 "turn {turn}: {}\n{}",
@@ -136,7 +135,7 @@ fn shrink(
             }
             let mut codes = codes(&case);
             codes[who].0[at] = Instr::EMPTY;
-            let smaller = build(case.rules.clone(), &codes, case.place);
+            let smaller = build(case.rules.clone(), &codes, case.place, case.first);
             if let Err(found) = smaller.compare(pmars, dir, turn) {
                 (turn, mismatch) = smaller.first_mismatch(pmars, dir, turn, found);
                 case = smaller;
@@ -153,7 +152,7 @@ fn shrink(
                 }
                 code.remove(edge);
                 *start -= u32::from(front);
-                let smaller = build(case.rules.clone(), &codes, case.place);
+                let smaller = build(case.rules.clone(), &codes, case.place, case.first);
                 let Err(found) = smaller.compare(pmars, dir, turn) else {
                     break;
                 };
@@ -181,7 +180,7 @@ fn ops() -> Vec<Op> {
         .collect()
 }
 
-fn build(rules: Rules, codes: &[(Vec<Instr>, u32)], place: u32) -> Case {
+fn build(rules: Rules, codes: &[(Vec<Instr>, u32)], place: u32, first: usize) -> Case {
     let mut sources = Vec::new();
     let mut warriors: Vec<Warrior> = Vec::new();
     for (who, (code, start)) in codes.iter().enumerate() {
@@ -201,6 +200,7 @@ fn build(rules: Rules, codes: &[(Vec<Instr>, u32)], place: u32) -> Case {
         sources,
         warriors,
         place,
+        first,
     }
 }
 
@@ -283,7 +283,8 @@ pub fn arm(random: &mut Random, rules: Rules, number: usize) -> Case {
         forced.op = ops[digit(ops.len())];
         codes.push((code, start));
     }
-    build(rules, &codes, place)
+    let first = random.within(0, rules.fighters - 1) as usize;
+    build(rules, &codes, place, first)
 }
 
 fn instruction(random: &mut Random, rules: &Rules, at: u32, length: u32, place: u32) -> Instr {

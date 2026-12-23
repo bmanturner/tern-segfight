@@ -48,8 +48,9 @@ pub fn record(rows: &str, rulesets: bool) -> Result<(), String> {
     } else {
         (rows, &*kept)
     };
-    let text =
-        format!("# rules\twarriors\tpositions\tsurvivors\tturns\tmemory\n{others}{of_rulesets}");
+    let text = format!(
+        "# rules\twarriors\tpositions\tfirst\tsurvivors\tturns\tmemory\n{others}{of_rulesets}"
+    );
     fs::write(expected_file(), text).map_err(|e| e.to_string())
 }
 
@@ -167,6 +168,7 @@ pub fn contest(
     for nth in 0..positions {
         let rules = &case.rules;
         case.place = random.within(rules.min_distance, rules.core_size - rules.min_distance);
+        case.first = random.within(0, names.len() as u32 - 1) as usize;
         let (survivors, cut) = if nth == 0 || names.len() > 2 {
             let turns = case.rules.max_turns;
             let agreed = case.compare(pmars, dir, turns).map_err(|found| {
@@ -186,10 +188,7 @@ pub fn contest(
             }
             (agreed.survivors, agreed.cut)
         } else {
-            let setup = Setup {
-                positions: vec![0, case.place],
-                first: 0,
-            };
+            let setup = case.setup(&[0, case.place]);
             let game = case.play(&setup, u32::MAX);
             ((0..names.len()).map(|who| game.alive(who)).collect(), false)
         };
@@ -199,7 +198,13 @@ pub fn contest(
             files: &files,
             place: case.place,
         };
-        let theirs = pmars.survivors(dir, &battle)?;
+        let theirs = pmars.survivors(dir, &battle)?.map(|listed| {
+            let mut theirs = listed.clone();
+            for (who, survives) in case.listed().zip(listed) {
+                theirs[who] = survives;
+            }
+            theirs
+        });
         let agree = match &theirs {
             // A battle pMARS cuts short may still see a death in the turn it does not finish.
             Some(theirs) if cut => theirs.iter().zip(&survivors).all(|(a, b)| a <= b),
@@ -238,6 +243,7 @@ fn load(rules: Rules, names: &[&str]) -> Result<Case, String> {
         sources,
         warriors,
         place: 0,
+        first: 0,
     })
 }
 
@@ -260,7 +266,8 @@ fn row(
         .collect();
     let _ = writeln!(
         row,
-        "\t{survivors}\t{turns}{}\t{memory:016x}",
+        "\t{}\t{survivors}\t{turns}{}\t{memory:016x}",
+        setup.first,
         if cut { "+" } else { "" }
     );
     row
@@ -293,7 +300,7 @@ pub fn replay() -> Result<bool, String> {
         let case = load(rules, &names)?;
         let setup = Setup {
             positions,
-            first: 0,
+            first: field()?.parse().map_err(|_| "an odd first warrior")?,
         };
         // A + marks a battle in which pMARS stops early, in the middle of the turn after these.
         let cut = field()

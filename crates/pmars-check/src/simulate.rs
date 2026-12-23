@@ -15,6 +15,8 @@ pub struct Case {
     pub warriors: Vec<Warrior>,
     /// See [`Battle::place`].
     pub place: u32,
+    /// Which warrior moves first. In pMARS that is the first one listed, so it gets them from here on.
+    pub first: usize,
 }
 
 /// Where both simulators agree the battle stands.
@@ -36,10 +38,30 @@ pub struct Mismatch {
 }
 
 impl Case {
-    /// Writes the sources to the scratch folder, with short names, since long ones crash the debugger.
+    /// The warriors in the order pMARS gets them.
+    pub fn listed(&self) -> impl Iterator<Item = usize> + use<> {
+        let (count, first) = (self.warriors.len(), self.first);
+        (0..count).map(move |nth| (first + nth) % count)
+    }
+
+    /// Where the warriors are, given their places in pMARS's order.
+    pub fn setup(&self, places: &[u32]) -> Setup {
+        let mut positions = vec![0; places.len()];
+        for (who, &place) in self.listed().zip(places) {
+            positions[who] = place;
+        }
+        Setup {
+            positions,
+            first: self.first,
+        }
+    }
+
+    /// Writes the sources to the scratch folder in pMARS's order, with short names, since long ones crash
+    /// the debugger.
     pub fn save(&self, dir: &Path) -> Vec<String> {
         let mut files = Vec::new();
-        for (who, source) in self.sources.iter().enumerate() {
+        for who in self.listed() {
+            let source = &self.sources[who];
             let file = format!("w{who}.red");
             let named = |line: &[u8]| {
                 line.trim_ascii_start()
@@ -64,6 +86,30 @@ impl Case {
         game
     }
 
+    /// Whether the ordinary instructions play the same with Segfight's own allowed and not.
+    fn extensions_change_nothing(&self, setup: &Setup, turns: u32) -> Result<(), String> {
+        let game = self.play(setup, turns);
+        let mut rules = self.rules.clone();
+        rules.extensions = !rules.extensions;
+        let warriors: Vec<&Warrior> = self.warriors.iter().collect();
+        let mut other = Match::new(&rules, &warriors, setup);
+        other.run_turns(turns);
+        let everyone = 0..warriors.len();
+        let same = game.turn() == other.turn()
+            && game.core() == other.core()
+            && everyone
+                .clone()
+                .all(|who| game.queue(who) == other.queue(who))
+            && everyone
+                .clone()
+                .all(|who| game.death(who) == other.death(who));
+        if same {
+            Ok(())
+        } else {
+            Err("the match goes differently with `extensions` switched".into())
+        }
+    }
+
     /// Compares after at most `turns` turns, and at a round's end also one turn before it.
     pub fn compare(&self, pmars: &Pmars, dir: &Path, turns: u32) -> Result<Agreed, Mismatch> {
         let files = self.save(dir);
@@ -86,13 +132,13 @@ impl Case {
         found: &mut Option<Setup>,
     ) -> Result<Agreed, String> {
         let size = self.rules.core_size;
-        let positions = match self.warriors.len() {
+        let places = match self.warriors.len() {
             1 => vec![0],
             2 => vec![0, self.place],
             // pMARS picks the places itself.
             _ => {
                 let look = pmars.watch(dir, battle, &[Move::Stay])?.remove(0);
-                let starts = self.warriors.iter().map(|warrior| warrior.start);
+                let starts = self.listed().map(|who| self.warriors[who].start);
                 look.queues
                     .iter()
                     .zip(starts)
@@ -103,39 +149,35 @@ impl Case {
                     .collect()
             }
         };
-        let setup = found
-            .insert(Setup {
-                positions,
-                first: 0,
-            })
-            .clone();
+        let setup = found.insert(self.setup(&places)).clone();
+        self.extensions_change_nothing(&setup, turns)?;
         let mut game = self.play(&setup, turns);
         let mut cut = false;
-        if !clock(&game, &self.rules).in_time {
+        if !clock(&game, &self.rules, self.first).in_time {
             // pMARS stops earlier (see `clock`); compare the last whole turn it plays.
             cut = true;
-            while !clock(&game, &self.rules).in_time {
+            while !clock(&game, &self.rules, self.first).in_time {
                 game = self.play(&setup, game.turn() - 1);
             }
         }
         let (turn, over) = (game.turn(), game.is_over());
-        let total = executed(&game);
+        let total = executed(&game, self.first);
 
         let earlier = if over {
             self.play(&setup, turn - 1)
         } else {
             self.play(&setup, turn)
         };
-        let before = executed(&earlier);
+        let before = executed(&earlier, self.first);
         let mut moves = vec![Move::Stay];
         if before > 0 {
             moves.push(Move::Run(before));
         }
         let looks = pmars.watch(dir, battle, &moves)?;
-        agree(&self.play(&setup, 0), &looks[0])?;
+        agree(&self.play(&setup, 0), &looks[0], self.first)?;
         let look = looks.last().expect("there is a look for each move");
-        agree(&earlier, look)?;
-        let left = clock(&earlier, &self.rules).turns_left;
+        agree(&earlier, look, self.first)?;
+        let left = clock(&earlier, &self.rules, self.first).turns_left;
         if look.cycles_left != left {
             return Err(format!(
                 "after {} turns, pMARS has {} left instead of {left}",
@@ -146,7 +188,11 @@ impl Case {
         if over {
             moves.push(Move::Finish(total - before));
             let looks = pmars.watch(dir, battle, &moves)?;
-            agree(&game, looks.last().expect("there is a look for each move"))?;
+            agree(
+                &game,
+                looks.last().expect("there is a look for each move"),
+                self.first,
+            )?;
         }
         Ok(Agreed {
             turns: turn,
@@ -199,17 +245,28 @@ impl Case {
             self.place
         );
         if let Some(setup) = &mismatch.setup {
-            text += &format!("positions {:?}\n", setup.positions);
+            text += &format!(
+                "positions {:?}, warrior {} first (pMARS gets the warriors from that one on)\n",
+                setup.positions, setup.first
+            );
         }
         text + &mismatch.what
     }
 }
 
+/// The turns the warriors died in, in the order they move.
+fn deaths(game: &Match, first: usize) -> Vec<Option<u32>> {
+    let count = game.fighters();
+    (0..count)
+        .map(|nth| game.death((first + nth) % count))
+        .collect()
+}
+
 /// How many instructions ran. Once too few warriors are left, the rest of the turn is not played.
-fn executed(game: &Match) -> u64 {
+fn executed(game: &Match, first: usize) -> u64 {
     let fighters = game.fighters();
     let turn = game.turn();
-    let deaths: Vec<Option<u32>> = (0..fighters).map(|who| game.death(who)).collect();
+    let deaths = deaths(game, first);
     let all: u64 = deaths
         .iter()
         .map(|death| u64::from(death.unwrap_or(turn)))
@@ -241,24 +298,26 @@ struct Clock {
 /// dies, it takes off that warrior's share, rounded up, and one more. So with three or more warriors, each
 /// death brings the end forward a little, even to the middle of a turn. If that skips past zero, pMARS
 /// never stops.
-fn clock(game: &Match, rules: &Rules) -> Clock {
+fn clock(game: &Match, rules: &Rules, first: usize) -> Clock {
     let fighters = game.fighters();
     let turn = game.turn();
+    // By place in the order they move, as only that order matters here.
+    let ends = deaths(game, first);
     let mut deaths: Vec<(u32, usize)> = (0..fighters)
-        .filter_map(|who| Some((game.death(who)?, who)))
+        .filter_map(|nth| Some((ends[nth]?, nth)))
         .collect();
     deaths.sort_unstable();
     let mut left = u64::from(rules.max_turns) * fighters as u64;
     let mut alive = fighters as u64;
     let mut done = 0;
     let mut in_time = true;
-    for (turn, who) in deaths {
+    for (turn, nth) in deaths {
         let before: u64 = (0..fighters)
             .map(|other| {
                 u64::from(
-                    game.death(other)
+                    ends[other]
                         .unwrap_or(u32::MAX)
-                        .min(turn - u32::from(other >= who)),
+                        .min(turn - u32::from(other >= nth)),
                 )
             })
             .sum();
@@ -270,7 +329,7 @@ fn clock(game: &Match, rules: &Rules) -> Clock {
         left = left.saturating_sub(share);
         done = before + 1;
     }
-    let rest = executed(game) - done;
+    let rest = executed(game, first) - done;
     // At the limit itself the round is over, which is right only if we think so too.
     in_time &= rest < left
         || (rest == left && turn == rules.max_turns)
@@ -283,7 +342,7 @@ fn clock(game: &Match, rules: &Rules) -> Clock {
 }
 
 /// Compares every cell and every process that cdb shows.
-fn agree(ours: &Match, pmars: &Look) -> Result<(), String> {
+fn agree(ours: &Match, pmars: &Look, first: usize) -> Result<(), String> {
     let turn = ours.turn();
     let mut different = (0..pmars.core.len()).filter(|&at| ours.core()[at] != pmars.core[at]);
     if let Some(at) = different.next() {
@@ -294,7 +353,8 @@ fn agree(ours: &Match, pmars: &Look) -> Result<(), String> {
             pmars.core[at]
         ));
     }
-    for (who, theirs) in pmars.queues.iter().enumerate() {
+    for (nth, theirs) in pmars.queues.iter().enumerate() {
+        let who = (first + nth) % pmars.queues.len();
         let queue = ours.queue(who);
         if queue.len() != theirs.len()
             || queue
