@@ -127,6 +127,10 @@ function pages.practice(page, view, model)
 	kit.select(bar, "with", { ["aria-label"] = "Warrior" }, view.warriors, view.warrior, pick("with"))
 	el(bar, "under", "span", "sg-dim", "under")
 	kit.select(bar, "rules", { ["aria-label"] = "Rules" }, view.rules, view.rule, pick("under"))
+	if view.ready and not view.refused then
+		button(bar, "fight", "Fight", "fight", "", "sg-go")
+	end
+	parts.notes(page, model)
 	el(page, "facts", "p", "sg-dim", view.facts)
 	if view.refused then
 		el(page, "refused", "p", "sg-bad", view.refused)
@@ -146,10 +150,6 @@ function pages.practice(page, view, model)
 	end
 	if #view.opponents == 0 then
 		empty(page, "Nobody here may fight under these rules yet.")
-	end
-	parts.notes(page, model)
-	if view.ready and not view.refused then
-		button(el(page, "actions", "div", "sg-bar"), "fight", "Fight", "fight", "", "sg-go")
 	end
 end
 

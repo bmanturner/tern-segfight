@@ -14,6 +14,7 @@ If the player has not said how the warrior should fight, ask first, in one or tw
 2. `./segfight fight` plays 100 rounds against each practice warrior and counts wins, losses and ties.
 3. Pick a seed it lost and run `./segfight explain warrior.red OPPONENT --seed N` to see what killed it.
 4. Change one thing. Fight again with the same seeds. Keep the change only if the score is better.
+5. Write every better version into `warrior.red` at once, and a line into `NOTES.md`. You may be stopped at any moment, and what is only in your head or in `/tmp` is lost.
 
 The seeds are the same each time, so scores can be compared. Before you call something an improvement, check it once with `--seed 1000`, or you are tuning for a hundred particular rounds.
 

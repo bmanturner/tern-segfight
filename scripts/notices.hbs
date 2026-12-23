@@ -1,0 +1,9 @@
+The programs in plugin/bin contain the following software.
+{{#each licenses}}
+
+------------------------------------------------------------------------
+{{name}}, used by:
+{{#each used_by}}  {{crate.name}} {{crate.version}}
+{{/each}}
+{{{text}}}
+{{/each}}

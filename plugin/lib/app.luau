@@ -591,8 +591,18 @@ function app.new(out: Outside)
 			tidy_practice(pane.about)
 		end,
 		under = function(pane, id)
-			pane.about.rules = id
-			tidy_practice(pane.about)
+			local about = pane.about
+			about.rules = id
+			tidy_practice(about)
+			local rules = rules_by_id(id)
+			-- A crowd fills up by itself; the player can still leave some out.
+			if rules and (rules.fighters > 2 or #about.chosen == 0) then
+				for _, opponent in opponents(about) do
+					if #about.chosen < rules.fighters - 1 and not has(about.chosen, opponent.name) then
+						table.insert(about.chosen, opponent.name)
+					end
+				end
+			end
 		end,
 		against = function(pane, name)
 			local about = pane.about
