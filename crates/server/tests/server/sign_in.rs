@@ -56,7 +56,7 @@ fn the_whole_way() {
     );
     assert_eq!(
         world.me(token).json,
-        json!({"player": {"id": id, "name": "octocat"}, "warriors": []})
+        json!({"player": {"id": id, "name": "octocat"}, "warriors": [], "other_sign_ins": 0})
     );
     assert_eq!(world.poll(flow).json, json!({"status": "expired"}));
 
@@ -156,7 +156,7 @@ fn while_limited_only_some_may_sign_in() {
 
 #[test]
 fn a_blocked_account_stays_blocked_even_after_deletion() {
-    let world = world();
+    let mut world = world();
     let token = world.token(1, "troll");
     world.enter(&token, "classic", "Dud", DUD);
     let id = world.player_id("troll");
@@ -176,6 +176,13 @@ fn a_blocked_account_stays_blocked_even_after_deletion() {
     );
     assert_eq!(world.sign_in(2, "somebody")["status"], "done");
 
+    // The block does not end with the time a deleted account has to wait anyway.
+    world.clock.advance(31 * DAY);
+    world.restart();
+    assert_eq!(
+        world.sign_in(1, "innocent"),
+        json!({"status": "not_allowed"})
+    );
     world.admin(&["unblock", &id]).unwrap();
     let back = world.sign_in(1, "reformed");
     assert_eq!(back["status"], "done");
@@ -311,9 +318,9 @@ fn sign_ins_are_limited_for_each_address_and_in_total() {
     let start = |world: &World, from: &str| world.send("POST", "/v1/sign-in", "", from, "");
     for i in 0..10 {
         // All of these are one customer.
-        assert_eq!(start(&world, &format!("2001:db8:1:1::{i}")).status, 200);
+        assert_eq!(start(&world, &format!("2001:db8:1:{i}::{i}")).status, 200);
     }
-    start(&world, "2001:db8:1:1:ffff::1").fails(429, "too_many");
+    start(&world, "2001:db8:1:ffff::1").fails(429, "too_many");
     for i in 0..190 {
         assert_eq!(start(&world, &format!("10.0.0.{i}")).status, 200);
     }
@@ -358,11 +365,15 @@ fn deleting_an_account() {
     let world = world();
     let (token, second) = (world.token(1, "leaver"), world.token(1, "leaver"));
     let warrior = world.enter(&token, "classic", "Left Behind", LOOP);
+    let until = world.clock.now() + 30 * DAY;
     let delete = |body: &str| world.send("DELETE", "/v1/me", &token, "", body);
     for body in ["", "{}", r#"{"confirm":"yes"}"#] {
         delete(body).fails(400, "bad_request");
     }
-    assert_eq!(delete(r#"{"confirm":"delete"}"#).status, 200);
+    assert_eq!(
+        delete(r#"{"confirm":"delete"}"#).json,
+        json!({"until": until})
+    );
     world.me(&token).fails(401, "signed_out");
     world.me(&second).fails(401, "signed_out");
 
@@ -375,11 +386,20 @@ fn deleting_an_account() {
         row(&world.played("classic"), warrior)["player"],
         "deleted player"
     );
-    let kept =
-        "SELECT count(*) FROM players WHERE github_id = 1 OR name LIKE '%leaver%' OR blocked_key";
+    let kept = "SELECT count(*) FROM players WHERE github_id = 1 OR name LIKE '%leaver%'";
     assert_eq!(world.sql::<i64>(kept), 0);
 
+    // Nobody gets a second place on a ladder by coming back at once.
+    let wait = json!({"status": "deleted", "until": until});
+    assert_eq!(world.sign_in(1, "leaver"), wait);
+    world.clock.advance(until - 6 - world.clock.now());
+    assert_eq!(world.sign_in(1, "leaver"), wait);
+    assert_eq!(world.sql::<i64>("SELECT count(*) FROM players"), 1);
     let back = world.sign_in(1, "leaver");
+    assert_eq!(
+        world.sql::<i64>("SELECT count(*) FROM players WHERE github_key IS NOT NULL"),
+        0
+    );
     let me = world.me(back["token"].as_str().unwrap()).json;
     assert_eq!(me["warriors"], json!([]));
 }
@@ -392,7 +412,7 @@ fn test_accounts_exist_only_while_sign_in_is_limited() {
     world.enter(&token, "classic", "Dud", DUD);
     world.admin(&["test-account", "bad\u{1b}name"]).unwrap_err();
     world
-        .admin_with(&["test-account", "Test Two"], "open")
+        .admin_with(&["test-account", "Test Two"], "open", SECRET)
         .unwrap_err();
 
     world.settings.sign_in = SignIn::Open;
@@ -406,4 +426,205 @@ fn test_accounts_exist_only_while_sign_in_is_limited() {
     assert!(refused.contains("limited"), "{refused}");
     world.admin(&["clear-test-data", "--yes"]).unwrap_err();
     assert_eq!(world.sql::<i64>("SELECT count(*) FROM players"), 1);
+}
+
+#[test]
+fn what_is_kept_of_a_deleted_account_is_erased_in_time() {
+    let world = world();
+    let token = world.token(1, "leaver");
+    let kept = || world.sql::<i64>("SELECT count(*) FROM players WHERE github_key IS NOT NULL");
+    world.send("DELETE", "/v1/me", &token, "", r#"{"confirm":"delete"}"#);
+    world.clock.advance(30 * DAY - 1);
+    world.played("classic");
+    assert_eq!(kept(), 1);
+    // Even if nobody comes back.
+    world.clock.advance(3600);
+    wait_for(|| (kept() == 0).then_some(()));
+}
+
+#[test]
+fn a_deleted_player_can_still_be_blocked() {
+    let world = world();
+    let leave = |id: i64, login: &str| {
+        let token = world.token(id, login);
+        let player = world.player_id(login);
+        let warrior = world.enter(&token, "classic", "Dud", DUD);
+        world.send("DELETE", "/v1/me", &token, "", r#"{"confirm":"delete"}"#);
+        world.admin(&["block", &player]).unwrap();
+        assert!(!is_listed(&world.standings("classic"), warrior));
+        assert_eq!(world.sign_in(id, login), json!({"status": "not_allowed"}));
+        player
+    };
+    let (_, second) = (leave(1, "troll"), leave(2, "nuisance"));
+    // Taking the block back leaves the days that are left.
+    world.admin(&["unblock", &second]).unwrap();
+    assert_eq!(world.sign_in(2, "nuisance")["status"], "deleted");
+    world.clock.advance(400 * DAY);
+    assert_eq!(world.sign_in(1, "troll"), json!({"status": "not_allowed"}));
+    assert_eq!(world.sign_in(2, "nuisance")["status"], "done");
+}
+
+#[test]
+fn tokens_end_when_they_are_not_used() {
+    let world = world();
+    let [used, idle] = [(); 2].map(|()| world.token(1, "octocat"));
+    let others = |token: &str| world.me(token).json["other_sign_ins"].as_i64();
+    assert_eq!(others(&used), Some(1));
+    world.token(2, "somebody");
+    assert_eq!(others(&used), Some(1));
+    world.clock.advance(100 * DAY);
+    assert_eq!(others(&used), Some(1));
+    world.clock.advance(81 * DAY);
+    assert_eq!(others(&used), Some(0));
+    world.me(&idle).fails(401, "signed_out");
+    world.clock.advance(179 * DAY);
+    assert_eq!(world.me(&used).status, 200);
+    world.clock.advance(180 * DAY);
+    world.me(&used).fails(401, "signed_out");
+    // They do not pile up either.
+    wait_for(|| (world.sql::<i64>("SELECT count(*) FROM tokens") == 0).then_some(()));
+}
+
+#[test]
+fn web_pages_cannot_sign_in() {
+    let world = world();
+    let flow = world.start_sign_in();
+    for path in ["/v1/sign-in".to_string(), format!("/v1/sign-in/{flow}")] {
+        for header in [
+            ("Origin", "https://evil.example"),
+            ("Origin", "null"),
+            ("Sec-Fetch-Site", "cross-site"),
+            ("Sec-Fetch-Site", "same-origin"),
+        ] {
+            world
+                .send_with("POST", &path, &[header], "")
+                .fails(403, "not_from_browsers");
+        }
+        assert_eq!(
+            world
+                .send_with("POST", &path, &[("Sec-Fetch-Site", "none")], "")
+                .status,
+            200
+        );
+    }
+}
+
+#[test]
+fn starts_that_github_refused_do_not_count_for_everybody() {
+    let world = world();
+    let start = |from: &str| world.send("POST", "/v1/sign-in", "", from, "");
+    world.github.state.lock().unwrap().device_code = Some((500, String::new()));
+    for i in 0..210 {
+        start(&format!("10.0.{}.1", i / 10)).fails(502, "github_unavailable");
+    }
+    // They do for the address.
+    start("10.0.0.1").fails(429, "too_many");
+    world.github.state.lock().unwrap().device_code = None;
+    assert_eq!(start("10.0.99.1").status, 200);
+}
+
+#[test]
+fn a_secret_that_does_not_fit_is_refused() {
+    let mut world = world();
+    world.token(1, "troll");
+    let id = world.player_id("troll");
+    world.admin(&["block", &id]).unwrap();
+    let other = "another secret that is long enough for it";
+    let refused = world
+        .admin_with(&["delete-account", &id, "--yes"], "limited", other)
+        .unwrap_err();
+    assert!(
+        refused.contains("SEGFIGHT_SECRET is not the one"),
+        "{refused}"
+    );
+    assert_eq!(
+        world.sql::<i64>("SELECT count(*) FROM players WHERE github_id = 1"),
+        1
+    );
+
+    world.stop();
+    let wrong = Settings {
+        secret: other.into(),
+        ..world.settings.clone()
+    };
+    let refused = Server::start(wrong, world.clock.clone())
+        .err()
+        .expect("it does not start");
+    assert!(
+        refused.contains("SEGFIGHT_SECRET is not the one"),
+        "{refused}"
+    );
+    assert!(!refused.contains(other));
+    world.start();
+}
+
+#[test]
+fn opening_sign_in_takes_test_warriors_off_the_ladders() {
+    let mut world = world();
+    let test = world.enter(&world.test_account("GitHub Staff"), "classic", "Dud", DUD);
+    let real = world.enter(&world.token(1, "octocat"), "classic", "Mine", DUD);
+    world.settings.sign_in = SignIn::Open;
+    world.restart();
+    let now = world.standings("classic");
+    assert!(!is_listed(&now, test) && is_listed(&now, real));
+    world.settings.sign_in = SignIn::Limited(vec![1]);
+    world.restart();
+    assert!(!is_listed(&world.standings("classic"), test));
+}
+
+#[test]
+fn leaving_the_list_ends_the_sign_in() {
+    let mut world = world();
+    let (one, five) = (world.token(1, "octocat"), world.token(5, "guest"));
+    let test = world.test_account("Test");
+    world.settings.sign_in = SignIn::Limited(vec![1]);
+    world.restart();
+    assert_eq!((world.me(&one).status, world.me(&test).status), (200, 200));
+    world.me(&five).fails(401, "signed_out");
+    world
+        .submit(&five, "classic", "Dud", DUD)
+        .fails(401, "signed_out");
+}
+
+#[test]
+fn nobody_goes_by_a_name_that_is_not_theirs() {
+    let world = world();
+    let old = world.token(1, "Coveted");
+    let warrior = world.enter(&old, "classic", "Dud", DUD);
+    let test = world.test_account("coveted");
+    // GitHub gave the login to somebody else, and does not care about capitals.
+    let new = world.token(2, "coveted");
+    let name = |token: &str| world.me(token).json["player"]["name"].clone();
+    assert_eq!(
+        (name(&old), name(&new)),
+        (json!("renamed player"), json!("coveted"))
+    );
+    assert_eq!(
+        row(&world.standings("classic"), warrior)["player"],
+        "renamed player"
+    );
+    assert_eq!(name(&test), "coveted");
+    world.token(1, "settled");
+    assert_eq!(
+        (name(&old), name(&new)),
+        (json!("settled"), json!("coveted"))
+    );
+
+    for login in ["Segfight", "sEGFIGHT"] {
+        let house = world.sign_in(3, login);
+        assert_eq!(house["player"]["name"], "Segfight (GitHub)");
+        assert_eq!(name(house["token"].as_str().unwrap()), "Segfight (GitHub)");
+    }
+    assert_eq!(
+        world.sign_in(4, "segfight-fan")["player"]["name"],
+        "segfight-fan"
+    );
+}
+
+#[test]
+fn a_deleted_test_account_has_nothing_to_wait_for() {
+    let world = world();
+    let token = world.test_account("Test");
+    let reply = world.send("DELETE", "/v1/me", &token, "", r#"{"confirm":"delete"}"#);
+    assert_eq!((reply.status, reply.json), (200, json!({})));
 }

@@ -7,9 +7,10 @@ use std::time::Duration;
 use rusqlite::{Connection, OpenFlags, OptionalExtension, Transaction, TransactionBehavior};
 
 use crate::clock::Clock;
+use crate::keys;
 use crate::seasons;
 
-const SCHEMA_VERSION: i64 = 1;
+const SCHEMA_VERSION: i64 = 2;
 
 /// Opens the database, creating it if `create` says so.
 pub fn open(path: &Path, create: bool) -> Result<Connection, String> {
@@ -64,6 +65,18 @@ pub fn set_meta(conn: &Connection, key: &str, value: &str) -> rusqlite::Result<(
         [key, value],
     )?;
     Ok(())
+}
+
+/// Refuses a secret other than the one the server first ran with: it would not recognise anybody
+/// who is blocked.
+pub fn check_secret(conn: &Connection, secret: &str) -> Result<(), String> {
+    match get_meta(conn, "secret") {
+        Ok(Some(known)) if known == keys::fingerprint(secret) => Ok(()),
+        Ok(_) => Err("SEGFIGHT_SECRET is not the one this database belongs to. \
+             Use the one the server was first started with."
+            .into()),
+        Err(error) => Err(format!("the database failed: {error}")),
+    }
 }
 
 /// The connection all requests share. The scheduler has its own.

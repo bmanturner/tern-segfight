@@ -97,6 +97,24 @@ impl World {
 
     /// Sends a request. `from` is the address Fly would report.
     pub fn send(&self, method: &str, path: &str, token: &str, from: &str, body: &str) -> Reply {
+        let bearer = format!("Bearer {token}");
+        let mut headers = Vec::new();
+        if !token.is_empty() {
+            headers.push(("Authorization", &*bearer));
+        }
+        if !from.is_empty() {
+            headers.push(("Fly-Client-IP", from));
+        }
+        self.send_with(method, path, &headers, body)
+    }
+
+    pub fn send_with(
+        &self,
+        method: &str,
+        path: &str,
+        headers: &[(&str, &str)],
+        body: &str,
+    ) -> Reply {
         let agent: ureq::Agent = ureq::Agent::config_builder()
             .http_status_as_error(false)
             .timeout_global(Some(Duration::from_secs(20)))
@@ -105,11 +123,8 @@ impl World {
         let mut request = ureq::http::Request::builder()
             .method(method)
             .uri(format!("http://{}{path}", self.address()));
-        if !token.is_empty() {
-            request = request.header("Authorization", format!("Bearer {token}"));
-        }
-        if !from.is_empty() {
-            request = request.header("Fly-Client-IP", from);
+        for &(name, value) in headers {
+            request = request.header(name, value);
         }
         let request = request.body(body.to_string()).unwrap();
         let mut answer = agent
@@ -220,14 +235,14 @@ impl World {
 
     /// Runs an admin command as its own process.
     pub fn admin(&self, args: &[&str]) -> Result<String, String> {
-        self.admin_with(args, "limited")
+        self.admin_with(args, "limited", SECRET)
     }
 
-    pub fn admin_with(&self, args: &[&str], sign_in: &str) -> Result<String, String> {
+    pub fn admin_with(&self, args: &[&str], sign_in: &str, secret: &str) -> Result<String, String> {
         let output = Command::new(env!("CARGO_BIN_EXE_segfight-server"))
             .env_clear()
             .env("SEGFIGHT_DB", &self.settings.db)
-            .env("SEGFIGHT_SECRET", SECRET)
+            .env("SEGFIGHT_SECRET", secret)
             .env("SEGFIGHT_SIGN_IN", sign_in)
             .arg("admin")
             .args(args)

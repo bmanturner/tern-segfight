@@ -5,7 +5,7 @@ use std::collections::{HashMap, VecDeque};
 use std::net::IpAddr;
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 
-use rusqlite::{OptionalExtension, Transaction, params};
+use rusqlite::{Connection, OptionalExtension, Transaction, params};
 use serde::Serialize;
 use tokio::sync::Semaphore;
 
@@ -16,12 +16,21 @@ use crate::keys;
 use crate::settings::SignIn;
 
 const HOUR: i64 = 60 * 60 * 1000;
-/// Sign-ins started in an hour from one address, and from all together. No flow lives longer than an
-/// hour, so the second number also bounds how many there are.
+/// Sign-ins started in an hour from one address, and from all together. Those GitHub did not answer
+/// count only for the address. No flow lives longer than an hour, so the second number also bounds
+/// how many there are.
 const STARTS_PER_ADDRESS: usize = 10;
 const STARTS: usize = 200;
+/// Starts to remember. Beyond this, the oldest that GitHub did not answer are forgotten.
+const REMEMBERED: usize = 10_000;
 /// Requests to GitHub at one time.
 const AT_ONCE: usize = 8;
+
+/// Seconds a token lives without being used.
+const UNUSED: i64 = 180 * 24 * 60 * 60;
+/// Seconds before a deleted account may sign in again. Its warriors stay on the ladders, so without
+/// this one person could fill them.
+pub const AWAY: i64 = 30 * 24 * 60 * 60;
 
 /// Sign-ins under way, in memory only.
 pub struct Flows {
@@ -32,8 +41,40 @@ pub struct Flows {
 #[derive(Default)]
 struct State {
     flows: HashMap<String, Flow>,
-    /// When and from where sign-ins were started in the last hour.
-    starts: VecDeque<(i64, IpAddr)>,
+    /// Sign-ins started in the last hour.
+    starts: VecDeque<Start>,
+}
+
+#[derive(Clone, PartialEq)]
+struct Start {
+    time: i64,
+    address: IpAddr,
+    /// Whether it counts for everybody, not just for the address.
+    counts: bool,
+}
+
+/// A start that waits for GitHub's answer. Dropped without one, it no longer counts for everybody.
+struct Waiting {
+    app: Arc<App>,
+    start: Start,
+    answered: bool,
+}
+
+impl Waiting {
+    fn answered(mut self) {
+        self.answered = true;
+    }
+}
+
+impl Drop for Waiting {
+    fn drop(&mut self) {
+        if !self.answered {
+            let mut state = self.app.flows.lock();
+            if let Some(start) = state.starts.iter_mut().rfind(|start| **start == self.start) {
+                start.counts = false;
+            }
+        }
+    }
 }
 
 /// Times are in milliseconds.
@@ -58,17 +99,29 @@ pub struct Started {
 #[derive(Serialize)]
 #[serde(tag = "status", rename_all = "snake_case")]
 pub enum Status {
-    Pending { interval: i64 },
+    Pending {
+        interval: i64,
+    },
     Denied,
     Expired,
     NotAllowed,
-    Done { token: String, player: Player },
+    /// The account was deleted and may sign in again at this time.
+    Deleted {
+        until: i64,
+    },
+    Done {
+        token: String,
+        player: Player,
+    },
 }
 
 #[derive(Serialize)]
 pub struct Player {
     pub id: i64,
     pub name: String,
+    /// Test accounts have none.
+    #[serde(skip)]
+    pub github_id: Option<i64>,
 }
 
 impl Flows {
@@ -84,12 +137,12 @@ impl Flows {
     }
 
     /// Notes that `address` starts a sign-in, unless there have been too many.
-    fn admit(&self, address: IpAddr, now: i64) -> Result<(), Error> {
+    fn admit(&self, address: IpAddr, now: i64) -> Result<Start, Error> {
         let mut state = self.lock();
         while state
             .starts
             .front()
-            .is_some_and(|&(time, _)| time <= now - HOUR)
+            .is_some_and(|start| start.time <= now - HOUR)
         {
             state.starts.pop_front();
         }
@@ -97,20 +150,35 @@ impl Flows {
         let from_here = state
             .starts
             .iter()
-            .filter(|start| start.1 == address)
+            .filter(|start| start.address == address)
             .count();
-        if from_here >= STARTS_PER_ADDRESS || state.starts.len() >= STARTS {
+        let counted = state.starts.iter().filter(|start| start.counts).count();
+        if from_here >= STARTS_PER_ADDRESS || counted >= STARTS {
             return Err(Error::too_many(
                 "There have been too many sign-ins. Try again in an hour.",
             ));
         }
-        state.starts.push_back((now, address));
-        Ok(())
+        if state.starts.len() >= REMEMBERED
+            && let Some(oldest) = state.starts.iter().position(|start| !start.counts)
+        {
+            state.starts.remove(oldest);
+        }
+        let start = Start {
+            time: now,
+            address,
+            counts: true,
+        };
+        state.starts.push_back(start.clone());
+        Ok(start)
     }
 }
 
 pub async fn start(app: Arc<App>, address: IpAddr) -> Result<Started, Error> {
-    app.flows.admit(address, app.clock.millis())?;
+    let waiting = Waiting {
+        start: app.flows.admit(address, app.clock.millis())?,
+        app: app.clone(),
+        answered: false,
+    };
     let permit = app
         .flows
         .github
@@ -120,6 +188,7 @@ pub async fn start(app: Arc<App>, address: IpAddr) -> Result<Started, Error> {
         .map_err(|_| Error::internal())?;
     tokio::task::spawn_blocking(move || {
         let code = app.github.device_code().map_err(Error::github)?;
+        waiting.answered();
         drop(permit);
         let now = app.clock.millis();
         let flow = keys::random_id();
@@ -217,62 +286,112 @@ pub async fn poll(app: Arc<App>, id: String) -> Result<Status, Error> {
 
 /// Creates or updates the account and makes a game token, if this person may sign in.
 fn admit_user(tx: &Transaction, app: &App, user: &User, now: i64) -> Result<Status, Error> {
-    if let SignIn::Limited(allowed) = &app.settings.sign_in
-        && !allowed.contains(&user.id)
-    {
+    if !may_sign_in(app, user.id) {
         return Ok(Status::NotAllowed);
     }
-    let key = keys::blocked_key(&app.settings.secret, user.id);
-    let blocked = tx
-        .prepare(
-            "SELECT 1 FROM players WHERE blocked = 1 AND (github_id = ?1 OR blocked_key = ?2)",
-        )?
-        .exists(params![user.id, key])?;
-    if blocked {
-        return Ok(Status::NotAllowed);
+    tidy(tx, now)?;
+    let key = keys::github_key(&app.settings.secret, user.id);
+    let kept: Option<(bool, Option<i64>)> = tx
+        .query_row(
+            "SELECT blocked, deleted_at FROM players
+             WHERE github_key = ?2 OR (github_id = ?1 AND blocked = 1)",
+            params![user.id, key],
+            |row| Ok((row.get(0)?, row.get(1)?)),
+        )
+        .optional()?;
+    match kept {
+        Some((false, Some(deleted_at))) => {
+            return Ok(Status::Deleted {
+                until: deleted_at + AWAY,
+            });
+        }
+        Some(_) => return Ok(Status::NotAllowed),
+        None => {}
     }
     // Only the numeric id says who it is: logins can change hands.
+    let name = shown_login(&user.login);
     let id = tx.query_row(
         "INSERT INTO players (github_id, name, created_at) VALUES (?1, ?2, ?3)
          ON CONFLICT (github_id) DO UPDATE SET name = excluded.name
          RETURNING id",
-        params![user.id, user.login, now],
+        params![user.id, name, now],
         |row| row.get(0),
+    )?;
+    // Whoever had this login before has another by now. GitHub ignores case in logins.
+    tx.execute(
+        "UPDATE players SET name = 'renamed player'
+         WHERE name = ?1 COLLATE NOCASE AND id <> ?2 AND github_id IS NOT NULL",
+        params![name, id],
     )?;
     Ok(Status::Done {
         token: issue_token(tx, id, now)?,
         player: Player {
             id,
-            name: user.login.clone(),
+            name,
+            github_id: Some(user.id),
         },
     })
+}
+
+fn may_sign_in(app: &App, github_id: i64) -> bool {
+    match &app.settings.sign_in {
+        SignIn::Open => true,
+        SignIn::Limited(allowed) => allowed.contains(&github_id),
+    }
+}
+
+/// House warriors belong to "Segfight", so nobody else is called just that.
+fn shown_login(login: &str) -> String {
+    if login.eq_ignore_ascii_case("Segfight") {
+        "Segfight (GitHub)".into()
+    } else {
+        login.into()
+    }
 }
 
 /// Makes a game token, of which only the hash stays here.
 pub fn issue_token(tx: &Transaction, player: i64, now: i64) -> rusqlite::Result<String> {
     let token = keys::new_token();
     tx.execute(
-        "INSERT INTO tokens (hash, player_id, created_at) VALUES (?1, ?2, ?3)",
+        "INSERT INTO tokens (hash, player_id, used_at) VALUES (?1, ?2, ?3)",
         params![keys::token_hash(&token), player, now],
     )?;
     Ok(token)
 }
 
-/// Whom a game token belongs to.
-pub fn player(tx: &Transaction, app: &App, hash: &[u8; 32]) -> Result<Player, Error> {
-    let open = app.settings.sign_in == SignIn::Open;
-    tx.prepare_cached(
-        "SELECT p.id, p.name FROM tokens t JOIN players p ON p.id = t.player_id
-         WHERE t.hash = ?1 AND p.blocked = 0 AND p.deleted_at IS NULL AND NOT (p.test = 1 AND ?2)",
-    )?
-    .query_row(params![hash, open], |row| {
-        Ok(Player {
-            id: row.get(0)?,
-            name: row.get(1)?,
+/// Whom a game token belongs to. Notes that it was used, so this needs a transaction that writes.
+pub fn player(tx: &Transaction, app: &App, hash: &[u8; 32], now: i64) -> Result<Player, Error> {
+    let player = tx
+        .prepare_cached(
+            "SELECT p.id, p.name, p.github_id FROM tokens t JOIN players p ON p.id = t.player_id
+             WHERE t.hash = ?1 AND t.used_at > ?2 AND p.blocked = 0 AND p.deleted_at IS NULL",
+        )?
+        .query_row(params![hash, now - UNUSED], |row| {
+            Ok(Player {
+                id: row.get(0)?,
+                name: row.get(1)?,
+                github_id: row.get(2)?,
+            })
         })
-    })
-    .optional()?
-    .ok_or_else(signed_out)
+        .optional()?
+        .filter(|player| match player.github_id {
+            Some(id) => may_sign_in(app, id),
+            // A test account.
+            None => app.settings.sign_in != SignIn::Open,
+        })
+        .ok_or_else(signed_out)?;
+    tx.prepare_cached("UPDATE tokens SET used_at = ?2 WHERE hash = ?1 AND used_at <= ?2 - 3600")?
+        .execute(params![hash, now])?;
+    Ok(player)
+}
+
+/// How many tokens a player has besides this one.
+pub fn others(tx: &Transaction, player: i64, hash: &[u8; 32], now: i64) -> rusqlite::Result<u32> {
+    tx.query_row(
+        "SELECT count(*) FROM tokens WHERE player_id = ?1 AND hash <> ?2 AND used_at > ?3",
+        params![player, hash, now - UNUSED],
+        |row| row.get(0),
+    )
 }
 
 pub fn signed_out() -> Error {
@@ -283,18 +402,30 @@ pub fn signed_out() -> Error {
     )
 }
 
-/// Deletes an account. Its warriors stay, without a name.
+/// Deletes an account. Its warriors stay, without a name. `key` recognises its GitHub account until
+/// it may come back.
 pub fn delete_account(
     tx: &Transaction,
     player: i64,
+    key: Option<[u8; 32]>,
     now: i64,
-    blocked_key: Option<[u8; 32]>,
 ) -> rusqlite::Result<()> {
     tx.execute("DELETE FROM tokens WHERE player_id = ?1", [player])?;
     tx.execute(
-        "UPDATE players SET github_id = NULL, name = '', deleted_at = ?2, blocked_key = ?3
+        "UPDATE players SET github_id = NULL, name = '', deleted_at = ?2, github_key = ?3
          WHERE id = ?1",
-        params![player, now, blocked_key],
+        params![player, now, key],
     )?;
+    Ok(())
+}
+
+/// Erases what has had its time: keys of deleted accounts that may come back, and unused tokens.
+pub fn tidy(conn: &Connection, now: i64) -> rusqlite::Result<()> {
+    conn.execute(
+        "UPDATE players SET github_key = NULL
+         WHERE github_key IS NOT NULL AND blocked = 0 AND deleted_at <= ?1",
+        [now - AWAY],
+    )?;
+    conn.execute("DELETE FROM tokens WHERE used_at <= ?1", [now - UNUSED])?;
     Ok(())
 }

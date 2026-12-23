@@ -1,3 +1,5 @@
+use serde_json::json;
+
 use super::*;
 
 #[test]
@@ -40,7 +42,14 @@ fn clearing_the_test_data() {
     assert_eq!(after, before);
     let ladders = world.read("/v1/ladders");
     assert_eq!(ladders["past_weeks"].as_array().unwrap().len(), 0);
-    assert_eq!(ladders["ladders"][2]["id"], "week-2");
+    // The weeks begin at the beginning.
+    let week = &ladders["ladders"][2];
+    let first = &segfight_core::rulesets::weekly()[0];
+    assert_eq!(
+        (&week["id"], &week["rules"]["id"]),
+        (&json!("week-1"), &json!(first.id))
+    );
+    assert!(!world.played("week-1").is_empty());
     let left = "SELECT (SELECT count(*) FROM players) + (SELECT count(*) FROM tokens)
         + (SELECT count(*) FROM warriors WHERE player_id IS NOT NULL OR active = 0)
         + (SELECT count(*) FROM final_standings)";

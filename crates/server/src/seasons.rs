@@ -92,14 +92,20 @@ pub fn next_monday(now: i64) -> i64 {
 pub fn start(conn: &mut Connection, now: i64) -> rusqlite::Result<()> {
     change_week_if_due(conn, now)?;
     let tx = conn.transaction_with_behavior(TransactionBehavior::Immediate)?;
-    let opened = open(&tx)?;
+    open_ladders(&tx, now)?;
+    tx.commit()
+}
+
+/// The same inside the caller's transaction, without looking whether the week is over.
+pub fn open_ladders(tx: &Connection, now: i64) -> rusqlite::Result<()> {
+    let opened = open(tx)?;
     let missing = |ladder| !opened.iter().any(|season| season.ladder == ladder);
     if missing("classic") {
-        begin(&tx, "classic", "classic", rulesets::classic(), now, None)?;
+        begin(tx, "classic", "classic", rulesets::classic(), now, None)?;
     }
     if missing("experimental") {
         begin(
-            &tx,
+            tx,
             "experimental",
             "experimental",
             rulesets::experimental(),
@@ -109,12 +115,12 @@ pub fn start(conn: &mut Connection, now: i64) -> rusqlite::Result<()> {
     }
     if missing("weekly") {
         let first = &rulesets::weekly()[0];
-        begin(&tx, "week-1", "weekly", first, now, Some(next_monday(now)))?;
+        begin(tx, "week-1", "weekly", first, now, Some(next_monday(now)))?;
     }
     for season in opened {
-        house::enter(&tx, season.id, &season.rules, now)?;
+        house::enter(tx, season.id, &season.rules, now)?;
     }
-    tx.commit()
+    Ok(())
 }
 
 fn begin(

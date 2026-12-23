@@ -17,6 +17,7 @@ use segfight_core::{ENGINE_VERSION, Outcome, Setup, Warrior, assemble};
 use crate::clock::Clock;
 use crate::db;
 use crate::seasons::{self, Season};
+use crate::sign_in;
 use crate::table::{Job, Standing, Table, random};
 
 /// Seconds a finished week has for its outstanding matches.
@@ -26,6 +27,8 @@ const LAST_MATCHES: i64 = 10 * 60;
 const BATCH: usize = 100;
 /// Matches kept of a warrior whose matches no longer count.
 const KEPT: usize = 20;
+/// Seconds between two looks for accounts and tokens that have had their time.
+const TIDYING: i64 = 60 * 60;
 /// How often it looks for something to do while it rests.
 const REST: Duration = Duration::from_millis(200);
 
@@ -110,6 +113,8 @@ pub struct Scheduler {
     seen: Option<i64>,
     /// Changes when somebody deletes matches behind the scheduler's back.
     generation: Option<String>,
+    /// When accounts and tokens were last tidied.
+    tidied: i64,
     plays: Vec<Play>,
 }
 
@@ -126,6 +131,7 @@ impl Scheduler {
             stop,
             seen: None,
             generation: None,
+            tidied: 0,
             plays: Vec::new(),
         })
     }
@@ -135,6 +141,10 @@ impl Scheduler {
         let now = self.clock.now();
         if seasons::change_week_if_due(&mut self.conn, now)? {
             self.seen = None;
+        }
+        if now >= self.tidied + TIDYING {
+            sign_in::tidy(&self.conn, now)?;
+            self.tidied = now;
         }
         self.sync()?;
         let over = self.plays.iter().position(|play| {

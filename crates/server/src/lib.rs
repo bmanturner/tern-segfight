@@ -24,6 +24,7 @@ use std::net::SocketAddr;
 use std::sync::Arc;
 use std::time::Duration;
 
+use rusqlite::Connection;
 use tokio::net::TcpListener;
 use tokio::runtime::{Builder, Runtime};
 use tokio::sync::oneshot;
@@ -59,17 +60,31 @@ pub struct Server {
     scheduler: scheduler::Running,
 }
 
+/// Brings the database in line with the settings and the time.
+fn prepare(conn: &mut Connection, settings: &Settings, now: i64) -> Result<(), String> {
+    let broken = |error| format!("cannot prepare the database: {error}");
+    if db::get_meta(conn, "secret").map_err(broken)?.is_none() {
+        db::set_meta(conn, "secret", &keys::fingerprint(&settings.secret)).map_err(broken)?;
+    }
+    db::check_secret(conn, &settings.secret)?;
+    let open = settings.sign_in == SignIn::Open;
+    db::set_meta(conn, "sign_in", if open { "open" } else { "limited" }).map_err(broken)?;
+    if open {
+        conn.execute(
+            "UPDATE warriors SET active = 0
+             WHERE active = 1 AND player_id IN (SELECT id FROM players WHERE test = 1)
+                 AND season_id IN (SELECT id FROM seasons WHERE frozen_at IS NULL)",
+            [],
+        )
+        .map_err(broken)?;
+    }
+    seasons::start(conn, now).map_err(broken)
+}
+
 impl Server {
     pub fn start(settings: Settings, clock: Clock) -> Result<Server, String> {
         let mut conn = db::open(&settings.db, true)?;
-        let sign_in = if settings.sign_in == SignIn::Open {
-            "open"
-        } else {
-            "limited"
-        };
-        db::set_meta(&conn, "sign_in", sign_in)
-            .and_then(|()| seasons::start(&mut conn, clock.now()))
-            .map_err(|error| format!("cannot prepare the database: {error}"))?;
+        prepare(&mut conn, &settings, clock.now())?;
         let runtime = Builder::new_multi_thread()
             .max_blocking_threads(32)
             .enable_all()

@@ -10,7 +10,8 @@ CREATE TABLE players (
     test INTEGER NOT NULL DEFAULT 0,
     name_hidden INTEGER NOT NULL DEFAULT 0,
     blocked INTEGER NOT NULL DEFAULT 0,
-    blocked_key BLOB UNIQUE, -- HMAC of the GitHub id, only for blocked players who are deleted
+    -- HMAC of a deleted player's GitHub id: for good if blocked, otherwise until they may return.
+    github_key BLOB UNIQUE,
     created_at INTEGER NOT NULL,
     deleted_at INTEGER
 ) STRICT;
@@ -18,12 +19,12 @@ CREATE TABLE players (
 CREATE TABLE tokens (
     hash BLOB PRIMARY KEY, -- SHA-256
     player_id INTEGER NOT NULL REFERENCES players (id) ON DELETE CASCADE,
-    created_at INTEGER NOT NULL
+    used_at INTEGER NOT NULL -- to the hour
 ) STRICT, WITHOUT ROWID;
 CREATE INDEX tokens_player ON tokens (player_id);
 
 CREATE TABLE seasons (
-    id INTEGER PRIMARY KEY,
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT NOT NULL UNIQUE,
     ladder TEXT NOT NULL CHECK (ladder IN ('classic', 'experimental', 'weekly')),
     rules TEXT NOT NULL,

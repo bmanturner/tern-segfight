@@ -27,7 +27,7 @@ segfight-server admin hide-warrior WARRIOR_ID    take a warrior out of sight; un
 segfight-server admin block PLAYER_ID            keep a player out; undo with unblock
 segfight-server admin delete-account PLAYER_ID --yes
 segfight-server admin next-week                  end the current week now
-segfight-server admin clear-test-data --yes      delete all players, their warriors and past weeks
+segfight-server admin clear-test-data --yes      delete all players and start again at week 1
 segfight-server admin backup PATH                copy the database, also while the server runs
 segfight-server admin check-db PATH              examine a copy without changing it
 ";
@@ -101,7 +101,7 @@ fn command(tx: &Transaction, args: &[&str], now: i64, out: &mut dyn Write) -> Ou
                 .map_err(text)?;
             let gone: bool = tx
                 .query_row(
-                    "SELECT deleted_at IS NOT NULL AND blocked_key IS NULL FROM players WHERE id = ?1",
+                    "SELECT deleted_at IS NOT NULL AND github_key IS NULL AND test = 0 FROM players WHERE id = ?1",
                     [id],
                     |row| row.get(0),
                 )
@@ -110,8 +110,8 @@ fn command(tx: &Transaction, args: &[&str], now: i64, out: &mut dyn Write) -> Ou
                 say(
                     out,
                     format_args!(
-                        "The warriors are off the ladders. This account was deleted before, so its \
-                         GitHub account is unknown and can sign in again."
+                        "The warriors are off the ladders. This account was deleted more than 30 \
+                         days ago, so its GitHub account is unknown and can sign in again."
                     ),
                 )?;
             }
@@ -119,15 +119,14 @@ fn command(tx: &Transaction, args: &[&str], now: i64, out: &mut dyn Write) -> Ou
         }
         ["unblock", id] => change(
             tx,
-            "UPDATE players SET blocked = 0, blocked_key = NULL WHERE id = ?1",
+            "UPDATE players SET blocked = 0 WHERE id = ?1",
             id,
             "player",
         ),
         ["delete-account", id, "--yes"] => {
             let (id, github_id): (i64, Option<i64>) = tx
                 .query_row(
-                    "SELECT id, CASE WHEN blocked = 1 THEN github_id END FROM players
-                     WHERE id = ?1 AND deleted_at IS NULL",
+                    "SELECT id, github_id FROM players WHERE id = ?1 AND deleted_at IS NULL",
                     [id],
                     |row| Ok((row.get(0)?, row.get(1)?)),
                 )
@@ -135,10 +134,14 @@ fn command(tx: &Transaction, args: &[&str], now: i64, out: &mut dyn Write) -> Ou
                 .map_err(text)?
                 .ok_or_else(|| format!("there is no player {id}"))?;
             let key = match github_id {
-                Some(github_id) => Some(keys::blocked_key(&secret_from_env()?, github_id)),
+                Some(github_id) => {
+                    let secret = secret_from_env()?;
+                    db::check_secret(tx, &secret)?;
+                    Some(keys::github_key(&secret, github_id))
+                }
                 None => None,
             };
-            delete_account(tx, id, now, key).map_err(text)
+            delete_account(tx, id, key, now).map_err(text)
         }
         ["next-week"] => {
             let name = seasons::change_week(tx, now).map_err(text)?;
@@ -146,7 +149,7 @@ fn command(tx: &Transaction, args: &[&str], now: i64, out: &mut dyn Write) -> Ou
         }
         ["clear-test-data", "--yes"] => {
             refuse_if_open(tx)?;
-            clear_test_data(tx).map_err(text)
+            clear_test_data(tx, now).map_err(text)
         }
         ["list", "players"] => list(
             tx,
@@ -214,16 +217,18 @@ fn change(tx: &Transaction, sql: &str, id: &str, what: &str) -> Outcome {
     }
 }
 
-fn clear_test_data(tx: &Transaction) -> rusqlite::Result<()> {
+fn clear_test_data(tx: &Transaction, now: i64) -> rusqlite::Result<()> {
     tx.execute_batch(
         "DELETE FROM final_standings;
          DELETE FROM matches;
          DELETE FROM ratings;
          DELETE FROM warriors WHERE player_id IS NOT NULL OR active = 0
-             OR season_id IN (SELECT id FROM seasons WHERE closed_at IS NOT NULL);
+             OR season_id IN (SELECT id FROM seasons WHERE ladder = 'weekly');
          DELETE FROM players;
-         DELETE FROM seasons WHERE closed_at IS NOT NULL;",
+         DELETE FROM seasons WHERE ladder = 'weekly';",
     )?;
+    // The weeks begin again at the first.
+    seasons::open_ladders(tx, now)?;
     // Tells the scheduler that matches it remembers are gone.
     db::set_meta(tx, "generation", &format!("{:016x}", random()))
 }

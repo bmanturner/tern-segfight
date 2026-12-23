@@ -72,7 +72,7 @@ impl Failures {
 }
 
 pub fn submit(app: &Arc<App>, token: [u8; 32], wanted: Submission) -> Result<Entered, Error> {
-    let (player, season) = app.db.read(|tx, now| {
+    let (player, season) = app.db.write(|tx, now| {
         let entry = may_enter(tx, app, &token, &wanted, now)?;
         app.failures.check(entry.0, now)?;
         Ok::<_, Error>(entry)
@@ -172,7 +172,7 @@ fn may_enter(
     wanted: &Submission,
     now: i64,
 ) -> Result<(i64, Season), Error> {
-    let player = sign_in::player(tx, app, token)?.id;
+    let player = sign_in::player(tx, app, token, now)?.id;
     if !["classic", "experimental", "weekly"].contains(&&*wanted.ladder) {
         return Err(Error::bad_request(
             "The ladder must be classic, experimental or weekly.",

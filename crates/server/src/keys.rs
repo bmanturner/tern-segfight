@@ -9,7 +9,7 @@ const TOKEN_PREFIX: &str = "sgf_";
 pub fn random_id() -> String {
     let mut bytes = [0; 32];
     getrandom::fill(&mut bytes).expect("the system has random numbers");
-    bytes.iter().map(|byte| format!("{byte:02x}")).collect()
+    hex(&bytes)
 }
 
 pub fn new_token() -> String {
@@ -21,10 +21,23 @@ pub fn token_hash(token: &str) -> [u8; 32] {
     Sha256::digest(token.as_bytes()).into()
 }
 
-/// Recognises a blocked GitHub account after its id has been deleted.
-pub fn blocked_key(secret: &str, github_id: i64) -> [u8; 32] {
+/// Recognises a GitHub account after its id has been deleted.
+pub fn github_key(secret: &str, github_id: i64) -> [u8; 32] {
+    hmac(secret, &format!("github account {github_id}"))
+}
+
+/// Tells whether a secret is the same as before without keeping it.
+pub fn fingerprint(secret: &str) -> String {
+    hex(&hmac(secret, "fingerprint"))
+}
+
+fn hmac(secret: &str, text: &str) -> [u8; 32] {
     let mut mac = <Hmac<Sha256> as KeyInit>::new_from_slice(secret.as_bytes())
         .expect("HMAC takes a key of any length");
-    mac.update(format!("blocked github account {github_id}").as_bytes());
+    mac.update(text.as_bytes());
     mac.finalize().into_bytes().into()
+}
+
+fn hex(bytes: &[u8]) -> String {
+    bytes.iter().map(|byte| format!("{byte:02x}")).collect()
 }

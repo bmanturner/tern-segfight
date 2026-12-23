@@ -248,10 +248,24 @@ fn client(app: &App, headers: &HeaderMap, socket: SocketAddr) -> IpAddr {
         .and_then(|value| value.to_str().ok()?.parse::<IpAddr>().ok())
         .unwrap_or(socket.ip());
     match address.to_canonical() {
-        // One customer usually has all addresses that share the first half.
-        IpAddr::V6(v6) => Ipv6Addr::from_bits(v6.to_bits() >> 64 << 64).into(),
+        // One customer can have all addresses that share the first 48 bits.
+        IpAddr::V6(v6) => Ipv6Addr::from_bits(v6.to_bits() >> 80 << 80).into(),
         v4 => v4,
     }
+}
+
+/// Refuses requests a web page makes, since visitors would use up the sign-ins without knowing.
+/// Browsers always send one of these headers with a POST; the plugin sends neither.
+fn refuse_browsers(headers: &HeaderMap) -> Result<(), Error> {
+    let site = headers.get("sec-fetch-site");
+    if headers.contains_key(header::ORIGIN) || site.is_some_and(|site| site != "none") {
+        return Err(Error::new(
+            StatusCode::FORBIDDEN,
+            "not_from_browsers",
+            "Sign in from the Segfight plugin, not from a web page.",
+        ));
+    }
+    Ok(())
 }
 
 async fn start_sign_in(
@@ -259,11 +273,17 @@ async fn start_sign_in(
     ConnectInfo(socket): ConnectInfo<SocketAddr>,
     headers: HeaderMap,
 ) -> Answer<Started> {
+    refuse_browsers(&headers)?;
     let address = client(&app, &headers, socket);
     sign_in::start(app, address).await.map(Json)
 }
 
-async fn poll_sign_in(State(app): Shared, Path(flow): Path<String>) -> Answer<Status> {
+async fn poll_sign_in(
+    State(app): Shared,
+    Path(flow): Path<String>,
+    headers: HeaderMap,
+) -> Answer<Status> {
+    refuse_browsers(&headers)?;
     sign_in::poll(app, flow).await.map(Json)
 }
 
@@ -297,8 +317,8 @@ struct Nothing {}
 async fn sign_out(State(app): Shared, headers: HeaderMap) -> Answer<Nothing> {
     let token = token(&headers)?;
     blocking(move || {
-        app.db.write(|tx, _| {
-            sign_in::player(tx, &app, &token)?;
+        app.db.write(|tx, now| {
+            sign_in::player(tx, &app, &token, now)?;
             tx.execute("DELETE FROM tokens WHERE hash = ?1", [token])?;
             Ok(Json(Nothing {}))
         })
@@ -309,8 +329,8 @@ async fn sign_out(State(app): Shared, headers: HeaderMap) -> Answer<Nothing> {
 async fn sign_out_all(State(app): Shared, headers: HeaderMap) -> Answer<Nothing> {
     let token = token(&headers)?;
     blocking(move || {
-        app.db.write(|tx, _| {
-            let player = sign_in::player(tx, &app, &token)?;
+        app.db.write(|tx, now| {
+            let player = sign_in::player(tx, &app, &token, now)?;
             tx.execute("DELETE FROM tokens WHERE player_id = ?1", [player.id])?;
             Ok(Json(Nothing {}))
         })
@@ -321,16 +341,22 @@ async fn sign_out_all(State(app): Shared, headers: HeaderMap) -> Answer<Nothing>
 #[derive(Serialize)]
 struct Me {
     player: Player,
+    /// Other tokens of the player that still work.
+    other_sign_ins: u32,
     warriors: Vec<OwnWarrior>,
 }
 
 async fn me(State(app): Shared, headers: HeaderMap) -> Answer<Me> {
     let token = token(&headers)?;
     blocking(move || {
-        app.db.read(|tx, _| {
-            let player = sign_in::player(tx, &app, &token)?;
+        app.db.write(|tx, now| {
+            let player = sign_in::player(tx, &app, &token, now)?;
             let warriors = views::own_warriors(tx, player.id)?;
-            Ok(Json(Me { player, warriors }))
+            Ok(Json(Me {
+                other_sign_ins: sign_in::others(tx, player.id, &token, now)?,
+                player,
+                warriors,
+            }))
         })
     })
     .await
@@ -341,24 +367,34 @@ struct Confirmation {
     confirm: String,
 }
 
+#[derive(Serialize)]
+struct Deleted {
+    /// When the GitHub account may sign in again. Test accounts have none.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    until: Option<i64>,
+}
+
 async fn delete_me(
     State(app): Shared,
     headers: HeaderMap,
     bytes: Result<Bytes, BytesRejection>,
-) -> Answer<Nothing> {
+) -> Answer<Deleted> {
     let token = token(&headers)?;
     let confirmed = body::<Confirmation>(bytes).is_ok_and(|body| body.confirm == "delete");
     blocking(move || {
         app.db.write(|tx, now| {
-            let player = sign_in::player(tx, &app, &token)?;
+            let player = sign_in::player(tx, &app, &token, now)?;
             if !confirmed {
                 return Err(Error::bad_request(
                     "To delete the account, send \"confirm\": \"delete\".",
                 ));
             }
-            // Only players who are not blocked get here, so nothing of the GitHub id is kept.
-            sign_in::delete_account(tx, player.id, now, None)?;
-            Ok(Json(Nothing {}))
+            let secret = &app.settings.secret;
+            let key = player.github_id.map(|id| keys::github_key(secret, id));
+            sign_in::delete_account(tx, player.id, key, now)?;
+            Ok(Json(Deleted {
+                until: key.map(|_| now + sign_in::AWAY),
+            }))
         })
     })
     .await
