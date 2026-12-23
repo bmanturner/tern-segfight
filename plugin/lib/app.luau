@@ -358,14 +358,14 @@ function app.new(out: Outside)
 				else
 					finish_sign_in("expired")
 				end
-			elseif status ~= 200 then
+			elseif status ~= 200 or type(answer) ~= "table" then
 				finish_sign_in("failed", complaint(status, answer))
 			elseif answer.status == "pending" then
 				this.interval = math.clamp(tonumber(answer.interval) or this.interval, 1, 60)
 				out.after(this.interval * 1000, function()
 					poll_sign_in(this)
 				end)
-			elseif answer.status == "done" then
+			elseif answer.status == "done" and type(answer.token) == "string" and type(answer.player) == "table" then
 				token = answer.token
 				me = { player = answer.player, warriors = {} }
 				finish_sign_in("done")
@@ -706,7 +706,7 @@ function app.new(out: Outside)
 			local entry = pane.about.entry
 			local season = season_of(entry.season)
 			out.helper(
-				{ "rival", entry.name },
+				{ "rival", entry.name, "--rules", if season then season.rules.id else "classic" },
 				entry.source,
 				waiting(pane, "Saving it.", function(ok, why)
 					if ok then

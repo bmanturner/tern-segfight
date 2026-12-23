@@ -421,7 +421,10 @@ fn plugin(options: &Options, words: &[&str]) -> Result<Value, String> {
             home.save_rules(&rules)?;
             Ok(json!({ "id": rules.id }))
         }
-        ["rival", name] => Ok(json!({ "file": home.save_rival(name, &stdin()?)? })),
+        ["rival", name] => {
+            let rules = home.rules(&options.rules)?;
+            Ok(json!({ "file": home.save_rival(name, &stdin()?, &rules)? }))
+        }
         ["token", "get"] => Ok(home
             .token()?
             .map_or(json!({}), |token| json!({ "token": token }))),
