@@ -15,6 +15,18 @@ Merging does it, when the change touches the server. **Actions → deploy → Ru
 
 If the new version is bad, run **ops** with `roll-back`, then revert the change on main. Otherwise the next deploy brings it back.
 
+## Change the database
+
+A new column or table is a **migration**: a small SQL file that the live server runs once, when it starts with it.
+
+1. Add `crates/server/migrations/003-what-it-does.sql`, with the next number. The top of `crates/server/src/migrations.rs` has the rules.
+2. Name it in `ALL` in that file.
+3. `cargo test -p segfight-server` runs it on a small database from launch, with something in every table.
+
+All that is due runs as one step. If any of it fails, the database stays as it was, the new server does not start, and `roll-back` brings the old one back.
+
+Once a migration has run, `roll-back` to a build before it no longer works: the older server refuses the newer database. Fix it with another change. The server also keeps a copy from just before, for seven days, but going back to that loses everything since; only @bmanturner can.
+
 ## Release the plugin
 
 Players' copies install a new version by themselves within hours, so try your change in Tern first (`./scripts/build-helper.sh`, then `./scripts/try-plugin.sh`; the end of `AGENTS.md` says how to look at it without disturbing the Tern you work in).
@@ -49,10 +61,15 @@ A warrior's number is `warrior` in https://segfight.foglet.io/v1/seasons/classic
 ## Never
 
 - **Change `SEGFIGHT_SECRET`** at Fly. The database belongs to that one value.
-- **Raise `SCHEMA_VERSION`** in `crates/server/src/db.rs` without a migration. The server refuses a database of another version, and stays down.
+- **Change a migration that is on main.** The live server has run it and will not run it again. Add another.
 - **Run a second machine.** The database is a file on one disk.
 - **Change a ruleset that has been played**, or how a match comes out, without what `AGENTS.md` asks for.
 
 ## Ask @bmanturner
 
-He owns what a repository cannot hold: the Fly account and its bill, the domain, the GitHub app players sign in with, and this repository's settings and secrets. Also ask him to restore the database from a snapshot: that replaces the disk, and there is no button for it.
+He owns what a repository cannot hold: the Fly account and its bill, the domain, the GitHub app players sign in with, and this repository's settings and secrets. Also ask him to restore the database: there is no button for it.
+
+- **From the copy a migration left**:
+  `flyctl ssh console -a segfight -C "segfight-server admin restore 003 --yes"`
+  and then `roll-back` to the last release before that migration (`status` lists them). The server goes back to the copy when it starts, so a build that has the migration would only run it again.
+- **From one of Fly's snapshots**, which replaces the disk. Nobody has tried that yet.

@@ -228,7 +228,7 @@ mod tests {
     #[test]
     fn weeks_go_through_the_list_and_begin_again() {
         let mut conn = Connection::open_in_memory().unwrap();
-        conn.execute_batch(include_str!("schema.sql")).unwrap();
+        crate::migrations::upgrade(&mut conn, "".as_ref(), 0).unwrap();
         let monday = 1_798_416_000;
         let mut now = monday - 5 * 24 * 60 * 60; // a Wednesday
         start(&mut conn, &[], now).unwrap();
@@ -256,7 +256,7 @@ mod tests {
     #[test]
     fn a_ruleset_that_left_the_list_does_not_stop_the_weeks() {
         let mut conn = Connection::open_in_memory().unwrap();
-        conn.execute_batch(include_str!("schema.sql")).unwrap();
+        crate::migrations::upgrade(&mut conn, "".as_ref(), 0).unwrap();
         start(&mut conn, &[], 0).unwrap();
         let gone = Rules {
             id: "gone".into(),

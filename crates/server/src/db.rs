@@ -8,48 +8,59 @@ use rusqlite::{Connection, OpenFlags, OptionalExtension, Transaction, Transactio
 
 use crate::clock::Clock;
 use crate::keys;
+use crate::migrations;
 use crate::seasons;
 use crate::settings::House;
 
-const SCHEMA_VERSION: i64 = 2;
+/// Opens the server's database: makes it if there is none, goes back to a
+/// copy if an admin wants that, and brings an old one up to date.
+pub fn open_or_create(path: &Path, now: i64) -> Result<Connection, String> {
+    migrations::take_restored(path)?;
+    let mut conn = connect(path, true)?;
+    migrations::upgrade(&mut conn, path, now)?;
+    check(conn, path)
+}
 
-/// Opens the database, creating it if `create` says so.
-pub fn open(path: &Path, create: bool) -> Result<Connection, String> {
+/// Opens a database that is there and up to date.
+pub fn open(path: &Path) -> Result<Connection, String> {
+    check(connect(path, false)?, path)
+}
+
+fn check(conn: Connection, path: &Path) -> Result<Connection, String> {
+    let path = path.display();
+    match migrations::version(&conn) {
+        Ok(migrations::LATEST) => Ok(conn),
+        Ok(0) => Err(format!("{path} is not a Segfight database")),
+        Ok(version) if version > migrations::LATEST => Err(format!(
+            "{path} belongs to a newer version of Segfight (layout {version}, not {})",
+            migrations::LATEST
+        )),
+        Ok(version) => Err(format!(
+            "{path} is from an older version of Segfight (layout {version}, not {}); \
+             the server upgrades it when it starts",
+            migrations::LATEST
+        )),
+        Err(error) => Err(format!("cannot open {path}: {error}")),
+    }
+}
+
+/// Opens the file, whatever is in it.
+pub fn connect(path: &Path, create: bool) -> Result<Connection, String> {
     let mut flags = OpenFlags::SQLITE_OPEN_READ_WRITE | OpenFlags::SQLITE_OPEN_NO_MUTEX;
     if create {
         flags |= OpenFlags::SQLITE_OPEN_CREATE;
     }
-    let broken = |error: rusqlite::Error| format!("cannot open {}: {error}", path.display());
-    let mut conn = Connection::open_with_flags(path, flags).map_err(broken)?;
-    prepare(&mut conn, create).map_err(broken)?;
-    match conn.pragma_query_value(None, "user_version", |row| row.get(0)) {
-        Ok(SCHEMA_VERSION) => Ok(conn),
-        Ok(0) => Err(format!("{} is not a Segfight database", path.display())),
-        Ok(_) => Err(format!(
-            "{} was made by another version of Segfight",
-            path.display()
-        )),
-        Err(error) => Err(broken(error)),
-    }
-}
-
-fn prepare(conn: &mut Connection, create: bool) -> rusqlite::Result<()> {
-    conn.busy_timeout(Duration::from_secs(5))?;
-    conn.pragma_update(None, "journal_mode", "WAL")?;
-    conn.pragma_update(None, "synchronous", "FULL")?;
-    conn.pragma_update(None, "foreign_keys", true)?;
-    // Deleted names and ids are overwritten, not just forgotten.
-    conn.pragma_update(None, "secure_delete", true)?;
-    if create {
-        let tx = conn.transaction_with_behavior(TransactionBehavior::Immediate)?;
-        let version: i64 = tx.pragma_query_value(None, "user_version", |row| row.get(0))?;
-        if version == 0 {
-            tx.execute_batch(include_str!("schema.sql"))?;
-            tx.pragma_update(None, "user_version", SCHEMA_VERSION)?;
-        }
-        tx.commit()?;
-    }
-    Ok(())
+    let open = || -> rusqlite::Result<Connection> {
+        let conn = Connection::open_with_flags(path, flags)?;
+        conn.busy_timeout(Duration::from_secs(5))?;
+        conn.pragma_update(None, "journal_mode", "WAL")?;
+        conn.pragma_update(None, "synchronous", "FULL")?;
+        conn.pragma_update(None, "foreign_keys", true)?;
+        // Deleted names and ids are overwritten, not just forgotten.
+        conn.pragma_update(None, "secure_delete", true)?;
+        Ok(conn)
+    };
+    open().map_err(|error| format!("cannot open {}: {error}", path.display()))
 }
 
 pub fn get_meta(conn: &Connection, key: &str) -> rusqlite::Result<Option<String>> {

@@ -11,6 +11,7 @@ use rusqlite::{
 use crate::clock::Clock;
 use crate::db;
 use crate::keys;
+use crate::migrations;
 use crate::names;
 use crate::seasons;
 use crate::settings::{House, SignIn, db_from_env, secret_from_env, sign_in_from_env};
@@ -31,6 +32,7 @@ segfight-server admin next-week                  end the current week now
 segfight-server admin clear-test-data --yes      delete all players and start again at week 1
 segfight-server admin backup PATH                copy the database, also while the server runs
 segfight-server admin check-db PATH              examine a copy without changing it
+segfight-server admin restore NUMBER --yes       go back to the copy from before that migration at the next start
 ";
 
 type Outcome = Result<(), String>;
@@ -59,7 +61,18 @@ pub fn run(args: &[&str], place: &Place, clock: &Clock, out: &mut dyn Write) -> 
     if let ["check-db", path] = args {
         return check_db(Path::new(path), out).map_err(|error| error.to_string())?;
     }
-    let mut conn = db::open(place.db.as_ref().map_err(String::clone)?, false)?;
+    if let ["restore", number, "--yes"] = args {
+        let secret = place.secret.as_ref().map_err(String::clone)?;
+        migrations::restore(place.db.as_ref().map_err(String::clone)?, number, |conn| {
+            find_damage(conn).map_err(|error| error.to_string())??;
+            db::check_secret(conn, secret)
+        })?;
+        return say(
+            out,
+            format_args!("When the server next starts, everything since that copy is gone."),
+        );
+    }
+    let mut conn = db::open(place.db.as_ref().map_err(String::clone)?)?;
     if let ["backup", path] = args {
         return conn
             .execute("VACUUM INTO ?1", [path])
@@ -203,7 +216,7 @@ fn command(
              FROM seasons ORDER BY id)",
             out,
         ),
-        ["delete-account", _] | ["clear-test-data"] => {
+        ["delete-account", _] | ["clear-test-data"] | ["restore", _] => {
             Err("this cannot be undone; add --yes if you mean it".into())
         }
         _ => Err(format!("the commands are:\n{USAGE}")),
@@ -301,8 +314,7 @@ fn list(conn: &Connection, sql: &str, out: &mut dyn Write) -> Outcome {
     Ok(())
 }
 
-fn check_db(path: &Path, out: &mut dyn Write) -> rusqlite::Result<Outcome> {
-    let conn = Connection::open_with_flags(path, OpenFlags::SQLITE_OPEN_READ_ONLY)?;
+fn find_damage(conn: &Connection) -> rusqlite::Result<Outcome> {
     let problems: Vec<String> = conn
         .prepare("PRAGMA integrity_check")?
         .query_map([], |row| row.get(0))?
@@ -317,6 +329,14 @@ fn check_db(path: &Path, out: &mut dyn Write) -> rusqlite::Result<Outcome> {
         return Ok(Err(
             "the database is damaged: some rows point at rows that are missing".into(),
         ));
+    }
+    Ok(Ok(()))
+}
+
+fn check_db(path: &Path, out: &mut dyn Write) -> rusqlite::Result<Outcome> {
+    let conn = Connection::open_with_flags(path, OpenFlags::SQLITE_OPEN_READ_ONLY)?;
+    if let Err(damage) = find_damage(&conn)? {
+        return Ok(Err(damage));
     }
     let mut report = String::from("The database is sound.\n");
     for table in [

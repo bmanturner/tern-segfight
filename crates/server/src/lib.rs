@@ -9,6 +9,7 @@ mod error;
 mod github;
 mod house;
 mod keys;
+mod migrations;
 mod names;
 mod page;
 mod rating;
@@ -88,7 +89,7 @@ fn prepare(conn: &mut Connection, settings: &Settings, now: i64) -> Result<(), S
 
 impl Server {
     pub fn start(settings: Settings, clock: Clock) -> Result<Server, String> {
-        let mut conn = db::open(&settings.db, true)?;
+        let mut conn = db::open_or_create(&settings.db, clock.now())?;
         prepare(&mut conn, &settings, clock.now())?;
         let runtime = Builder::new_multi_thread()
             .max_blocking_threads(32)

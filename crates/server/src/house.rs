@@ -61,7 +61,7 @@ mod tests {
     #[test]
     fn a_changed_source_replaces_the_earlier_version() {
         let mut conn = Connection::open_in_memory().unwrap();
-        conn.execute_batch(include_str!("schema.sql")).unwrap();
+        crate::migrations::upgrade(&mut conn, "".as_ref(), 0).unwrap();
         seasons::start(&mut conn, &[], 0).unwrap();
         let entered = |conn: &Connection| -> Vec<(i64, String)> {
             conn.prepare(
@@ -103,7 +103,7 @@ mod tests {
     #[test]
     fn the_real_ones_enter_every_season_they_fit() {
         let mut conn = Connection::open_in_memory().unwrap();
-        conn.execute_batch(include_str!("schema.sql")).unwrap();
+        crate::migrations::upgrade(&mut conn, "".as_ref(), 0).unwrap();
         seasons::start(&mut conn, house::SOURCES, 0).unwrap();
         for now in 1..rulesets::weekly().len() {
             seasons::change_week(&conn, house::SOURCES, now as i64).unwrap();

@@ -19,3 +19,5 @@ jobs:
       - uses: ./.github/actions/luau
       - run: rustup toolchain install stable --profile minimal --component rustfmt,clippy && rustup default stable
       - run: ./scripts/check.sh
+        env:
+          MAIN_BEFORE: ${{ github.event.pull_request.base.sha || github.event.before }}

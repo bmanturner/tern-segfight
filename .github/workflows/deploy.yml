@@ -21,6 +21,8 @@ jobs:
       - uses: ./.github/actions/luau
       - run: rustup toolchain install stable --profile minimal --component rustfmt,clippy && rustup default stable
       - run: ./scripts/check.sh
+        env:
+          MAIN_BEFORE: ${{ github.event.pull_request.base.sha || github.event.before }}
       - uses: superfly/flyctl-actions/setup-flyctl@fc53c09e1bc3be6f54706524e3b82c4f462f77be # 1.5
       - run: ./scripts/deploy.sh
         env:
