@@ -32,6 +32,20 @@ function parts.button(parent, key, label, event, value, class)
 	})
 end
 
+-- One of several buttons of which one is on.
+function parts.choice(parent, key, label, event, value, chosen)
+	return button(parent, key, {
+		class = if chosen then "sg-btn sg-on" else "sg-btn",
+		text = label,
+		["aria-pressed"] = if chosen then "true" else "false",
+		on = {
+			click = function(ui, ev)
+				ui.send(ev.key, event, value)
+			end,
+		},
+	})
+end
+
 -- A button that stays in the pane.
 function parts.act(parent, key, label, fn, class)
 	return button(parent, key, {

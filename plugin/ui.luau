@@ -58,7 +58,7 @@ function draw(ui)
 	local playing = model.screen == "match" and model.film ~= nil
 	size.calm = model.calm or still
 	if playing then
-		player.update(ui, model, size.calm, draw)
+		player.update(ui, model, size.width, size.calm, draw)
 	elseif player.showing() then
 		player.close(ui)
 	end
@@ -90,6 +90,9 @@ function draw(ui)
 		if model.screen ~= "menu" then
 			local bar = parts.el(page, "top", "div", "sg-top")
 			parts.back(bar)
+			if playing then
+				player.views(bar)
+			end
 		end
 		if playing then
 			player.render(page, model, size, draw)
@@ -112,7 +115,7 @@ function draw(ui)
 	end
 	if playing ~= claimed then
 		claimed = playing
-		for key, action in { space = "play", left = "earlier", right = "later" } do
+		for key, action in { space = "play", left = "earlier", right = "later", c = "view" } do
 			if playing then
 				ui.shortcut(root_key, key, action)
 			else
@@ -140,7 +143,15 @@ return {
 			if ev.value == "back" then
 				ui.send(ev.key, "back", "")
 			elseif ev.value == "play" then
-				player.toggle(ui, draw)
+				-- A button with the focus takes the space bar as a click.
+				if not parts.buttons[ev.target] then
+					player.toggle(ui, draw)
+				end
+			elseif ev.value == "view" then
+				local next = player.next_view()
+				if next then
+					ui.send(ev.key, "camera", next)
+				end
 			elseif ev.value == "earlier" then
 				player.nudge(ui, -1, draw)
 			elseif ev.value == "later" then
@@ -154,6 +165,10 @@ return {
 		else
 			if ev.ev == "click" then
 				pressed = ev.key
+				-- After a click with the mouse the keys belong to the match again.
+				if claimed and ev.clicks > 0 then
+					ui.focus(root_key)
+				end
 			end
 			view.event(ui, ev)
 		end

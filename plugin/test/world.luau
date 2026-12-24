@@ -99,7 +99,9 @@ function world.new()
 		open_agent = function(ticket, dir, say)
 			table.insert(self.told, { ticket = ticket, dir = dir, say = say })
 		end,
-		open = function() end,
+		open = function(what)
+			table.insert(self.told, what)
+		end,
 		browse = function(url)
 			table.insert(self.told, url)
 		end,

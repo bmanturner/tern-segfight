@@ -1,6 +1,7 @@
 -- Every screen but the match.
 
 local board = require("board")
+local camera = require("camera")
 local parts = require("parts")
 local kit = tern.kit
 local el, button, row = parts.el, parts.button, parts.row
@@ -20,10 +21,11 @@ function pages.menu(page, view, model)
 	local sky = el(page, "sky", "div", "sg-sky")
 	parts.words(sky, "title", "SEGFIGHT", nil, { tag = "h1", tall = math.clamp(wide / 11.9, 24, 92) })
 	local high = if wide < 560 then 80 else 120
+	local layout = board.layout(view.cells or 8000, wide, high)
 	kit.el(sky, "city", "div", {
 		class = `sg-y{high}`,
 		["aria-hidden"] = "true",
-		canvas = board.draw(board.layout(view.cells or 8000, wide, high), {}, {}, 0, 1),
+		canvas = board.draw(layout, camera.city(layout), {}, {}, 0, 1),
 	})
 	pages.strip = {
 		key = kit.el(page, "strip", "div", { class = "sg-strip sg-y40", ["aria-hidden"] = "true" }).key,
@@ -119,6 +121,7 @@ function pages.warrior(page, view, model)
 	parts.notes(page, model)
 	local bar = el(page, "actions", "div", "sg-bar")
 	button(bar, "agent", "Open my agent", "agent", view.name, "sg-go")
+	button(bar, "source", "Open the code", "source", view.name)
 	button(bar, "practise", "Practice match", "practise", view.name)
 
 	parts.section(page, "ladders", "On the ladders")

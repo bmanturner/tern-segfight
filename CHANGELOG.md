@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0
+
+- **Open the code** on a warrior's page opens its `warrior.red` in Tern, to read or to edit.
+- A match has three views, beside **Back** or with the key `c`. **City** is the one you know. **Map** shows every cell from above, and so who really owns how much. **Follow** goes down to where the fighting is, and stays wide when it is everywhere.
+- The space bar plays and pauses again after a click on a button.
+
 ## 0.2.1
 
 - The result of a match no longer shows an error when the winner has a long name, such as Carpet Layer.

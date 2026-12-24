@@ -342,12 +342,20 @@ The signature of both surfaces. A tower means the same in both:
 | | Website, `city.js` | Pane, `board.luau` |
 | --- | --- | --- |
 | Drawn with | WebGL 2, one box in many copies | paths on Tern's canvas |
-| View | flies over the streets, horizon at 0.34 of the height | from above, horizon over the picture, all of memory in sight |
+| View | flies over the streets, horizon at 0.34 of the height | from above, horizon over the picture; City, Map or Follow, see below |
 | Cells in a tower | size / 2000, at least 1 | what fits 12 to 36 columns and 6 to 24 rows |
 | Fading | by 60 frames | by 45 frames, after rising over 3 |
 | Light | smooth | three steps, at 0.15 and 0.55 |
 | On the walls | the first two warriors' own code, on near and lit towers | nothing |
 | First side | the first in the match | always the player |
+
+A match in the pane has three views, as buttons beside Back. The choice is remembered.
+
+- **City**, where everybody starts: all of memory, in towers.
+- **Map:** the same streets from straight above, and every cell for itself. The city shows only the latest write in a tower, so only the map shows truly who owns how much. The player's bars fill a street, a rival's take half of it.
+- **Follow:** the city, and close shots of a quarter of memory where most cells change hands. There a tower is one or two cells. `camera.luau` plans the shots before the match plays: each lasts 3 seconds or more, and the camera only moves along the streets' order, never sideways. Fights that are all over the place stay wide, and a quiet word beside the buttons says so. Below 560px and in memories of 200 cells or fewer there is no Follow.
+
+All three are poses of one camera, so the way between them is a move and not a cut, and a street never changes its order.
 
 The website's sky is a CSS gradient behind the canvas. Its lime is at 34%, where the shader has its horizon. Change both or neither. Far towers fade into the green of that horizon.
 
@@ -428,15 +436,16 @@ The match is what moves. Interface motion stays small.
 | --- | --- | --- |
 | Match | 20 frames a second | the whole film in 10 to 34 seconds, at 1×, 2× or 4× |
 | Pictures | every animation frame | every 33 ms, or 80 ms when calm |
-| Flight | 0.22 streets a second | none |
+| Flight | 0.22 streets a second | none in City and Map; in Follow, what the planned shot needs |
+| Between views | | 500 ms; between Follow's shots 600 ms. None when calm |
 | Scroller | 120 px a second, waves by 9 px | 70 px a second, rests after 90 seconds |
 | End | holds 5 seconds, then again. When watching, it stops | holds 1400 ms, then the result |
 
 - When somebody starts to watch, the name leaves upwards in `.9s cubic-bezier(.16, 1, .3, 1)`, and the caption appears in .4s.
 - Dragging across the website's city moves time, and the `ew-resize` cursor says so. The window's width is the whole match. The slider does the same by keyboard, and Escape leaves.
-- In the pane, space plays, the arrows go one frame, and Escape goes back.
+- In the pane, space plays, the arrows go one frame, `c` changes the view, and Escape goes back. After a click with the mouse the keys belong to the match again. A button reached with Tab keeps the space bar for itself.
 - With reduced motion, the website opens paused at frame 840 of the match. There is no flight, no running scroller, no smooth scrolling and no transition. Play still works.
-- The pane has a switch on its menu: "Motion: full" or "Motion: calm". Calm rests the scroller and draws the match less often. The system's reduced motion does the same, whatever the switch says.
+- The pane has a switch on its menu: "Motion: full" or "Motion: calm". Calm rests the scroller, draws the match less often, and makes the camera cut between shots that stand still. The system's reduced motion does the same, whatever the switch says.
 - A pane cannot ask for that system setting. So the style sheet makes `.sg-probe-inner` 200% wide instead of 300%, and `ui.luau` hears the width. Keep the two in step.
 - The website stops drawing when the city is out of sight or the tab is hidden.
 - A write lights a tower, and the light then fades slowly. More writes keep it lit. Nothing may flash more than three times a second.

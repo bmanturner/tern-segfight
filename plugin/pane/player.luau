@@ -2,6 +2,7 @@
 -- hands over the film.
 
 local board = require("board")
+local camera = require("camera")
 local parts = require("parts")
 local reel = require("reel")
 local kit = tern.kit
@@ -15,6 +16,10 @@ local SPEEDS = { [1] = 2, [2] = 4, [4] = 1 }
 -- From the last frame to the result, in ticks' milliseconds.
 local BEAT = 1400
 local PICTURE_HEIGHT = 400
+local GLIDE = 500 -- milliseconds from one view to another
+local NARROW = 560
+local VIEWS = { "city", "map", "follow" }
+local NAMES = { city = "City", map = "Map", follow = "Follow" }
 
 local on -- the film on show, or nil
 
@@ -29,15 +34,121 @@ local function stop_clock(ui)
 	end
 end
 
+local function stop_glide(ui)
+	if on and on.glide then
+		ui.cancel(on.glide.clock)
+		on.glide = nil
+	end
+end
+
+-- How long the film lasts at normal speed, in seconds.
+local function length()
+	return math.clamp(on.film.last / 30, SHORTEST, LONGEST)
+end
+
 function player.close(ui)
 	stop_clock(ui)
+	stop_glide(ui)
 	on = nil
+end
+
+-- Whether there is room for a view, and sense in it.
+local function offered(name)
+	return name ~= "follow" or on.room >= NARROW and camera.follows(on.reel.size)
+end
+
+local function looking()
+	return if offered(on.view) then on.view else "city"
+end
+
+-- Follow's plan for how the film plays now; nil while it is in the making.
+local function plan()
+	return on.plans[`{on.speed}{on.calm}`]
+end
+
+-- Tern stops a pane that takes too long, so this goes on for a few turns.
+local PLAN_STEPS = 10
+local function make_plan(ui, redraw)
+	local this, key, calm = on, `{on.speed}{on.calm}`, on.calm
+	if looking() ~= "follow" or on.plans[key] or on.planning then
+		return
+	end
+	on.planning = true
+	local seconds = length() / on.speed
+	local step
+	local function go_on(ui)
+		if on ~= this then
+			return
+		end
+		local shots
+		if step then
+			for _ = 1, PLAN_STEPS do
+				shots = shots or step()
+			end
+		else
+			step = camera.planner(camera.count(this.film, seconds), calm)
+		end
+		if not shots then
+			ui.after(1, go_on)
+			return
+		end
+		this.planning = false
+		player.glide(ui, function()
+			this.plans[key] = shots
+		end)
+		redraw(ui)
+		-- The speed may have changed meanwhile.
+		make_plan(ui, redraw)
+	end
+	ui.after(1, go_on)
+end
+
+local function pose()
+	local view, shots = looking(), plan()
+	local now = if view == "map"
+		then camera.above(on.layout)
+		elseif view == "follow" and shots then camera.follow(shots, on.layout, math.floor(on.at))
+		else camera.city(on.layout)
+	local glide = on.glide
+	return if glide then camera.mix(glide.from, now, camera.ease(glide.part), on.layout.rows) else now
 end
 
 local function paint(ui)
 	if on.layout and on.city then
-		ui.canvas(on.city, board.draw(on.layout, on.reel.owner, on.written, math.floor(on.at), on.side))
+		local frame = math.floor(on.at)
+		ui.canvas(
+			on.city,
+			if looking() == "map" and not on.glide
+				then board.map(on.layout, on.reel.owner, on.written, frame, on.side)
+				else board.draw(on.layout, pose(), on.reel.owner, on.written, frame, on.side)
+		)
 	end
+end
+
+-- Moves the camera from where it is to where it belongs after `change`. When calm, it is there at once.
+function player.glide(ui, change)
+	local from = if on.layout and on.stage == "match" and not on.calm then pose() else nil
+	stop_glide(ui)
+	change()
+	if not from then
+		return
+	end
+	local this = on
+	local glide = { from = from, part = 0 }
+	on.glide = glide
+	glide.clock = ui.every(SMOOTH, function(ui)
+		if on ~= this or on.glide ~= glide then
+			return
+		end
+		glide.part += SMOOTH / GLIDE
+		if glide.part >= 1 then
+			stop_glide(ui)
+		end
+		-- A playing match paints anyway.
+		if not on.playing and on.stage == "match" then
+			paint(ui)
+		end
+	end)
 end
 
 -- Frames to look back over after a jump, so that the latest writes still stand high.
@@ -68,7 +179,7 @@ end
 local function start_clock(ui, redraw)
 	stop_clock(ui)
 	local every = if on.calm then CALM else SMOOTH
-	local length = math.clamp(on.film.last / 30, SHORTEST, LONGEST) * 1000
+	local length = length() * 1000
 	local this, ticks, waited = on, 0, 0
 	on.clock = ui.every(every, function(ui)
 		if on ~= this then
@@ -77,6 +188,9 @@ local function start_clock(ui, redraw)
 		if on.at >= on.film.last then
 			-- Let the end sink in before the result comes up.
 			waited += every
+			if on.glide then
+				paint(ui)
+			end
 			if waited >= BEAT then
 				stop_clock(ui)
 				on.playing = false
@@ -96,14 +210,21 @@ local function start_clock(ui, redraw)
 end
 
 -- Takes the newest model; a new film starts from its beginning.
-function player.update(ui, model, calm, redraw)
+function player.update(ui, model, width, calm, redraw)
 	if on and on.visit == model.visit then
+		on.room = width
 		if on.calm ~= calm then
 			on.calm = calm
 			if on.playing then
 				start_clock(ui, redraw)
 			end
 		end
+		if on.view ~= model.camera then
+			player.glide(ui, function()
+				on.view = model.camera
+			end)
+		end
+		make_plan(ui, redraw)
 		return
 	end
 	player.close(ui)
@@ -118,9 +239,25 @@ function player.update(ui, model, calm, redraw)
 		speed = 1,
 		at = 0,
 		written = {},
+		view = model.camera,
+		plans = {},
+		room = width,
 	}
 	seek(0)
 	start_clock(ui, redraw)
+	make_plan(ui, redraw)
+end
+
+-- The view after the one on show.
+function player.next_view()
+	if not on or on.stage ~= "match" then
+		return nil
+	end
+	local at = table.find(VIEWS, looking()) :: number
+	repeat
+		at = at % #VIEWS + 1
+	until offered(VIEWS[at])
+	return VIEWS[at]
 end
 
 function player.toggle(ui, redraw)
@@ -198,22 +335,48 @@ local function show_fighters(page)
 	end
 end
 
+-- Where the match is seen from, beside Back.
+function player.views(bar)
+	if on.stage ~= "match" then
+		return
+	end
+	local note = ""
+	local shots = plan()
+	if looking() == "follow" and shots then
+		local close, later = camera.outlook(shots, math.floor(on.at))
+		note = if close
+			then ""
+			elseif later then "Staying wide for now"
+			elseif on.speed == 4 then "Too fast to go close"
+			else "Too spread out to go close"
+	end
+	parts.el(bar, "wide", "span", "sg-space sg-dim sg-right", note)
+	local views = kit.el(bar, "views", "div", { class = "sg-views", role = "group", ["aria-label"] = "View" })
+	for _, name in VIEWS do
+		if offered(name) then
+			parts.choice(views, name, NAMES[name], "camera", name, name == looking())
+		end
+	end
+end
+
 local function show_match(page, model, size, redraw)
 	local film = on.film
 	show_fighters(page)
 
-	local narrow = size.width < 560
+	local narrow = size.width < NARROW
 	local wide = size.width
 	-- The style sheet knows heights in steps of twenty.
 	local high = math.clamp((size.height - (if narrow then 400 else 330)) // 20 * 20, 160, 900)
-	if on.wide ~= wide or on.high ~= high then
+	if not on.layout or on.wide ~= wide or on.high ~= high then
 		on.wide, on.high = wide, high
 		on.layout = board.layout(on.reel.size, wide, high)
 	end
 	on.city = kit.el(page, `board{high}`, "div", {
 		class = `sg-city sg-y{high}`,
 		role = "img",
-		["aria-label"] = "Memory as a city, in the colours of the warriors that last wrote there",
+		["aria-label"] = if looking() == "map"
+			then "Memory as a map, in the colours of the warriors that last wrote there"
+			else "Memory as a city, in the colours of the warriors that last wrote there",
 	}).key
 
 	local frame = math.floor(on.at)
@@ -245,7 +408,9 @@ local function show_match(page, model, size, redraw)
 	end
 	parts.el(bar, "turn", "span", "sg-turn", `turn {parts.number(math.min(frame * film.step, film.turns))}`)
 	parts.act(bar, "speed", `{on.speed}×`, function(ui)
-		on.speed = SPEEDS[on.speed]
+		player.glide(ui, function()
+			on.speed = SPEEDS[on.speed]
+		end)
 		redraw(ui)
 	end)
 	parts.act(bar, "end", "Result", function(ui)
@@ -341,7 +506,6 @@ local function show_result(page, model, size, redraw)
 		on.stage = "match"
 		on.playing = true
 		on.picture_wide = nil
-		on.wide = nil
 		seek(0)
 		redraw(ui)
 		start_clock(ui, redraw)

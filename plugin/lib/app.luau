@@ -91,6 +91,7 @@ function app.new(out: Outside)
 	local seasons: { [string]: any } = {} -- standings by season and page
 	local flow: any = nil -- a sign-in under way
 	local calm = out.recall("calm") == true
+	local camera = out.recall("camera") or "city" -- the view of a match
 
 	local self = {}
 
@@ -586,6 +587,14 @@ function app.new(out: Outside)
 			agent(pane, name)
 		end,
 
+		-- Tern shows a file in a block of its own, to read and to edit.
+		source = function(_, name)
+			local warrior = mine(name)
+			if warrior then
+				out.open(warrior.dir .. "/warrior.red")
+			end
+		end,
+
 		practise = function(pane, name)
 			practise(pane, if name ~= "" then name else nil)
 		end,
@@ -827,6 +836,10 @@ function app.new(out: Outside)
 		calm = function()
 			calm = not calm
 			out.remember("calm", calm)
+		end,
+		camera = function(_, value)
+			camera = value
+			out.remember("camera", value)
 		end,
 		updates = function()
 			local updates = out.updates()
@@ -1222,6 +1235,11 @@ function app.new(out: Outside)
 		end)
 	end
 
+	-- The player is back in a pane: a warrior may have been edited meanwhile.
+	function self.returned()
+		load_home()
+	end
+
 	function self.event(pane: Pane, name: string, value: string)
 		local handler = events[name]
 		if handler and not pane.busy or name == "back" or name == "menu" then
@@ -1242,6 +1260,7 @@ function app.new(out: Outside)
 			bad = pane.bad or home_bad,
 			note = pane.note,
 			calm = calm,
+			camera = camera,
 			size = pane.size,
 		}
 	end

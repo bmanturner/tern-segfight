@@ -1,6 +1,7 @@
 -- Checks the plugin's logic without Tern: `luau test/run.luau` in the plugin's folder.
 
 local board = require("../pane/board")
+local camera = require("../pane/camera")
 local check = require("./check")
 local reel = require("../pane/reel")
 local words = require("../lib/words")
@@ -53,6 +54,107 @@ for _, size in { 80, 800, 2400, 7919, 8000, 24000 } do
 	end
 end
 check.is("the player always looks the same", { board.look(3, 3), board.look(1, 3), board.look(4, 3) }, { 1, 2, 4 })
+
+-- The camera.
+do
+	local function digits(value: number, count: number): string
+		local out = ""
+		for _ = 1, count do
+			out = string.char(value % 56 + 35) .. out
+			value //= 56
+		end
+		return out
+	end
+	-- Memory of 3,200 cells; both sides own a half. From second 5 to 15 of 20, fighter 2 takes cells from
+	-- fighter 1, all within the third eighth, or all over memory when `scattered`.
+	local function film(scattered: boolean): any
+		local cells, ends = "", ""
+		for frame = 0, 600 do
+			if frame == 0 then
+				for first = 0, 3199, 50 do
+					cells ..= digits(first, 3) .. digits(50, 1) .. digits(if first < 1600 then 1 else 2, 1)
+				end
+			elseif frame > 150 and frame < 450 then
+				for i = 0, 3 do
+					local at = if scattered then (frame * 4 + i) * 797 % 3200 else 800 + (frame * 4 + i) * 7 % 400
+					cells ..= digits(at, 3) .. digits(1, 1) .. digits(1 + frame // 100 % 2, 1)
+				end
+			end
+			ends ..= digits(#cells, 4)
+		end
+		return { last = 600, rules = { core_size = 3200 }, cells = cells, ends = ends }
+	end
+	local layout = board.layout(3200, 1000, 500)
+	local function planned(scattered: boolean, still: boolean): any
+		local step, plan = camera.planner(camera.count(film(scattered), 20), still), nil
+		while not plan do
+			plan = step()
+		end
+		return plan
+	end
+	local plan = planned(false, false)
+	local close = 0
+	for frame = 0, 600 do
+		if camera.outlook(plan, frame) then
+			close += 1
+		end
+	end
+	check.is("a fight in one place gets a close shot", close > 150, true)
+	check.is("the whole city at either end", { (camera.outlook(plan, 0)), (camera.outlook(plan, 599)) }, { false, false })
+	-- The streets of the third eighth of memory are in the picture.
+	local pose = camera.follow(plan, layout, 300)
+	local from, to = 800 / layout.columns / layout.per, 1200 / layout.columns / layout.per
+	check.is("the fight is in sight", { pose.first <= from + 1, pose.first + pose.count >= to }, { true, true })
+
+	local spread = planned(true, false)
+	check.is("a fight all over the place gets none", { #spread.shots, spread.shots[1].close }, { 1, nil :: any })
+	local still = planned(false, true)
+	local cuts = 0
+	for frame = 1, 600 do
+		local is, was = camera.follow(still, layout, frame), camera.follow(still, layout, frame - 1)
+		if is.first ~= was.first or is.count ~= was.count then
+			cuts += 1
+		end
+	end
+	check.is("calm shots change with a cut", { #still.shots > 1, cuts }, { true, #still.shots - 1 })
+	for _, shot in still.shots do
+		check.is("a calm shot stands still", shot.close == nil or shot.close.speed == 0, true)
+	end
+
+	-- No jumps: from frame to frame the front street moves less than a third of memory's streets, also over the ring's seam.
+	local jump, before = 0, camera.follow(plan, layout, 0)
+	for frame = 1, 600 do
+		local now = camera.follow(plan, layout, frame)
+		local way = (now.first - before.first + layout.rows / 2) % layout.rows - layout.rows / 2
+		jump, before = math.max(jump, math.abs(way)), now
+	end
+	check.is("the camera glides", jump < layout.rows / 8, true)
+
+	-- Every view of every size draws, and within what Tern's canvas holds.
+	local most = 0
+	for _, size in { 80, 800, 8000, 24000 } do
+		local owner, written = table.create(size, 0), {}
+		for cell = 1, size do
+			owner[cell], written[cell] = cell * 7 % 11, cell * 13 % 300
+		end
+		for _, width in { 330, 700, 1040 } do
+			local l = board.layout(size, width, 400)
+			local middle = camera.mix(camera.city(l), camera.close(l, 0.95), 0.5, l.rows)
+			for _, p in { camera.city(l), middle, camera.close(l, 0.9), camera.above(l) } do
+				most = math.max(most, #board.draw(l, p, owner, written, 300, 1)[1][3])
+			end
+			most = math.max(most, #board.map(l, owner, written, 300, 1)[1][3])
+		end
+	end
+	check.is("few enough items", most < 4096, true)
+end
+
+do
+	local w = world.new()
+	check.is("a match starts with the city", w.game.model(w.pane).camera, "city")
+	w.send("camera", "map")
+	check.is("the view is remembered", { w.game.model(w.pane).camera, w.kept.camera }, { "map", "map" })
+end
 
 -- A new warrior: made, then shown.
 do
@@ -198,6 +300,21 @@ do
 	})
 	check.is("sent as the player", sent.token, "sgf_x")
 	check.is("every problem is shown", w.pane.bad, "It does not assemble.\nline 2: no")
+end
+
+-- A warrior's code opens as a file, and only for warriors that are there.
+do
+	local w = world.new()
+	w.send("source", "Dwarf")
+	w.send("source", "../../etc")
+	check.is("the code opens", w.told, { "/home/Dwarf/warrior.red" })
+	w.send("warrior", "Dwarf")
+	w.help("state", true, world.home)
+	w.game.returned()
+	local edited = table.clone(world.home)
+	edited.warriors = { { name = "Dwarf", problems = { "line 1: no" }, fits = {}, dir = "/home/Dwarf" } }
+	w.help("state", true, edited)
+	check.is("an edit shows on return", w.view().problems, { "line 1: no" })
 end
 
 -- Asking the agent about a ladder match saves it first.

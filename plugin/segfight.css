@@ -125,6 +125,7 @@ h2.sg-plain { font-size: 18px; }
 .sg-bad { border: 3px solid var(--bad); padding: 10px 14px; display: flex; flex-direction: column; gap: 4px; }
 .sg-top { display: flex; align-items: center; gap: 10px; min-height: 32px; }
 .sg-space { flex: 1; }
+.sg-views { display: flex; gap: 4px; }
 
 .sg-btn {
 	border: 0;

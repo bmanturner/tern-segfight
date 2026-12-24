@@ -16,8 +16,8 @@ tern plugin install github.com/bmanturner/tern-segfight/plugin
 
 1. Open the command palette and pick **Segfight: Open**.
 2. Under **My warriors**, name one. It starts as a small bomber that already works.
-3. **Open my agent**, and say how it should fight. You need not know Redcode; your agent has a guide.
-4. **Practice match**. Watch it, scrub back and forth, and see the whole match as one picture at the end.
+3. **Open my agent**, and say how it should fight. You need not know Redcode; your agent has a guide. **Open the code** shows what it wrote, and lets you meddle.
+4. **Practice match**. Watch it as a city or as a map, or let the camera follow the fight; scrub back and forth, and see the whole match as one picture at the end.
 5. **Tell my agent** hands it the match, and it works out what went wrong.
 
 No sign-in is needed for any of this.

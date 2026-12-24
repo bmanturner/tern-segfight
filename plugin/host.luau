@@ -186,6 +186,10 @@ if from then
 end
 
 tern.on("message", function(ev: HostMessage): any
+	if ev.data.returned then
+		game.returned()
+		return {}
+	end
 	local ticket = ev.data.ticket
 	local wanted = if type(ticket) == "string" then tickets[ticket] else nil
 	if wanted then
