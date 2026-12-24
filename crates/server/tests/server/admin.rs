@@ -111,6 +111,43 @@ fn a_backup_while_matches_run() {
 }
 
 #[test]
+fn the_server_goes_back_to_a_copy_when_it_starts() {
+    let mut world = world();
+    let anna = world.token(1, "anna");
+    let copy = world.path("segfight.db.before-002");
+    world.admin(&["backup", copy.to_str().unwrap()]).unwrap();
+    let bob = world.token(2, "bob");
+    world.enter(&bob, "classic", "Late", LOOP);
+
+    let mut damaged = std::fs::read(&copy).unwrap();
+    let half = damaged.len() / 2;
+    damaged[half..half + 8192].fill(0x55);
+    std::fs::write(world.path("segfight.db.before-003"), damaged).unwrap();
+    world.admin(&["restore", "002"]).unwrap_err();
+    world.admin(&["restore", "003", "--yes"]).unwrap_err();
+    world.admin(&["restore", "004", "--yes"]).unwrap_err();
+    let other = "another secret of more than 32 letters";
+    (world.admin_with(&["restore", "002", "--yes"], SignIn::Open, other)).unwrap_err();
+    world.restart();
+    assert_eq!(world.me(&bob).status, 200);
+
+    world.admin(&["restore", "002", "--yes"]).unwrap();
+    // It is on its way, whatever becomes of the copy.
+    std::fs::remove_file(copy).unwrap();
+    assert_eq!(world.me(&bob).status, 200);
+    world.restart();
+    assert_eq!(world.me(&anna).status, 200);
+    world.me(&bob).fails(401, "signed_out");
+    world.enter(&anna, "classic", "Paper", LOOP);
+    assert_eq!(world.played("classic").len(), HOUSE.len() + 1);
+    // Only once.
+    world.restart();
+    assert_eq!(world.played("classic").len(), HOUSE.len() + 1);
+    let db = world.settings.db.to_str().unwrap();
+    world.admin(&["check-db", db]).unwrap();
+}
+
+#[test]
 fn lists() {
     let world = world();
     world.enter(&world.token(1, "octocat"), "classic", "Paper", DUD);

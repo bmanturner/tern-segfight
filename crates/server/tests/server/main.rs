@@ -2,6 +2,7 @@
 
 mod admin;
 mod github;
+mod migrations;
 mod play;
 mod sign_in;
 mod submit;

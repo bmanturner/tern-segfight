@@ -16,6 +16,7 @@ use segfight_core::{ENGINE_VERSION, Outcome, Setup, Warrior, assemble};
 
 use crate::clock::Clock;
 use crate::db;
+use crate::migrations;
 use crate::seasons::{self, Season};
 use crate::settings::House;
 use crate::sign_in;
@@ -107,6 +108,7 @@ struct Play {
 }
 
 pub struct Scheduler {
+    path: PathBuf,
     conn: Connection,
     clock: Clock,
     house: House,
@@ -115,7 +117,7 @@ pub struct Scheduler {
     seen: Option<i64>,
     /// Changes when somebody deletes matches behind the scheduler's back.
     generation: Option<String>,
-    /// When accounts and tokens were last tidied.
+    /// When accounts, tokens and old copies of the database were last tidied.
     tidied: i64,
     plays: Vec<Play>,
 }
@@ -127,12 +129,13 @@ impl Scheduler {
         house: House,
         stop: Arc<AtomicBool>,
     ) -> Result<Scheduler, String> {
-        let conn = db::open(path, false)?;
+        let conn = db::open(path)?;
         // A match lost in a power cut is played again, so its transaction need not wait for the
         // disk.
         conn.pragma_update(None, "synchronous", "NORMAL")
             .map_err(|error| error.to_string())?;
         Ok(Scheduler {
+            path: path.to_owned(),
             conn,
             clock,
             house,
@@ -147,10 +150,15 @@ impl Scheduler {
     /// Does one small piece of work. Says whether there was any.
     pub fn step(&mut self) -> rusqlite::Result<bool> {
         let now = self.clock.now();
+        let tidying = now >= self.tidied + TIDYING;
+        if tidying {
+            // First, since it needs no database and may make the room that the rest is short of.
+            migrations::drop_old_copies(&self.path, now);
+        }
         if seasons::change_week_if_due(&mut self.conn, self.house, now)? {
             self.seen = None;
         }
-        if now >= self.tidied + TIDYING {
+        if tidying {
             sign_in::tidy(&self.conn, now)?;
             self.tidied = now;
         }
@@ -574,7 +582,7 @@ mod tests {
     /// A database whose weekly ladder has these warriors, one player each.
     fn world(sources: &[&str]) -> World {
         let dir = TempDir::new().unwrap();
-        let mut conn = db::open(&dir.path().join("t.db"), true).unwrap();
+        let mut conn = db::open_or_create(&dir.path().join("t.db"), NOW).unwrap();
         seasons::start(&mut conn, &[], NOW).unwrap();
         let world = World {
             dir,
@@ -775,5 +783,19 @@ mod tests {
             ),
             (0, 30)
         );
+    }
+
+    #[test]
+    fn old_copies_of_the_database_go() {
+        let world = world(&[]);
+        let copy = world.dir.path().join("t.db.before-002");
+        std::fs::write(&copy, "").unwrap();
+        let mut scheduler = world.scheduler();
+        world.clock.advance(-NOW);
+        scheduler.step().unwrap();
+        assert!(copy.exists());
+        world.clock.advance(NOW * 10);
+        scheduler.step().unwrap();
+        assert!(!copy.exists());
     }
 }
