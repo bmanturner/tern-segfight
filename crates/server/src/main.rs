@@ -10,9 +10,12 @@ fn main() -> ExitCode {
     let args: Vec<&str> = args.iter().map(String::as_str).collect();
     let result = match args.split_first() {
         Some((&"serve", [])) => serve(),
-        Some((&"admin", command)) => {
-            admin::run(command, &Place::from_env(), &mut std::io::stdout())
-        }
+        Some((&"admin", command)) => admin::run(
+            command,
+            &Place::from_env(),
+            &Clock::system(),
+            &mut std::io::stdout(),
+        ),
         _ => Err(format!("the commands are:\n{}", admin::USAGE)),
     };
     match result {

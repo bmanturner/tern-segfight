@@ -261,7 +261,7 @@ impl World {
             house: HOUSE,
         };
         let mut out = Vec::new();
-        segfight_server::admin::run(args, &place, &mut out)?;
+        segfight_server::admin::run(args, &place, &self.clock, &mut out)?;
         Ok(String::from_utf8(out).unwrap())
     }
 

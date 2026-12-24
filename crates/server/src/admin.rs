@@ -55,12 +55,11 @@ impl Place {
 }
 
 /// Runs one command. What it has to say goes to `out`.
-pub fn run(args: &[&str], place: &Place, out: &mut dyn Write) -> Outcome {
+pub fn run(args: &[&str], place: &Place, clock: &Clock, out: &mut dyn Write) -> Outcome {
     if let ["check-db", path] = args {
         return check_db(Path::new(path), out).map_err(|error| error.to_string())?;
     }
     let mut conn = db::open(place.db.as_ref().map_err(String::clone)?, false)?;
-    let clock = Clock::system();
     if let ["backup", path] = args {
         return conn
             .execute("VACUUM INTO ?1", [path])
