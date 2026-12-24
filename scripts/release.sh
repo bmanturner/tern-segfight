@@ -18,11 +18,21 @@ grep -q "^## $new\$" CHANGELOG.md || stop "CHANGELOG.md says nothing about $new.
 command -v luau >/dev/null || stop "luau is missing."
 
 trap 'git checkout -q -- . && echo "Nothing was published." >&2' ERR
-sed -i '' "s/^version = \"$old\"/version = \"$new\"/" plugin/plugin.toml Cargo.toml
-cargo update --workspace --quiet
-./scripts/build-helper.sh --all
+./scripts/set-version.sh "$new"
+if [ -n "${LINUX_HELPERS:-}" ]; then
+	./scripts/build-helper.sh --mac
+	install -m 755 "$LINUX_HELPERS"/segfight-Linux-aarch64 "$LINUX_HELPERS"/segfight-Linux-x86_64 plugin/bin/
+else
+	./scripts/build-helper.sh --all
+fi
 ./scripts/check.sh
 ./scripts/try-plugin.sh
+if [ "${2:-}" = --rehearse ]; then
+	git diff --stat
+	git checkout -q -- .
+	echo "All of it works. Nothing was published."
+	exit 0
+fi
 git commit -qam "Release $new"
 trap - ERR
 git tag "v$new"

@@ -1,0 +1,62 @@
+name: release
+run-name: ${{ inputs.rehearse && 'rehearse' || 'release' }} ${{ inputs.version }}
+# Publishes a version of the plugin. Players' copies install it by themselves within hours.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Three numbers, such as 0.3.1. CHANGELOG.md on main needs a section for it
+        type: string
+        required: true
+      rehearse:
+        description: Do everything except publishing
+        type: boolean
+permissions:
+  contents: read
+concurrency: release
+jobs:
+  linux-helper:
+    if: github.ref == 'refs/heads/main'
+    strategy:
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - run: ./scripts/set-version.sh "$VERSION" && ./scripts/build-helper.sh --linux
+        env:
+          VERSION: ${{ inputs.version }}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: helper-${{ matrix.os }}
+          path: plugin/bin/segfight-Linux-${{ runner.arch == 'ARM64' && 'aarch64' || 'x86_64' }}
+          if-no-files-found: error
+          retention-days: 1
+  publish:
+    needs: linux-helper
+    runs-on: macos-latest
+    environment: production
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          # This key alone may push to main without a pull request.
+          ssh-key: ${{ secrets.RELEASE_KEY }}
+      - uses: ./.github/actions/luau
+      - run: rustup toolchain install stable --profile minimal --component rustfmt,clippy && rustup default stable && rustup target add aarch64-apple-darwin x86_64-apple-darwin
+      - run: curl -fsSL https://stencil.so/tern.sh | sh
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: helper-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/helpers
+      - run: |
+          git config user.name "$GITHUB_ACTOR"
+          git config user.email "$GITHUB_ACTOR_ID+$GITHUB_ACTOR@users.noreply.github.com"
+          ./scripts/release.sh "$VERSION" $REHEARSE
+        env:
+          VERSION: ${{ inputs.version }}
+          REHEARSE: ${{ inputs.rehearse && '--rehearse' || '' }}
+          LINUX_HELPERS: ${{ runner.temp }}/helpers

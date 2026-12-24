@@ -1,0 +1,16 @@
+name: luau
+description: Installs luau, which runs the plugin's own tests.
+runs:
+  using: composite
+  steps:
+    - if: runner.os == 'macOS'
+      shell: bash
+      run: brew install --quiet luau
+    # There is no ready-made luau for Linux on arm64; those tests do not depend on the processor.
+    - if: runner.os == 'Linux' && runner.arch == 'X64'
+      shell: bash
+      run: |
+        curl -fsSL -o "$RUNNER_TEMP/luau.zip" https://github.com/luau-lang/luau/releases/download/0.751/luau-ubuntu.zip
+        echo "5078ded062b0fbc9a9250974b4bcaa6cd10886c24ca4cefa75ef6ab6bd4af1e9  $RUNNER_TEMP/luau.zip" | sha256sum -c -
+        unzip -q "$RUNNER_TEMP/luau.zip" -d "$RUNNER_TEMP/luau"
+        echo "$RUNNER_TEMP/luau" >> "$GITHUB_PATH"

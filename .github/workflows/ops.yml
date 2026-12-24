@@ -1,0 +1,55 @@
+name: ops
+run-name: ${{ inputs.action }}
+# Looks after the live server. MAINTAINING.md explains each action. Everybody can read the logs of
+# these runs, so scripts/ops.sh shows nothing private, and a name given as `target` is
+# kept out of them.
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: What to do
+        type: choice
+        required: true
+        options:
+          - status
+          - logs
+          - restart
+          - roll-back
+          - backup
+          - find-player
+          - list-deleted
+          - hide-name
+          - show-name
+          - hide-warrior
+          - show-warrior
+          - block
+          - unblock
+          - delete-account
+          - let-back
+          - next-week
+      target:
+        description: "A player's or warrior's number; for find-player a name; for roll-back a release, or nothing for the one before"
+        type: string
+      sure:
+        description: Yes, I mean it (delete-account and next-week cannot be undone)
+        type: boolean
+permissions:
+  contents: read
+concurrency: production
+jobs:
+  ops:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: superfly/flyctl-actions/setup-flyctl@fc53c09e1bc3be6f54706524e3b82c4f462f77be # 1.5
+      # Read from the file, since GitHub would print a variable's value.
+      - run: |
+          read_input() { jq -r --arg name "$1" '.inputs[$name] // "" | tostring' "$GITHUB_EVENT_PATH"; }
+          target=$(read_input target)
+          if [[ $target =~ [^0-9] ]]; then echo "::add-mask::$target"; fi
+          SURE=$(read_input sure) ./scripts/ops.sh "$(read_input action)" "$target"
+        env:
+          FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}

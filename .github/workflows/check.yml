@@ -1,14 +1,20 @@
 name: check
-on: [push, pull_request]
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
 jobs:
+  # The rules for main ask for the two Linux checks by name. macOS machines can take an hour to come.
   check:
-    # Only once the repository is public, where runs are free.
-    if: ${{ !github.event.repository.private }}
     strategy:
+      fail-fast: false
       matrix:
         os: [ubuntu-latest, ubuntu-24.04-arm, macos-latest]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/luau
       - run: rustup toolchain install stable --profile minimal --component rustfmt,clippy && rustup default stable
       - run: ./scripts/check.sh
