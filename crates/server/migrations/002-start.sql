@@ -130,3 +130,4 @@ SELECT f.season_id, f.rank, f.warrior_id, s.player_id, s.name, s.player, s.house
     f.rating, f.wins, f.losses, f.ties, 0 AS to_play
 FROM final_standings f JOIN shown s ON s.id = f.warrior_id
 WHERE s.hidden = 0;
+-- edited
