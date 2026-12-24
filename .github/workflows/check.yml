@@ -6,12 +6,13 @@ on:
 permissions:
   contents: read
 jobs:
-  # The rules for main ask for the two Linux checks by name. macOS machines can take an hour to come.
+  # The rules for main ask for these two by name. No macOS: GitHub is often short of such machines,
+  # and a run that never got one counts as failed.
   check:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, ubuntu-24.04-arm, macos-latest]
+        os: [ubuntu-latest, ubuntu-24.04-arm]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
