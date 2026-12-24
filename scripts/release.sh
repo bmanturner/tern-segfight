@@ -1,8 +1,8 @@
 #!/bin/bash
 # Publishes a version: release.sh 0.3.0 [--rehearse]
-# The release workflow runs it on GitHub, with Linux helpers built before in $LINUX_HELPERS.
+# The release workflow runs it on GitHub.
 # Installed copies look for a new version on main and install it by themselves, so this is the only
-# way a version may change. It needs macOS with Tern, Docker for the Linux helpers, and luau.
+# way a version may change. It needs Tern, Docker and luau.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 new=${1:?which version, such as 0.3.0?}
@@ -20,12 +20,7 @@ command -v luau >/dev/null || stop "luau is missing."
 
 trap 'git checkout -q -- . && echo "Nothing was published." >&2' ERR
 ./scripts/set-version.sh "$new"
-if [ -n "${LINUX_HELPERS:-}" ]; then
-	./scripts/build-helper.sh --mac
-	install -m 755 "$LINUX_HELPERS"/segfight-Linux-aarch64 "$LINUX_HELPERS"/segfight-Linux-x86_64 plugin/bin/
-else
-	./scripts/build-helper.sh --all
-fi
+./scripts/build-helper.sh --all
 ./scripts/check.sh
 ./scripts/try-plugin.sh
 if [ "${2:-}" = --rehearse ]; then

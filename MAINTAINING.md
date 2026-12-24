@@ -7,7 +7,7 @@ Everything here happens on GitHub. You need write access to this repository, and
 ## Change something
 
 1. Open a pull request. `./scripts/check.sh` runs the same checks on your computer; `AGENTS.md` has the rules of the code.
-2. When both Linux checks are green, merge it. Nobody has to approve. The macOS check may take an hour to start, and does not hold you up.
+2. When both checks are green, merge it. Nobody has to approve.
 
 ## Deploy the server
 
@@ -20,7 +20,7 @@ If the new version is bad, run **ops** with `roll-back`, then revert the change 
 Players' copies install a new version by themselves within hours, so try your change in Tern first (`./scripts/build-helper.sh`, then `./scripts/try-plugin.sh`; the end of `AGENTS.md` says how to look at it without disturbing the Tern you work in).
 
 1. Merge a pull request that adds `## 0.3.1` to `CHANGELOG.md`, for players to read.
-2. **Actions → release → Run workflow**, with `0.3.1`. Tick **rehearse** to do everything but publish.
+2. **Actions → release → Run workflow**, with `0.3.1`. Tick **rehearse** to do everything but publish. You need no Mac for either.
 
 It builds the helper for all four systems, runs the checks, loads the plugin in a real Tern, and only then pushes the version and its tag. No released version can be taken back: release a higher one that fixes it.
 
