@@ -9,7 +9,7 @@ A Tern plugin and an online ladder for Core War.
 | `crates/server` | The ladder at segfight.foglet.io: sign-in, submissions, matches, ratings, weekly change |
 | `crates/pmars-check` | Compares the simulator with pMARS |
 | `plugin/` | The Tern package. `lib/` decides, `pane/` draws, `host.luau` and `window.luau` connect to Tern |
-|`MAINTAINING.md`, `.github/workflows/`, `scripts/ops.sh`|Merging, deploying, releasing and looking after the live server, all from GitHub|
+| `MAINTAINING.md`, `.github/workflows/`, `scripts/ops.sh` | Merging, deploying, releasing and looking after the live server, all from GitHub |
 | `PRODUCT.md`, `DESIGN.md` | What Segfight is and for whom; how the website and the pane look, and the rules a change must keep |
 
 Checks: `./scripts/check.sh`. After a change to the simulator or assembler also `scripts/get-pmars.sh` and `scripts/fetch-warriors.sh` once, then `cargo run --release -p pmars-check -- state`, `asm`, `battle` and `rulesets`.

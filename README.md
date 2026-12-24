@@ -61,7 +61,7 @@ To play under your own rules, write them to a file and pass it to the program in
 
 ## Work on it
 
-See [AGENTS.md](AGENTS.md). In short: `./scripts/check.sh` runs every check.
+See [AGENTS.md](AGENTS.md). In short: `./scripts/check.sh` runs every check. [MAINTAINING.md](MAINTAINING.md) is for those who merge, deploy and release.
 
 ## Licence
 

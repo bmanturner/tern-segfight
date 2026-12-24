@@ -1,5 +1,6 @@
 #!/bin/bash
-# Publishes a version: release.sh 0.3.0
+# Publishes a version: release.sh 0.3.0 [--rehearse]
+# The release workflow runs it on GitHub, with Linux helpers built before in $LINUX_HELPERS.
 # Installed copies look for a new version on main and install it by themselves, so this is the only
 # way a version may change. It needs macOS with Tern, Docker for the Linux helpers, and luau.
 set -euo pipefail
@@ -14,7 +15,7 @@ old=$(sed -n 's/^version = "\(.*\)"/\1/p' plugin/plugin.toml)
 [ -z "$(git status --porcelain)" ] || stop "There are uncommitted changes."
 git fetch -q origin main
 [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ] || stop "main is not what GitHub has."
-grep -q "^## $new\$" CHANGELOG.md || stop "CHANGELOG.md says nothing about $new."
+grep -q "^## $new\$" CHANGELOG.md || [ "${2:-}" = --rehearse ] || stop "CHANGELOG.md says nothing about $new."
 command -v luau >/dev/null || stop "luau is missing."
 
 trap 'git checkout -q -- . && echo "Nothing was published." >&2' ERR
